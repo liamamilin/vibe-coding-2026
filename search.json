@@ -2,7 +2,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "VibeCoding",
+    "title": "Vibe Coding",
     "section": "",
     "text": "1 前言\n什么是vibe coding , 2025年11月，柯林斯词典宣布：“Vibe Coding” 当选年度词汇。",
     "crumbs": [
@@ -12,7 +12,7 @@
   {
     "objectID": "index.html#开发范式的改变",
     "href": "index.html#开发范式的改变",
-    "title": "VibeCoding",
+    "title": "Vibe Coding",
     "section": "1.1 开发范式的改变",
     "text": "1.1 开发范式的改变\n\n1.1.1 工作流变化\n传统编程：\n\n学习编程语言：花几个月学 JavaScript、Python 或其他语言\n理解语法规则：记住各种括号、分号、缩进规则\n一行一行写代码：把每个功能都”翻译”成计算机能懂的指令\n不停地调试：程序报错了？自己一行行找问题\n查文档、问社区：遇到不会的，花几小时搜索解决方案\n\n整个过程像在学一门外语——你得先学会语法，才能表达自己想说的话。\nAI 时代：\n\n告诉 AI 你想要什么：“帮我做一个待办清单，可以添加任务、标记完成、删除任务”\n看 AI 生成代码：几秒钟后，代码就出现了\n试试看效果：运行一下，看看是不是你想要的\n告诉 AI 怎么改：“把完成的任务变成灰色，加一个删除线”\n继续迭代：直到满意为止\n\n整个过程更像在和一个懂技术的助手对话——你说想法，它来实现。\n\n\n1.1.2 能力的变化\n\n\n\n\n\n\n\n\n维度\n传统代码编写（Classic Coding）\nVibe Coding（AI 协同 / 氛围式编码）\n\n\n\n\n核心目标\n把代码写对\n让系统持续产出对的代码\n\n\n人的角色\n实现者（Executor）\n控制者 / 编排者（Orchestrator）\n\n\n最小工作单元\n函数 / 类 / 模块\nPrompt / Context / Constraint / Loop\n\n\n主要能力\n语法、算法、API 熟练度\n问题建模、约束表达、反馈调控\n\n\n思考重心\n“这行代码怎么写”\n“这个行为如何被诱导和限制”\n\n\n错误来源\n语法、边界条件、逻辑漏洞\n语义歧义、上下文污染、隐含假设\n\n\nDebug 方式\n单步调试、日志、测试\n改 Prompt、拆任务、收紧约束\n\n\n代码产出\n人直接写\n模型生成，人审核与引导\n\n\n质量保证\n人的细致程度\n语境稳定性 + 评估回路\n\n\n复用资产\n代码库\nPrompt 模板 / Agent / Workflow\n\n\n迁移成本\n高（语言 / 框架依赖）\n低（跨语言、跨技术栈）\n\n\n能力放大点\n手速 × 经验\n结构感 × 系统感 × 反馈设计\n\n\n能力衰减点\n复杂系统下精力瓶颈\n控制不当导致系统失控\n\n\n个人产出上限\n线性增长\n非线性增长（系统化放大）\n\n\n可替代性\n较高\n较低（语境资产高度个人化）\n\n\n成熟标志\n写得快、Bug 少\n模型少跑偏、返工极少\n\n\n\n\n\n1.1.3 什么没有变化\n\n\n\n\n\n\n\n\n\n\n不变量维度\n具体内容\n传统编码时代\nVibe Coding 时代\n\n\n\n\n问题责任\n问题是否被正确定义\n人负责\n仍然人负责\n\n\n\n是否真正解决了问题\n人判断\n仍然人判断\n\n\n\n失败后果归属\n人承担\n仍然人承担\n\n\n系统结构\n模块边界是否合理\n人设计\n仍然人设计\n\n\n\n状态是否可控\n人保证\n仍然人保证\n\n\n\n复杂度是否受控\n人权衡\n仍然人权衡\n\n\n边界条件\n极端输入 / 空值\n人补齐\n仍然人补齐\n\n\n\n灰色业务规则\n人裁决\n仍然人裁决\n\n\n\n非 Happy Path\n人覆盖\n仍然人覆盖\n\n\n正确性标准\n“看起来能跑” ≠ 正确\n成立\n依然成立\n\n\n\n可验证性（测试/验收）\n必需\n依然必需\n\n\nDebug 本质\n行为 vs 预期差异定位\n人分析\n仍然人分析\n\n\n\n错误假设的修正\n人修正\n仍然人修正\n\n\n判断力\n做什么 / 不做什么\n人判断\n判断更重要\n\n\n\n是否过度设计\n人权衡\n更容易失误\n\n\n现实约束\n时间 / 成本 / 风险\n存在\n依然存在\n\n\n\n合规 / 安全 / 维护\n必须满足\n不能绕过",
     "crumbs": [
@@ -22,7 +22,7 @@
   {
     "objectID": "index.html#ai-工具总览",
     "href": "index.html#ai-工具总览",
-    "title": "VibeCoding",
+    "title": "Vibe Coding",
     "section": "1.2 AI 工具总览",
     "text": "1.2 AI 工具总览\n\n\n对话式AI\nAI 代码编辑器\nIDE 插件/拓展\n网页版AI\n命令行工具\n\n\n1.2.1 对话式AI\nChagpt,,Claude, 通过网页打开交互\n\n\n\n工具\n特点\n免费额度\n官网\n\n\n\n\nChatGPT\n最知名，支持多种任务\n有免费版\nchat.openai.com\n\n\nClaude\n代码质量高，擅长长文本\n有免费版\nclaude.ai\n\n\nGemini\nGoogle 出品，集成搜索\n有免费版\ngemini.google.com\n\n\nKimi\n中文友好，支持长文档\n有免费版\nkimi.moonshot.cn\n\n\nDeepSeek\n国产之光，性价比高\n有免费版\nchat.deepseek.com\n\n\n豆包\n字节出品，中文体验好\n有免费版\ndoubao.com\n\n\n\n\n\n1.2.2 AI 代码编辑器\n需要下载安装的完整开发环境, 内置AI能力.\n\n\n\n工具\n特点\n价格\n官网\n\n\n\n\nCursor\n功能最强，社区活跃，教程资源多\n$20/月，有免费额度\ncursor.com\n\n\nWindsurf\n自动化程度高，性价比好\n$15/月，免费版够用\ncodeium.com/windsurf\n\n\nTrae 国际版\n字节出品，支持 Gemini-3-Pro-Preview 等顶级模型\n首月$3，之后$10/月\ntrae.ai\n\n\nTrae 国内版\n字节出品，中文友好，使用国产模型\n个人免费，企业69元/席位/月\ntrae.com.cn\n\n\nQoder\n国产新秀，功能全面\n免费版可用\nqoder.ai\n\n\nKiro\nAmazon 出品，规范驱动，先写文档再写代码\n免费\nkiro.dev\n\n\nZed\n高性能，协作功能强\n有免费版\nzed.dev\n\n\n\n\n\n1.2.3 IDE 插件/拓展\n在已有的代码编辑器里面安装一个AI插件, 不需要更换编辑器.\n\n\n\n工具\n特点\n价格\n官网\n\n\n\n\nGitHub Copilot\n老牌稳定，生态最全\n$10/月起\ngithub.com/copilot\n\n\nAugment\n企业级，擅长大型代码库（200K 上下文）\n$20/月起，有免费版\naugmentcode.com\n\n\nCline\n开源免费，灵活度高\n免费（需自备 API）\ncline.bot\n\n\nContinue.dev\n开源，高度可定制\n免费（需自备 API）\ncontinue.dev\n\n\nTabnine\n老牌，支持本地模型\n有免费版\ntabnine.com\n\n\nAmazon Q Developer\nAWS 集成好\n有免费版\naws.amazon.com/q\n\n\n\n\n\n1.2.4 网页AI编程\n在浏览器中, 描述想要什么, AI 直接生成一个完整的项目\n\n\n\n工具\n特点\n价格\n官网\n\n\n\n\n豆包 AI 编程\n国内访问流畅，支持代码预览\n免费\ndoubao.com/chat/coding\n\n\nBolt.new\n全栈应用生成，一键部署\n$20/月起，有免费额度\nbolt.new\n\n\nv0.dev\nVercel 出品，UI 组件质量极高\n$20/月起，有免费额度\nv0.dev\n\n\nLovable\n速度最快，12 分钟出 MVP\n$25/月起\nlovable.dev\n\n\nReplit\n支持 50+ 语言，教育友好\n有慷慨免费版\nreplit.com\n\n\n\n\n\n1.2.5 命令行工具\n在终端与AI交互, 输入命令,AI 可以分析Bug, 项目结构等等.\n\n\n\n工具\n特点\n价格\n官网\n\n\n\n\nClaude Code\nAnthropic 官方出品，能力强\n按使用量计费\nclaude.ai/code\n\n\nDroid (Factory)\n支持多模型，可自带 API，专业化 Droid 分工\n有免费版\nfactory.ai\n\n\nAider\n开源免费，社区活跃\n免费（需自备 API）\naider.chat\n\n\nCodex CLI\nOpenAI 出品\n按使用量计费\ngithub.com/openai/codex\n\n\nGemini CLI\nGoogle 出品\n有免费额度\ngithub.com/google-gemini/gemini-cli\n\n\niflow\nantgroup\n免费\nhttps://cli.iflow.cn/",
     "crumbs": [
@@ -32,7 +32,7 @@
   {
     "objectID": "index.html#ai-核心能力",
     "href": "index.html#ai-核心能力",
-    "title": "VibeCoding",
+    "title": "Vibe Coding",
     "section": "1.3 AI 核心能力",
     "text": "1.3 AI 核心能力\n\n代码生成能力: 也就是通过自然语言进行交互, 然后生成对应的代码.\n上下文理解能力, 例如iflow ,他可以直接读取你的文件\n解释/修改代码: 例如, 直接让iflow 讲解这个项目架构是怎样的, 如何设计的\n多轮对话能力, 一轮对话都是在上一轮的基础上改进。\n错误诊断能力, 可以把错误直接丢给AI, 让AI来分析哪里有问题\n\n没有必要依赖特定工具, 跟重要的是理解和方法论\n在这里的选择是:xxx",
     "crumbs": [
@@ -42,7 +42,7 @@
   {
     "objectID": "index.html#section",
     "href": "index.html#section",
-    "title": "VibeCoding",
+    "title": "Vibe Coding",
     "section": "1.4 ",
     "text": "1.4",
     "crumbs": [
@@ -52,7 +52,7 @@
   {
     "objectID": "index.html#coding-方式选择",
     "href": "index.html#coding-方式选择",
-    "title": "VibeCoding",
+    "title": "Vibe Coding",
     "section": "2.1 coding 方式选择",
     "text": "2.1 coding 方式选择\n关键不是项目大小，而是需求明确度。\n\n需求模糊 → Vibe Coding（通过对话澄清）\n需求明确 → Spec Coding（按规范执行）\n\n\n2.1.1 决策流程图\n开始\n  ↓\n需求是否清晰？\n  ├─ 否 → Vibe Coding（探索阶段）\n  │       ↓\n  │       快速原型 + 对话迭代\n  │       ↓\n  │       需求是否明确？\n  │         ├─ 否 → 继续迭代\n  │         └─ 是 → 进入 Spec Coding\n  │\n  └─ 是 → Spec Coding（执行阶段）\n          ↓\n          编写规范文档\n          ↓\n          AI 按规范实现\n          ↓\n          需求变更？\n            ├─ 是 → 更新规范\n            └─ 否 → 继续开发\n\n\n2.1.2 需求明确度评估\n\n\n\n\n\n\n\n\n\n维度\n低（Vibe Coding）\n中（混合模式）\n高（Spec Coding）\n\n\n\n\n功能边界\n不确定，可能随时变化\n大部分确定，细节待定\n完全确定\n\n\n技术选型\n探索中\n基本确定\n已确定\n\n\n用户场景\n假设中\n已验证部分场景\n完全定义\n\n\n优先级\n不明确\n有初步排序\n明确排序\n\n\n约束条件\n未知\n部分已知\n完全已知\n\n\n\n\n\n2.1.3 实战案例\n\n2.1.3.1 案例 1：个人记账应用（从 Vibe 到 Spec）\n阶段 1：Vibe Coding 探索\n用户：我想做一个记账应用\nAI：好的，请问你主要想记录什么？\n用户：日常收支，每月能看到统计\nAI：明白了，我给你做一个基础版本...\n经过几轮对话，做出了一个能记账、看简单统计的原型。\n阶段 2：需求整理\n用户使用后发现： - 需要分类功能 - 需要导出数据 - 需要预算提醒\n阶段 3：Spec Coding 规范\n## 需求文档\n\n### 核心功能\n- 收支记录（含分类）\n- 月度统计\n- 预算设置和提醒\n- 数据导出（CSV）\n\n### 技术规范\n- 前端：React + TypeScript\n- 数据存储：LocalStorage\n- 图表库：Chart.js\n\n### 不做的功能\n- 云同步\n- 多币种\n阶段 4：按规范开发\n用户：按照 requirements.md 实现预算提醒功能\nAI：收到，正在实现...\n\n\n2.1.3.2 案例 2：企业级 API（直接 Spec Coding）\n用户：我要开发一个用户认证 API\n      要求：JWT 认证、邮箱验证、密码重置\n      技术栈：Node.js + Express + PostgreSQL\n      需要符合 OWASP 安全标准\n\nAI：明白了，我会按照以下规范实现：\n      1. API 接口设计\n      2. 数据库 schema\n      3. 安全验证流程\n为什么直接用 Spec Coding？\n\n需求清晰明确（JWT、邮箱验证、密码重置）\n技术栈已确定\n有明确的安全标准约束\n这是标准化的解决方案\n\n\n\n\n2.1.4 混合模式实践\n大多数项目会在 Vibe Coding 和 Spec Coding 之间切换：\n\n2.1.4.1 新功能开发\nVibe Coding（探索）\n  ↓ 验证可行\nSpec Coding（规范）\n  ↓ 实现细节\nVibe Coding（微调）\n\n\n2.1.4.2 功能重构\nSpec Coding（分析现状）\n  ↓ 制定重构计划\nVibe Coding（尝试方案）\n  ↓ 确定方案\nSpec Coding（执行重构）\n\n\n2.1.4.3 Bug 修复\nSpec Coding（定位问题）\n  ↓ 描述问题\nVibe Coding（探索解决方案）\n  ↓ 确定方案\nSpec Coding（应用修复）\n\n\n\n2.1.5 切换信号识别\n\n2.1.5.1 从 Vibe Coding 切换到 Spec Coding 的信号\n\n\n\n信号\n表现\n\n\n\n\n重复提问\nAI 开始忘记之前的需求\n\n\n功能冲突\n新实现与旧逻辑不兼容\n\n\n需要解释\n无法用对话向他人说明项目\n\n\n复杂度激增\n对话记录过长，难以追踪\n\n\n团队加入\n第二人参与开发\n\n\n\n\n\n2.1.5.2 从 Spec Coding 切换到 Vibe Coding 的信号\n\n\n\n信号\n表现\n\n\n\n\n需求变动\n规范需要频繁修改\n\n\n创新尝试\n探索新的技术方案\n\n\n用户反馈\n发现之前没考虑到的场景\n\n\n技术验证\n需要快速验证技术可行性\n\n\n概念验证\nPoC 阶段，不确定方向\n\n\n\n\n\n\n2.1.6 文档模板\n\n2.1.6.1 需求规范模板\n# [项目名称] 需求文档\n\n## 项目概述\n- 目标：\n- 用户群体：\n- 核心价值：\n\n## 功能需求\n\n### 必须做（MVP）\n- [ ] 功能 1\n- [ ] 功能 2\n\n### 应该做\n- [ ] 功能 3\n- [ ] 功能 4\n\n### 可以做\n- [ ] 功能 5\n- [ ] 功能 6\n\n### 不做\n- 功能 X：原因\n- 功能 Y：原因\n\n## 技术约束\n- 语言/框架：\n- 性能要求：\n- 安全要求：\n\n## 验收标准\n- 功能 1：如何验证\n- 功能 2：如何验证\n\n\n2.1.6.2 设计规范模板\n# [项目名称] 设计文档\n\n## 架构设计\nVibe Coding 和 Spec Coding 不是对立的，而是互补的开发模式：\n\nVibe Coding 适合探索、创新、快速验证\nSpec Coding 适合明确需求、团队协作、规模化开发\n\n明智的开发者会根据项目阶段和需求清晰度，灵活切换两种模式，最大化 AI 编程的效率。",
     "crumbs": [
@@ -62,7 +62,7 @@
   {
     "objectID": "index.html#常见陷阱与应对",
     "href": "index.html#常见陷阱与应对",
-    "title": "VibeCoding",
+    "title": "Vibe Coding",
     "section": "2.2 常见陷阱与应对",
     "text": "2.2 常见陷阱与应对\n\n2.2.1 陷阱 1：过早进入 Spec Coding\n表现： 想法还没验证就开始写详细规范\n后果： 浪费时间在可能改变的需求上\n应对： - 先用 Vibe Coding 快速做出原型 - 用户实际使用后再整理规范 - 规范只记录已验证的需求\n\n\n2.2.2 陷阱 2：一直在 Vibe Coding 中徘徊\n表现： 项目已经很大了，还在用对话方式添加功能\n后果： 上下文混乱，难以维护\n应对： - 设置明确的”规范化检查点” - 当对话超过一定长度时，整理成文档 - 定期回顾和总结需求\n\n\n2.2.3 陷阱 3：规范文档与实际代码脱节\n表现： 文档写得很好，但代码实现不一致\n后果： 文档失去价值，团队混乱\n应对： - 文档更新与代码提交同步 - 用代码生成文档（如 OpenAPI 从代码生成） - 定期文档审查\n\n\n2.2.4 陷阱 4：完全依赖 AI 的判断\n表现： 认为生成的代码和规范都是对的\n后果： 质量问题，安全隐患\n应对： - 每次生成都要人工审查 - 关键决策必须人工确认 - 建立测试和验证流程",
     "crumbs": [
@@ -72,7 +72,7 @@
   {
     "objectID": "index.html#context-管理技巧",
     "href": "index.html#context-管理技巧",
-    "title": "VibeCoding",
+    "title": "Vibe Coding",
     "section": "2.3 Context 管理技巧",
     "text": "2.3 Context 管理技巧\nContext = AI 能看到的所有背景信息\n包括：对话历史、代码文件、需求文档、设计规范、技术约束、之前的决策记录等。\nContext 管理的好坏直接决定了 AI 生成代码的质量和一致性。\n\n2.3.1 Context 的构成层次\n┌─────────────────────────────────────┐\n│      全局 Context（项目级）         │\n│  - 项目目标和技术栈                 │\n│  - 核心需求文档                     │\n│  - 架构设计决策                     │\n├─────────────────────────────────────┤\n│      会话 Context（对话级）         │\n│  - 当前对话历史                     │\n│  - 本次迭代的目标                   │\n│  - 相关代码片段                     │\n├─────────────────────────────────────┤\n│      任务 Context（任务级）         │\n│  - 具体任务描述                     │\n│  - 输入输出示例                     │\n│  - 约束条件                         │\n└─────────────────────────────────────┘\n\n\n2.3.2 核心管理原则\n\n2.3.2.1 1. 精确性原则\n只提供必要的信息，避免噪音。\n差的 Context：\n这是我的项目，我做了好多功能，现在想加一个删除功能，\n之前的代码是这样的（粘贴了 500 行代码）...\n好的 Context：\n项目：待办事项应用（React + TypeScript）\n当前任务：实现删除任务功能\n相关代码：TaskList.tsx 的删除按钮处理逻辑\n约束：删除前需要确认，删除后显示动画\n\n\n2.3.2.2 2. 结构化原则\n用清晰的结构组织信息，让 AI 容易理解。\n# Context 模板\n\n## 项目信息\n- 名称：[项目名]\n- 技术栈：[技术栈]\n- 状态：[开发中/维护中]\n\n## 当前任务\n- 目标：[要做什么]\n- 优先级：[高/中/低]\n\n## 相关代码\n[贴出关键代码片段]\n\n## 约束条件\n- [约束 1]\n- [约束 2]\n\n## 相关决策\n- [决策 1]\n- [决策 2]\n\n\n2.3.2.3 3. 一致性原则\n确保不同会话中的 Context 信息一致，避免冲突。\n做法： - 维护单一真理来源（如 requirements.md） - 重要决策记录在文档中，而不是只存在于对话里 - 定期同步和更新 Context 文档\n\n\n2.3.2.4 4. 渐进性原则\n随着项目发展，逐步丰富 Context，而不是一开始就提供所有信息。\n第一阶段：最小可行 Context\n  - 项目目标\n  - 核心需求\n\n第二阶段：补充技术 Context\n  - 技术选型\n  - 架构设计\n\n第三阶段：完善细节 Context\n  - 边缘情况\n  - 特殊约束\n\n\n\n2.3.3 实用管理策略\n\n2.3.3.1 策略 1：文档化 Context\n将重要的 Context 信息文档化，形成项目知识库。\n必需文档：\n\nPROJECT_OVERVIEW.md - 项目概述\nTECHNICAL_DECISIONS.md - 技术决策记录\nCONVENTIONS.md - 编码规范和约定\nCONTEXT_SUMMARY.md - 对话上下文摘要\n\n示例：TECHNICAL_DECISIONS.md\n# 技术决策记录\n\n## 数据存储方案\n- 决策：使用 LocalStorage 而非 IndexedDB\n- 原因：数据量小，简单够用，兼容性更好\n- 日期：2026-02-10\n\n## 状态管理方案\n- 决策：使用 React Context API 而非 Redux\n- 原因：应用规模小，Context 足够，减少复杂度\n- 日期：2026-02-10\n\n## UI 组件库\n- 决策：使用 Material-UI 而非自研\n- 原因：快速开发，组件丰富，社区活跃\n- 日期：2026-02-11\n\n\n2.3.3.2 策略 2：会话边界管理\n当对话变得太长时，创建新的会话并携带关键 Context。\n会话切换流程：\n旧会话 → 提取关键信息 → 创建新会话\n  ↓           ↓              ↓\n对话摘要   文档同步      重新初始化\n切换前的准备工作：\n# 会话摘要 - 2026-02-12\n\n## 已完成功能\n- [x] 基础记账功能\n- [x] 分类管理\n- [x] 月度统计\n\n## 当前状态\n- 正在开发：预算提醒功能\n- 遇到问题：预算计算逻辑有 bug\n\n## 重要决策\n- 预算按月统计\n- 超预算时显示红色警告\n\n## 下一步计划\n- 修复预算计算 bug\n- 实现提醒通知\n\n\n2.3.3.3 策略 3：选择性 Context\n根据任务类型，提供不同的 Context。\n\n\n\n任务类型\nContext 重点\n不需要的\n\n\n\n\n新增功能\n需求、架构、相关模块\n无关模块细节\n\n\nBug 修复\n问题代码、错误信息、相关依赖\n整个项目历史\n\n\n重构\n重构范围、目标架构、现有代码\n无关功能代码\n\n\n性能优化\n性能瓶颈代码、性能指标\n功能逻辑细节\n\n\n\n示例：Bug 修复的 Context\n项目：待办事项应用\n问题：删除任务后，任务计数不更新\n\n相关代码：\n```typescript\n// TaskList.tsx:45\nconst handleDelete = (taskId: string) =&gt; {\n  setTasks(tasks.filter(t =&gt; t.id !== taskId));\n};\n错误表现： - 删除前：显示”3 个任务” - 删除后：仍然显示”3 个任务”\n期望行为： - 删除后：应该显示”2 个任务”\n约束： - 不能改变数据结构 - 保持删除动画效果\n\n#### 策略 4：Context 压缩\n\n当 Context 太大时，进行压缩和总结。\n\n**压缩技巧：**\n\n1. **摘要化长对话**\n```markdown\n## 对话摘要（压缩前 50 轮对话）\n\n### 讨论的核心问题\n如何处理用户快速点击导致的重复提交\n\n### 尝试的方案\n1. 按钮禁用 - 效果不佳，用户体验差\n2. 防抖 - 可以，但延迟感明显\n3. 节流 - 效果最好，平衡了性能和体验\n\n### 最终决策\n使用节流方案，500ms 内只处理一次点击\n\n只提供关键代码\n\n// 完整代码：200 行\n\n// 关键部分：只给 AI 这 10 行\nconst handleSubmit = throttle(async (data) =&gt; {\n  await api.submit(data);\n}, 500);\n\n用抽象代替细节\n\n不用：详细说明每个函数的实现细节\n只用：说明函数的输入输出和行为\n\n\n2.3.3.4 策略 5：Context 版本控制\n对重要的 Context 文档进行版本管理。\ncontext/\n├── v1-initial/\n│   ├── requirements.md\n│   └── design.md\n├── v2-phase1/\n│   ├── requirements.md\n│   ├── design.md\n│   └── technical-decisions.md\n└── current/\n    ├── requirements.md\n    ├── design.md\n    ├── technical-decisions.md\n    └── context-summary.md\n好处： - 可以回溯到历史状态 - 了解 Context 的演变 - 方便团队成员了解项目进展\n\n\n\n2.3.4 常见 Context 问题\n\n2.3.4.1 问题 1：Context 冲突\n表现： AI 收到的信息互相矛盾\n原因： - 不同文档描述不一致 - 对话中的决策与文档冲突 - 多人协作时的理解差异\n解决： - 建立单一真理来源 - 决策变更时更新所有相关文档 - 定期进行 Context 一致性检查\n\n\n2.3.4.2 问题 2：Context 污染\n表现： 无关信息干扰 AI 的判断\n原因： - 提供了过多的历史对话 - 包含了已废弃的代码 - 混杂了多个未决任务的讨论\n解决： - 定期清理无关信息 - 标记已废弃的内容 - 每次会话聚焦单一任务\n\n\n2.3.4.3 问题 3：Context 遗失\n表现： 重要的信息没有被 AI 看到\n原因： - 对话太长，早期信息被遗忘 - 关键决策只在对话中提及，未文档化 - 多个会话间缺乏信息传递\n解决： - 重要决策立即记录到文档 - 会话切换时主动携带关键 Context - 定期回顾和总结对话内容\n\n\n2.3.4.4 问题 4：Context 过载\n表现： 提供的信息太多，AI 难以抓住重点\n原因： - 想一次性给 AI 完整项目上下文 - 不分主次地包含所有细节\n解决： - 按”需要知道”原则提供信息 - 分层次组织 Context - 使用结构化的摘要\n\n\n\n2.3.5 Context 管理清单\n\n2.3.5.1 新项目启动时\n\n创建项目概述文档\n确定技术栈并记录\n建立编码规范文档\n设计文档目录结构\n\n\n\n2.3.5.2 功能开发前\n\n明确功能需求和约束\n提取相关代码片段\n查看相关技术决策\n准备测试数据示例\n\n\n\n2.3.5.3 会话开始时\n\n说明项目背景\n描述当前任务\n提供必要的代码\n明确约束条件\n\n\n\n2.3.5.4 会话进行中\n\n记录重要的决策\n标记待确认的事项\n及时补充新发现的信息\n控制会话长度\n\n\n\n2.3.5.5 会话结束时\n\n总结本次会话成果\n更新相关文档\n记录未解决的问题\n准备下次会话的 Context\n\n\n\n\n2.3.6 工具支持\n\n2.3.6.1 Context 文档模板\n# Context 模板\n\n## 元信息\n- 项目名称：\n- 最后更新：\n- 相关文件：\n- 负责人：\n\n## 全局 Context\n### 项目目标\n### 技术栈\n### 架构设计\n### 编码规范\n\n## 会话 Context\n### 对话摘要\n### 已讨论的方案\n### 选择的方案及原因\n### 待决事项\n\n## 代码 Context\n### 核心模块\n### 数据模型\n### API 接口\n### 已知限制\n\n## 参考\n### 相关文档\n### 外部资源\n### 类似项目\nContext 管理是 Vibe Coding 的核心技能之一。好的 Context 管理能够：\n\n提高代码质量：AI 有足够的背景信息做出正确决策\n保持一致性：确保不同会话的输出风格统一\n提升效率：减少反复解释和返工\n降低风险：避免遗忘重要的约束和决策\n\nContext 管理不是一次性的工作，而是贯穿整个项目开发过程的持续实践。",
     "crumbs": [
