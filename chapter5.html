@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; 环境搭建和代码运行基础 – VibeCoding</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter6.html" rel="next">
+<link href="./chapter4.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter5.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">环境搭建和代码运行基础</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">VibeCoding</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">前言</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">从搬一块砖到造一栋房</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">从需求到 Prompt：让 AI 听懂你的话</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">从代码到产品：迭代与优化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">实战：从 0 到 1 开发个人工具</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">环境搭建和代码运行基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">开发工具和 AI 调教指南</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">产品思维与文档驱动</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">项目开发基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">界面(UI)和交互(UX)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">数据持久化和数据库</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">后端API开发</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">安全与用户认证</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">测试框架</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Localhost 和公网访问</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作<img src="images/clipboard-3653818563.png" class="img-fluid" width="350"></span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">云服务器运维和项目部署</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Seo, 分享 和数据统计</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">用户反馈和产品迭代</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">实践</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#代码格式演变" id="toc-代码格式演变" class="nav-link active" data-scroll-target="#代码格式演变"><span class="header-section-number">6.1</span> 代码格式演变</a>
+  <ul class="collapse">
+  <li><a href="#从简单到复杂" id="toc-从简单到复杂" class="nav-link" data-scroll-target="#从简单到复杂"><span class="header-section-number">6.1.1</span> 从简单到复杂</a></li>
+  <li><a href="#格式-1-单文件-html" id="toc-格式-1-单文件-html" class="nav-link" data-scroll-target="#格式-1-单文件-html"><span class="header-section-number">6.1.2</span> 格式 1: 单文件 HTML</a></li>
+  <li><a href="#格式-2-多文件分离" id="toc-格式-2-多文件分离" class="nav-link" data-scroll-target="#格式-2-多文件分离"><span class="header-section-number">6.1.3</span> 格式 2: 多文件分离</a></li>
+  <li><a href="#格式-3-模块化-javascript" id="toc-格式-3-模块化-javascript" class="nav-link" data-scroll-target="#格式-3-模块化-javascript"><span class="header-section-number">6.1.4</span> 格式 3: 模块化 JavaScript</a></li>
+  <li><a href="#格式-4-typescript" id="toc-格式-4-typescript" class="nav-link" data-scroll-target="#格式-4-typescript"><span class="header-section-number">6.1.5</span> 格式 4: TypeScript</a></li>
+  <li><a href="#什么时候用什么格式" id="toc-什么时候用什么格式" class="nav-link" data-scroll-target="#什么时候用什么格式"><span class="header-section-number">6.1.6</span> 什么时候用什么格式?</a></li>
+  <li><a href="#ai-为什么给出不同格式" id="toc-ai-为什么给出不同格式" class="nav-link" data-scroll-target="#ai-为什么给出不同格式"><span class="header-section-number">6.1.7</span> AI 为什么给出不同格式?</a></li>
+  </ul></li>
+  <li><a href="#技术栈概念" id="toc-技术栈概念" class="nav-link" data-scroll-target="#技术栈概念"><span class="header-section-number">6.2</span> 技术栈概念</a>
+  <ul class="collapse">
+  <li><a href="#什么是技术栈" id="toc-什么是技术栈" class="nav-link" data-scroll-target="#什么是技术栈"><span class="header-section-number">6.2.1</span> 什么是技术栈?</a></li>
+  <li><a href="#技术栈的分层架构" id="toc-技术栈的分层架构" class="nav-link" data-scroll-target="#技术栈的分层架构"><span class="header-section-number">6.2.2</span> 技术栈的分层架构</a></li>
+  <li><a href="#前端技术" id="toc-前端技术" class="nav-link" data-scroll-target="#前端技术"><span class="header-section-number">6.2.3</span> 前端技术</a></li>
+  <li><a href="#后端技术" id="toc-后端技术" class="nav-link" data-scroll-target="#后端技术"><span class="header-section-number">6.2.4</span> 后端技术</a></li>
+  <li><a href="#数据库技术" id="toc-数据库技术" class="nav-link" data-scroll-target="#数据库技术"><span class="header-section-number">6.2.5</span> 数据库技术</a></li>
+  <li><a href="#本教程采用的技术栈" id="toc-本教程采用的技术栈" class="nav-link" data-scroll-target="#本教程采用的技术栈"><span class="header-section-number">6.2.6</span> 本教程采用的技术栈</a></li>
+  <li><a href="#如何快速识别项目技术栈" id="toc-如何快速识别项目技术栈" class="nav-link" data-scroll-target="#如何快速识别项目技术栈"><span class="header-section-number">6.2.7</span> 如何快速识别项目技术栈?</a></li>
+  <li><a href="#技术栈选择原则" id="toc-技术栈选择原则" class="nav-link" data-scroll-target="#技术栈选择原则"><span class="header-section-number">6.2.8</span> 技术栈选择原则</a></li>
+  </ul></li>
+  <li><a href="#浏览器和服务器基础" id="toc-浏览器和服务器基础" class="nav-link" data-scroll-target="#浏览器和服务器基础"><span class="header-section-number">6.3</span> 浏览器和服务器基础</a>
+  <ul class="collapse">
+  <li><a href="#浏览器和服务器的职责" id="toc-浏览器和服务器的职责" class="nav-link" data-scroll-target="#浏览器和服务器的职责"><span class="header-section-number">6.3.1</span> 浏览器和服务器的职责</a></li>
+  <li><a href="#浏览器-client" id="toc-浏览器-client" class="nav-link" data-scroll-target="#浏览器-client"><span class="header-section-number">6.3.2</span> 浏览器 (Client)</a></li>
+  <li><a href="#服务器-server" id="toc-服务器-server" class="nav-link" data-scroll-target="#服务器-server"><span class="header-section-number">6.3.3</span> 服务器 (Server)</a></li>
+  <li><a href="#客户端代码-vs-服务端代码" id="toc-客户端代码-vs-服务端代码" class="nav-link" data-scroll-target="#客户端代码-vs-服务端代码"><span class="header-section-number">6.3.4</span> 客户端代码 vs 服务端代码</a></li>
+  <li><a href="#开发环境-vs-生产环境" id="toc-开发环境-vs-生产环境" class="nav-link" data-scroll-target="#开发环境-vs-生产环境"><span class="header-section-number">6.3.5</span> 开发环境 vs 生产环境</a></li>
+  <li><a href="#为什么需要编译" id="toc-为什么需要编译" class="nav-link" data-scroll-target="#为什么需要编译"><span class="header-section-number">6.3.6</span> 为什么需要编译?</a></li>
+  </ul></li>
+  <li><a href="#terminal-终端入门" id="toc-terminal-终端入门" class="nav-link" data-scroll-target="#terminal-终端入门"><span class="header-section-number">6.4</span> Terminal 终端入门</a>
+  <ul class="collapse">
+  <li><a href="#什么是终端" id="toc-什么是终端" class="nav-link" data-scroll-target="#什么是终端"><span class="header-section-number">6.4.1</span> 什么是终端?</a></li>
+  <li><a href="#终端shell命令行的区别" id="toc-终端shell命令行的区别" class="nav-link" data-scroll-target="#终端shell命令行的区别"><span class="header-section-number">6.4.2</span> 终端、Shell、命令行的区别</a></li>
+  <li><a href="#打开终端" id="toc-打开终端" class="nav-link" data-scroll-target="#打开终端"><span class="header-section-number">6.4.3</span> 打开终端</a></li>
+  <li><a href="#基本命令" id="toc-基本命令" class="nav-link" data-scroll-target="#基本命令"><span class="header-section-number">6.4.4</span> 基本命令</a></li>
+  <li><a href="#终端快捷键" id="toc-终端快捷键" class="nav-link" data-scroll-target="#终端快捷键"><span class="header-section-number">6.4.5</span> 终端快捷键</a></li>
+  <li><a href="#复制粘贴" id="toc-复制粘贴" class="nav-link" data-scroll-target="#复制粘贴"><span class="header-section-number">6.4.6</span> 复制粘贴</a></li>
+  <li><a href="#常用技巧" id="toc-常用技巧" class="nav-link" data-scroll-target="#常用技巧"><span class="header-section-number">6.4.7</span> 常用技巧</a></li>
+  </ul></li>
+  <li><a href="#依赖和项目配置" id="toc-依赖和项目配置" class="nav-link" data-scroll-target="#依赖和项目配置"><span class="header-section-number">6.5</span> 依赖和项目配置</a>
+  <ul class="collapse">
+  <li><a href="#什么是依赖" id="toc-什么是依赖" class="nav-link" data-scroll-target="#什么是依赖"><span class="header-section-number">6.5.1</span> 什么是依赖?</a></li>
+  <li><a href="#为什么需要依赖" id="toc-为什么需要依赖" class="nav-link" data-scroll-target="#为什么需要依赖"><span class="header-section-number">6.5.2</span> 为什么需要依赖?</a></li>
+  <li><a href="#nvm-node-版本管理" id="toc-nvm-node-版本管理" class="nav-link" data-scroll-target="#nvm-node-版本管理"><span class="header-section-number">6.5.3</span> nvm: Node 版本管理</a></li>
+  <li><a href="#pnpm-包管理工具" id="toc-pnpm-包管理工具" class="nav-link" data-scroll-target="#pnpm-包管理工具"><span class="header-section-number">6.5.4</span> pnpm: 包管理工具</a></li>
+  <li><a href="#常用-pnpm-命令" id="toc-常用-pnpm-命令" class="nav-link" data-scroll-target="#常用-pnpm-命令"><span class="header-section-number">6.5.5</span> 常用 pnpm 命令</a></li>
+  <li><a href="#package.json" id="toc-package.json" class="nav-link" data-scroll-target="#package.json"><span class="header-section-number">6.5.6</span> package.json</a></li>
+  <li><a href="#pnpm-lock.yaml" id="toc-pnpm-lock.yaml" class="nav-link" data-scroll-target="#pnpm-lock.yaml"><span class="header-section-number">6.5.7</span> pnpm-lock.yaml</a></li>
+  <li><a href="#node_modules" id="toc-node_modules" class="nav-link" data-scroll-target="#node_modules"><span class="header-section-number">6.5.8</span> node_modules</a></li>
+  </ul></li>
+  <li><a href="#模型和工具" id="toc-模型和工具" class="nav-link" data-scroll-target="#模型和工具"><span class="header-section-number">6.6</span> 模型和工具</a>
+  <ul class="collapse">
+  <li><a href="#ai-模型" id="toc-ai-模型" class="nav-link" data-scroll-target="#ai-模型"><span class="header-section-number">6.6.1</span> AI 模型</a></li>
+  <li><a href="#cli-工具" id="toc-cli-工具" class="nav-link" data-scroll-target="#cli-工具"><span class="header-section-number">6.6.2</span> CLI 工具</a></li>
+  <li><a href="#ide-工具" id="toc-ide-工具" class="nav-link" data-scroll-target="#ide-工具"><span class="header-section-number">6.6.3</span> IDE 工具</a></li>
+  <li><a href="#如何选择工具" id="toc-如何选择工具" class="nav-link" data-scroll-target="#如何选择工具"><span class="header-section-number">6.6.4</span> 如何选择工具?</a></li>
+  <li><a href="#glm-模型配置" id="toc-glm-模型配置" class="nav-link" data-scroll-target="#glm-模型配置"><span class="header-section-number">6.6.5</span> GLM 模型配置</a></li>
+  </ul></li>
+  <li><a href="#创建项目" id="toc-创建项目" class="nav-link" data-scroll-target="#创建项目"><span class="header-section-number">6.7</span> 创建项目</a>
+  <ul class="collapse">
+  <li><a href="#文件夹命名规范" id="toc-文件夹命名规范" class="nav-link" data-scroll-target="#文件夹命名规范"><span class="header-section-number">6.7.1</span> 文件夹命名规范</a></li>
+  <li><a href="#使用脚手架创建项目" id="toc-使用脚手架创建项目" class="nav-link" data-scroll-target="#使用脚手架创建项目"><span class="header-section-number">6.7.2</span> 使用脚手架创建项目</a></li>
+  <li><a href="#next.js-项目创建" id="toc-next.js-项目创建" class="nav-link" data-scroll-target="#next.js-项目创建"><span class="header-section-number">6.7.3</span> Next.js 项目创建</a></li>
+  <li><a href="#启动开发服务器" id="toc-启动开发服务器" class="nav-link" data-scroll-target="#启动开发服务器"><span class="header-section-number">6.7.4</span> 启动开发服务器</a></li>
+  <li><a href="#让-ai-通过脚手架创建项目" id="toc-让-ai-通过脚手架创建项目" class="nav-link" data-scroll-target="#让-ai-通过脚手架创建项目"><span class="header-section-number">6.7.5</span> 让 AI 通过脚手架创建项目</a></li>
+  <li><a href="#其他常用脚手架" id="toc-其他常用脚手架" class="nav-link" data-scroll-target="#其他常用脚手架"><span class="header-section-number">6.7.6</span> 其他常用脚手架</a></li>
+  </ul></li>
+  <li><a href="#localhost-和端口" id="toc-localhost-和端口" class="nav-link" data-scroll-target="#localhost-和端口"><span class="header-section-number">6.8</span> Localhost 和端口</a>
+  <ul class="collapse">
+  <li><a href="#什么是-localhost" id="toc-什么是-localhost" class="nav-link" data-scroll-target="#什么是-localhost"><span class="header-section-number">6.8.1</span> 什么是 Localhost?</a></li>
+  <li><a href="#什么是端口" id="toc-什么是端口" class="nav-link" data-scroll-target="#什么是端口"><span class="header-section-number">6.8.2</span> 什么是端口?</a></li>
+  <li><a href="#常见端口" id="toc-常见端口" class="nav-link" data-scroll-target="#常见端口"><span class="header-section-number">6.8.3</span> 常见端口</a></li>
+  <li><a href="#端口占用问题" id="toc-端口占用问题" class="nav-link" data-scroll-target="#端口占用问题"><span class="header-section-number">6.8.4</span> 端口占用问题</a></li>
+  <li><a href="#启动开发服务器-1" id="toc-启动开发服务器-1" class="nav-link" data-scroll-target="#启动开发服务器-1"><span class="header-section-number">6.8.5</span> 启动开发服务器</a></li>
+  <li><a href="#停止开发服务器" id="toc-停止开发服务器" class="nav-link" data-scroll-target="#停止开发服务器"><span class="header-section-number">6.8.6</span> 停止开发服务器</a></li>
+  <li><a href="#开发服务器-vs-生产服务器" id="toc-开发服务器-vs-生产服务器" class="nav-link" data-scroll-target="#开发服务器-vs-生产服务器"><span class="header-section-number">6.8.7</span> 开发服务器 vs 生产服务器</a></li>
+  <li><a href="#端口安全" id="toc-端口安全" class="nav-link" data-scroll-target="#端口安全"><span class="header-section-number">6.8.8</span> 端口安全</a></li>
+  </ul></li>
+  <li><a href="#实践练习" id="toc-实践练习" class="nav-link" data-scroll-target="#实践练习"><span class="header-section-number">6.9</span> 实践练习</a>
+  <ul class="collapse">
+  <li><a href="#练习-1-创建简单的-html-项目" id="toc-练习-1-创建简单的-html-项目" class="nav-link" data-scroll-target="#练习-1-创建简单的-html-项目"><span class="header-section-number">6.9.1</span> 练习 1: 创建简单的 HTML 项目</a></li>
+  <li><a href="#练习-2-创建-next.js-项目" id="toc-练习-2-创建-next.js-项目" class="nav-link" data-scroll-target="#练习-2-创建-next.js-项目"><span class="header-section-number">6.9.2</span> 练习 2: 创建 Next.js 项目</a></li>
+  <li><a href="#练习-3-使用终端命令" id="toc-练习-3-使用终端命令" class="nav-link" data-scroll-target="#练习-3-使用终端命令"><span class="header-section-number">6.9.3</span> 练习 3: 使用终端命令</a></li>
+  <li><a href="#练习-4-理解技术栈" id="toc-练习-4-理解技术栈" class="nav-link" data-scroll-target="#练习-4-理解技术栈"><span class="header-section-number">6.9.4</span> 练习 4: 理解技术栈</a></li>
+  </ul></li>
+  <li><a href="#总结" id="toc-总结" class="nav-link" data-scroll-target="#总结"><span class="header-section-number">6.10</span> 总结</a>
+  <ul class="collapse">
+  <li><a href="#核心概念" id="toc-核心概念" class="nav-link" data-scroll-target="#核心概念"><span class="header-section-number">6.10.1</span> 核心概念</a></li>
+  <li><a href="#关键技能" id="toc-关键技能" class="nav-link" data-scroll-target="#关键技能"><span class="header-section-number">6.10.2</span> 关键技能</a></li>
+  <li><a href="#常见问题" id="toc-常见问题" class="nav-link" data-scroll-target="#常见问题"><span class="header-section-number">6.10.3</span> 常见问题</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><span class="header-section-number">6.10.4</span> </a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">环境搭建和代码运行基础</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="images/clipboard-555492092.png" class="img-fluid" width="350"></p>
+<p>前四章我们学习了产品思维、Prompt 技巧、代码审查优化和实战开发。现在，让我们深入理解代码运行的基础环境。</p>
+<p><strong>为什么需要这一章?</strong></p>
+<p>很多新手会遇到这些问题: - AI 给了 <code>.html</code> 文件，直接打开就能用；但给了 <code>.ts</code> 文件，却不知道怎么运行 - 看到各种技术名词（TypeScript、Next.js、Node.js），不知道它们是做什么的 - 拿到 AI 生成的代码，逐个文件手动创建，结果跑不起来 - 不理解 localhost、端口、服务器这些概念</p>
+<p><strong>这一章的目标:</strong> - 理解代码格式的演变和适用场景 - 掌握技术栈的基本概念 - 学会使用终端和包管理工具 - 能够正确创建和运行项目</p>
+<section id="代码格式演变" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="代码格式演变"><span class="header-section-number">6.1</span> 代码格式演变</h2>
+<section id="从简单到复杂" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="从简单到复杂"><span class="header-section-number">6.1.1</span> 从简单到复杂</h3>
+<p>代码格式随着项目复杂度在演变:</p>
+<pre><code>单文件 → 多文件 → 模块化 → TypeScript</code></pre>
+</section>
+<section id="格式-1-单文件-html" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="格式-1-单文件-html"><span class="header-section-number">6.1.2</span> 格式 1: 单文件 HTML</h3>
+<p><strong>适用场景:</strong> 简单的原型、个人小工具</p>
+<p><strong>特点:</strong> - 所有代码在一个文件中 - 无需编译，直接用浏览器打开 - 简单快速，适合 MVP 阶段</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!DOCTYPE</span> html<span class="dt">&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">html</span><span class="dt">&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>我的应用<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">style</span><span class="dt">&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    body { <span class="kw">font-family</span><span class="ch">:</span> <span class="dv">Arial</span><span class="op">;</span> }</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">.button</span> { <span class="kw">background</span><span class="ch">:</span> <span class="cn">blue</span><span class="op">;</span> <span class="kw">color</span><span class="ch">:</span> <span class="cn">white</span><span class="op">;</span> }</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">style</span><span class="dt">&gt;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h1</span><span class="dt">&gt;</span>欢迎使用<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> class</span><span class="op">=</span><span class="st">"button"</span><span class="ot"> onclick</span><span class="op">=</span><span class="st">"alert('Hello!')"</span><span class="dt">&gt;</span>点击<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">'应用已加载'</span>)<span class="op">;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>优点:</strong> - ✅ 简单，一个文件搞定 - ✅ 无需任何工具 - ✅ 立即可以运行</p>
+<p><strong>缺点:</strong> - ❌ 代码难以维护 - ❌ 没有类型检查 - ❌ 不适合大型项目</p>
+</section>
+<section id="格式-2-多文件分离" class="level3" data-number="6.1.3">
+<h3 data-number="6.1.3" class="anchored" data-anchor-id="格式-2-多文件分离"><span class="header-section-number">6.1.3</span> 格式 2: 多文件分离</h3>
+<p><strong>适用场景:</strong> 中小型项目</p>
+<p><strong>特点:</strong> - HTML、CSS、JavaScript 分离 - 提高代码可读性和可维护性</p>
+<p><strong>文件结构:</strong></p>
+<pre><code>project/
+├── index.html
+├── style.css
+└── script.js</code></pre>
+<p><strong>index.html:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!DOCTYPE</span> html<span class="dt">&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">html</span><span class="dt">&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>我的应用<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">"stylesheet"</span><span class="ot"> href</span><span class="op">=</span><span class="st">"style.css"</span><span class="dt">&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h1</span><span class="dt">&gt;</span>欢迎使用<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> class</span><span class="op">=</span><span class="st">"button"</span><span class="ot"> onclick</span><span class="op">=</span><span class="st">"app.sayHello()"</span><span class="dt">&gt;</span>点击<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> src</span><span class="op">=</span><span class="st">"script.js"</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>style.css:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode css code-with-copy"><code class="sourceCode css"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>body { <span class="kw">font-family</span><span class="ch">:</span> <span class="dv">Arial</span><span class="op">;</span> }</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.button</span> { <span class="kw">background</span><span class="ch">:</span> <span class="cn">blue</span><span class="op">;</span> <span class="kw">color</span><span class="ch">:</span> <span class="cn">white</span><span class="op">;</span> <span class="kw">padding</span><span class="ch">:</span> <span class="dv">10</span><span class="dt">px</span><span class="op">;</span> }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>script.js:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> app <span class="op">=</span> {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">sayHello</span><span class="op">:</span> <span class="kw">function</span>() {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">alert</span>(<span class="st">'Hello!'</span>)<span class="op">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">'应用已加载'</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>优点:</strong> - ✅ 代码组织清晰 - ✅ 易于维护 - ✅ 仍然可以直接用浏览器打开</p>
+<p><strong>缺点:</strong> - ❌ 仍然没有类型检查 - ❌ 没有模块化</p>
+</section>
+<section id="格式-3-模块化-javascript" class="level3" data-number="6.1.4">
+<h3 data-number="6.1.4" class="anchored" data-anchor-id="格式-3-模块化-javascript"><span class="header-section-number">6.1.4</span> 格式 3: 模块化 JavaScript</h3>
+<p><strong>适用场景:</strong> 中大型项目</p>
+<p><strong>特点:</strong> - 使用 ES6 模块（import/export） - 代码按功能拆分成多个模块</p>
+<p><strong>文件结构:</strong></p>
+<pre><code>project/
+├── index.html
+├── js/
+│   ├── main.js
+│   ├── utils.js
+│   └── api.js
+└── style.css</code></pre>
+<p><strong>main.js:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { formatDate } <span class="im">from</span> <span class="st">'./utils.js'</span><span class="op">;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { fetchUser } <span class="im">from</span> <span class="st">'./api.js'</span><span class="op">;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">init</span>() {</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> user <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetchUser</span>()<span class="op">;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="vs">`用户: </span><span class="sc">${</span>user<span class="op">.</span><span class="at">name</span><span class="sc">}</span><span class="vs">, 创建于: </span><span class="sc">${</span><span class="fu">formatDate</span>(user<span class="op">.</span><span class="at">createdAt</span>)<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">init</span>()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>utils.js:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">formatDate</span>(date) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Date</span>(date)<span class="op">.</span><span class="fu">toLocaleDateString</span>()<span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>api.js:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">async</span> <span class="kw">function</span> <span class="fu">fetchUser</span>() {</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> response <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(<span class="st">'/api/user'</span>)<span class="op">;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> response<span class="op">.</span><span class="fu">json</span>()<span class="op">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>index.html:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!DOCTYPE</span> html<span class="dt">&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">html</span><span class="dt">&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>我的应用<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">"stylesheet"</span><span class="ot"> href</span><span class="op">=</span><span class="st">"style.css"</span><span class="dt">&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">h1</span><span class="dt">&gt;</span>我的应用<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> type=</span><span class="st">"module"</span><span class="ot"> src</span><span class="op">=</span><span class="st">"js/main.js"</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>优点:</strong> - ✅ 代码模块化，易于维护 - ✅ 可以复用代码 - ✅ 清晰的依赖关系</p>
+<p><strong>缺点:</strong> - ❌ 仍然没有类型检查 - ❌ 需要现代浏览器支持</p>
+</section>
+<section id="格式-4-typescript" class="level3" data-number="6.1.5">
+<h3 data-number="6.1.5" class="anchored" data-anchor-id="格式-4-typescript"><span class="header-section-number">6.1.5</span> 格式 4: TypeScript</h3>
+<p><strong>适用场景:</strong> 大型项目、团队协作</p>
+<p><strong>特点:</strong> - 添加类型系统 - 需要编译成 JavaScript 才能运行 - 更好的开发体验和代码质量</p>
+<p><strong>文件结构:</strong></p>
+<pre><code>project/
+├── src/
+│   ├── main.ts
+│   ├── utils.ts
+│   └── api.ts
+├── dist/          # 编译后的 JavaScript
+├── package.json
+├── tsconfig.json
+└── index.html</code></pre>
+<p><strong>main.ts:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> User {</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  id<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  name<span class="op">:</span> <span class="dt">string</span><span class="op">;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  createdAt<span class="op">:</span> <span class="bu">Date</span><span class="op">;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">init</span>() {</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> user <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetchUser</span>()<span class="op">;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="vs">`用户: </span><span class="sc">${</span>user<span class="op">.</span><span class="at">name</span><span class="sc">}</span><span class="vs">, 创建于: </span><span class="sc">${</span><span class="fu">formatDate</span>(user<span class="op">.</span><span class="at">createdAt</span>)<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="fu">init</span>()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>为什么需要编译?</strong></p>
+<pre><code>TypeScript → 编译器 → JavaScript
+   (类型检查)      (浏览器能运行)</code></pre>
+<p><strong>优点:</strong> - ✅ 类型安全，减少错误 - ✅ 更好的 IDE 支持 - ✅ 代码自文档化 - ✅ 适合大型项目</p>
+<p><strong>缺点:</strong> - ❌ 需要编译步骤 - ❌ 学习曲线较陡 - ❌ 开发环境复杂</p>
+</section>
+<section id="什么时候用什么格式" class="level3" data-number="6.1.6">
+<h3 data-number="6.1.6" class="anchored" data-anchor-id="什么时候用什么格式"><span class="header-section-number">6.1.6</span> 什么时候用什么格式?</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>项目类型</th>
+<th>推荐格式</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>个人小工具</td>
+<td>单文件 HTML</td>
+<td>简单快速</td>
+</tr>
+<tr class="even">
+<td>原型验证</td>
+<td>单文件或多文件</td>
+<td>快速迭代</td>
+</tr>
+<tr class="odd">
+<td>小型项目</td>
+<td>多文件分离</td>
+<td>易于维护</td>
+</tr>
+<tr class="even">
+<td>中型项目</td>
+<td>模块化 JavaScript</td>
+<td>代码组织清晰</td>
+</tr>
+<tr class="odd">
+<td>大型项目</td>
+<td>TypeScript + 框架</td>
+<td>类型安全，可维护</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ai-为什么给出不同格式" class="level3" data-number="6.1.7">
+<h3 data-number="6.1.7" class="anchored" data-anchor-id="ai-为什么给出不同格式"><span class="header-section-number">6.1.7</span> AI 为什么给出不同格式?</h3>
+<p><strong>AI 会根据你的需求选择合适的格式:</strong></p>
+<pre><code>简单需求 → .html 文件
+复杂需求 → .ts/.tsx 文件</code></pre>
+<p><strong>示例:</strong></p>
+<p><strong>需求 1: 做一个简单的计算器</strong></p>
+<pre><code>AI 输出: calculator.html
+原因: 功能简单，单文件足够</code></pre>
+<p><strong>需求 2: 做一个完整的电商网站</strong></p>
+<pre><code>AI 输出: Next.js 项目 (TypeScript)
+原因: 功能复杂，需要类型安全和模块化</code></pre>
+<p><strong>理解这一点很重要:</strong> - 不是所有代码都需要复杂的环境 - 根据项目复杂度选择合适的格式 - 简单的问题用简单的方案</p>
+</section>
+</section>
+<section id="技术栈概念" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="技术栈概念"><span class="header-section-number">6.2</span> 技术栈概念</h2>
+<section id="什么是技术栈" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="什么是技术栈"><span class="header-section-number">6.2.1</span> 什么是技术栈?</h3>
+<p><strong>技术栈 = 开发项目使用的一组技术</strong></p>
+<p>就像做一道菜需要多种食材，开发一个项目需要多种技术。</p>
+</section>
+<section id="技术栈的分层架构" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="技术栈的分层架构"><span class="header-section-number">6.2.2</span> 技术栈的分层架构</h3>
+<pre><code>┌─────────────────────────────────────┐
+│      前端 (Frontend)               │
+│  - HTML/CSS/JavaScript             │
+│  - React/Vue/Next.js               │
+│  - TypeScript                      │
+├─────────────────────────────────────┤
+│      后端 (Backend)                │
+│  - Node.js/Python/Java             │
+│  - Express/FastAPI                 │
+│  - API 接口                        │
+├─────────────────────────────────────┤
+│      数据库 (Database)             │
+│  - PostgreSQL/MySQL/MongoDB        │
+│  - Redis/Memcached                 │
+└─────────────────────────────────────┘</code></pre>
+</section>
+<section id="前端技术" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="前端技术"><span class="header-section-number">6.2.3</span> 前端技术</h3>
+<p><strong>职责:</strong> 在浏览器中运行，处理用户界面和交互</p>
+<p><strong>常见技术:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>层级</th>
+<th>技术</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>基础</strong></td>
+<td>HTML</td>
+<td>页面结构</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>CSS</td>
+<td>页面样式</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>JavaScript</td>
+<td>页面逻辑</td>
+</tr>
+<tr class="even">
+<td><strong>框架</strong></td>
+<td>React</td>
+<td>用户界面库</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Vue</td>
+<td>渐进式框架</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Next.js</td>
+<td>React 框架</td>
+</tr>
+<tr class="odd">
+<td><strong>类型</strong></td>
+<td>TypeScript</td>
+<td>类型系统</td>
+</tr>
+<tr class="even">
+<td><strong>构建</strong></td>
+<td>Webpack</td>
+<td>代码打包</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Vite</td>
+<td>快速构建工具</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="后端技术" class="level3" data-number="6.2.4">
+<h3 data-number="6.2.4" class="anchored" data-anchor-id="后端技术"><span class="header-section-number">6.2.4</span> 后端技术</h3>
+<p><strong>职责:</strong> 在服务器上运行，处理业务逻辑和数据</p>
+<p><strong>常见技术:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>语言</th>
+<th>框架</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Node.js</strong></td>
+<td>Express</td>
+<td>JavaScript 全栈</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Fastify</td>
+<td>高性能</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>NestJS</td>
+<td>企业级框架</td>
+</tr>
+<tr class="even">
+<td><strong>Python</strong></td>
+<td>FastAPI</td>
+<td>现代、快速</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Flask</td>
+<td>轻量级</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Django</td>
+<td>全功能</td>
+</tr>
+<tr class="odd">
+<td><strong>Java</strong></td>
+<td>Spring Boot</td>
+<td>企业级</td>
+</tr>
+<tr class="even">
+<td><strong>Go</strong></td>
+<td>Gin</td>
+<td>高性能</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="数据库技术" class="level3" data-number="6.2.5">
+<h3 data-number="6.2.5" class="anchored" data-anchor-id="数据库技术"><span class="header-section-number">6.2.5</span> 数据库技术</h3>
+<p><strong>职责:</strong> 存储和管理数据</p>
+<p><strong>常见数据库:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>数据库</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>关系型</strong></td>
+<td>PostgreSQL</td>
+<td>功能强大</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>MySQL</td>
+<td>流行</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>SQLite</td>
+<td>轻量级</td>
+</tr>
+<tr class="even">
+<td><strong>文档型</strong></td>
+<td>MongoDB</td>
+<td>灵活</td>
+</tr>
+<tr class="odd">
+<td><strong>缓存</strong></td>
+<td>Redis</td>
+<td>快速</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Memcached</td>
+<td>简单</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="本教程采用的技术栈" class="level3" data-number="6.2.6">
+<h3 data-number="6.2.6" class="anchored" data-anchor-id="本教程采用的技术栈"><span class="header-section-number">6.2.6</span> 本教程采用的技术栈</h3>
+<p><strong>为什么选择这套技术栈?</strong></p>
+<pre><code>Next.js + TypeScript + PostgreSQL</code></pre>
+<p><strong>原因:</strong></p>
+<ol type="1">
+<li><strong>Next.js</strong>
+<ul>
+<li>React 生态最成熟</li>
+<li>服务端渲染，SEO 友好</li>
+<li>内置路由、API 路由</li>
+<li>部署简单</li>
+</ul></li>
+<li><strong>TypeScript</strong>
+<ul>
+<li>类型安全，减少错误</li>
+<li>更好的开发体验</li>
+<li>适合大型项目</li>
+</ul></li>
+<li><strong>PostgreSQL</strong>
+<ul>
+<li>功能强大，支持复杂查询</li>
+<li>开源免费</li>
+<li>企业级数据库</li>
+</ul></li>
+</ol>
+</section>
+<section id="如何快速识别项目技术栈" class="level3" data-number="6.2.7">
+<h3 data-number="6.2.7" class="anchored" data-anchor-id="如何快速识别项目技术栈"><span class="header-section-number">6.2.7</span> 如何快速识别项目技术栈?</h3>
+<p><strong>方法 1: 查看 package.json</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"name"</span><span class="fu">:</span> <span class="st">"my-project"</span><span class="fu">,</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"dependencies"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"next"</span><span class="fu">:</span> <span class="st">"^14.0.0"</span><span class="fu">,</span>           <span class="er">//</span> <span class="er">Next.js</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"react"</span><span class="fu">:</span> <span class="st">"^18.2.0"</span><span class="fu">,</span>          <span class="er">//</span> <span class="er">React</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"typescript"</span><span class="fu">:</span> <span class="st">"^5.0.0"</span><span class="fu">,</span>      <span class="er">//</span> <span class="er">TypeScript</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"pg"</span><span class="fu">:</span> <span class="st">"^8.11.0"</span>              <span class="er">//</span> <span class="er">PostgreSQL</span> <span class="er">客户端</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"devDependencies"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"@types/node"</span><span class="fu">:</span> <span class="st">"^20.0.0"</span><span class="fu">,</span>    <span class="er">//</span> <span class="er">Node.js</span> <span class="er">类型定义</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"eslint"</span><span class="fu">:</span> <span class="st">"^8.0.0"</span>           <span class="er">//</span> <span class="er">代码检查</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>快速识别:</strong> - 看到 <code>next</code> → Next.js - 看到 <code>react</code> → React - 看到 <code>typescript</code> → TypeScript - 看到 <code>pg</code> → PostgreSQL</p>
+<p><strong>方法 2: 查看文件扩展名</strong></p>
+<pre><code>.ts/.tsx  → TypeScript
+.js/.jsx  → JavaScript
+.vue      → Vue
+.py       → Python
+.go       → Go</code></pre>
+<p><strong>方法 3: 查看配置文件</strong></p>
+<pre><code>tsconfig.json      → TypeScript
+next.config.js     → Next.js
+vite.config.js     → Vite
+webpack.config.js  → Webpack</code></pre>
+</section>
+<section id="技术栈选择原则" class="level3" data-number="6.2.8">
+<h3 data-number="6.2.8" class="anchored" data-anchor-id="技术栈选择原则"><span class="header-section-number">6.2.8</span> 技术栈选择原则</h3>
+<p><strong>原则 1: 简单性优先</strong> - 熟悉的技术 &gt; 新技术 - 小项目用简单方案</p>
+<p><strong>原则 2: 社区支持</strong> - 选择活跃的社区 - 有充足的文档和教程</p>
+<p><strong>原则 3: 项目需求</strong> - 简单项目 → 简单技术栈 - 复杂项目 → 完整技术栈</p>
+<p><strong>原则 4: 团队技能</strong> - 用团队熟悉的技术 - 降低学习成本</p>
+</section>
+</section>
+<section id="浏览器和服务器基础" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="浏览器和服务器基础"><span class="header-section-number">6.3</span> 浏览器和服务器基础</h2>
+<section id="浏览器和服务器的职责" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="浏览器和服务器的职责"><span class="header-section-number">6.3.1</span> 浏览器和服务器的职责</h3>
+<pre><code>┌─────────────────┐         ┌─────────────────┐
+│     浏览器       │  请求   │     服务器       │
+│  (Client)       │ ───────▶│  (Server)       │
+│                 │         │                 │
+│  - 显示界面     │         │  - 处理业务逻辑 │
+│  - 用户交互     │ ◀───────│  - 访问数据库   │
+│  - 运行前端代码 │  响应   │  - 返回数据     │
+└─────────────────┘         └─────────────────┘</code></pre>
+</section>
+<section id="浏览器-client" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="浏览器-client"><span class="header-section-number">6.3.2</span> 浏览器 (Client)</h3>
+<p><strong>职责:</strong> - 渲染 HTML/CSS - 执行 JavaScript - 处理用户交互 - 发送 HTTP 请求</p>
+<p><strong>能运行的代码:</strong> - ✅ HTML - ✅ CSS - ✅ JavaScript - ✅ WebAssembly</p>
+<p><strong>不能运行的代码:</strong> - ❌ TypeScript (需要编译) - ❌ Python - ❌ Java - ❌ Go</p>
+<p><strong>为什么浏览器看不懂 TypeScript?</strong></p>
+<pre><code>TypeScript 代码:
+function greet(name: string): string {
+  return `Hello, ${name}!`;
+}
+
+浏览器报错:
+Uncaught SyntaxError: Unexpected token ':'</code></pre>
+<p><strong>浏览器只认识 JavaScript，不认识 TypeScript 的类型语法。</strong></p>
+</section>
+<section id="服务器-server" class="level3" data-number="6.3.3">
+<h3 data-number="6.3.3" class="anchored" data-anchor-id="服务器-server"><span class="header-section-number">6.3.3</span> 服务器 (Server)</h3>
+<p><strong>职责:</strong> - 处理 HTTP 请求 - 执行业务逻辑 - 访问数据库 - 返回响应</p>
+<p><strong>能运行的代码:</strong> - ✅ Node.js (JavaScript) - ✅ Python - ✅ Java - ✅ Go - ✅ TypeScript (通过 Node.js)</p>
+<p><strong>为什么 TypeScript 可以在服务器运行?</strong></p>
+<pre><code>TypeScript → 编译 → JavaScript → Node.js 运行</code></pre>
+</section>
+<section id="客户端代码-vs-服务端代码" class="level3" data-number="6.3.4">
+<h3 data-number="6.3.4" class="anchored" data-anchor-id="客户端代码-vs-服务端代码"><span class="header-section-number">6.3.4</span> 客户端代码 vs 服务端代码</h3>
+<p><strong>客户端代码 (Client-side):</strong> - 在浏览器中运行 - 用户可以看到和交互 - 例如: React 组件、页面样式</p>
+<p><strong>服务端代码 (Server-side):</strong> - 在服务器上运行 - 用户看不到 - 例如: API 接口、数据库操作</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 客户端代码 (在浏览器运行)</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="im">default</span> <span class="kw">function</span> <span class="fu">Home</span>() {</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">&lt;</span>h1<span class="op">&gt;</span>你好，世界<span class="op">!&lt;/</span>h1<span class="op">&gt;;</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 服务端代码 (在服务器运行)</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { NextResponse } <span class="im">from</span> <span class="st">'next/server'</span><span class="op">;</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">async</span> <span class="kw">function</span> <span class="fu">GET</span>() {</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> data <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetchFromDatabase</span>()<span class="op">;</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> NextResponse<span class="op">.</span><span class="fu">json</span>(data)<span class="op">;</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="开发环境-vs-生产环境" class="level3" data-number="6.3.5">
+<h3 data-number="6.3.5" class="anchored" data-anchor-id="开发环境-vs-生产环境"><span class="header-section-number">6.3.5</span> 开发环境 vs 生产环境</h3>
+<p><strong>开发环境 (Development):</strong> - 本地运行 (localhost) - 使用测试数据 - 显示详细错误信息 - 支持热重载</p>
+<p><strong>生产环境 (Production):</strong> - 部署到服务器 - 使用真实数据 - 隐藏错误详情 - 性能优化</p>
+<p><strong>对比:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>特性</th>
+<th>开发环境</th>
+<th>生产环境</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>地址</td>
+<td>localhost</td>
+<td>实际域名</td>
+</tr>
+<tr class="even">
+<td>数据</td>
+<td>测试数据</td>
+<td>真实数据</td>
+</tr>
+<tr class="odd">
+<td>错误显示</td>
+<td>详细</td>
+<td>简化</td>
+</tr>
+<tr class="even">
+<td>性能</td>
+<td>不重要</td>
+<td>重要</td>
+</tr>
+<tr class="odd">
+<td>调试工具</td>
+<td>启用</td>
+<td>禁用</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="为什么需要编译" class="level3" data-number="6.3.6">
+<h3 data-number="6.3.6" class="anchored" data-anchor-id="为什么需要编译"><span class="header-section-number">6.3.6</span> 为什么需要编译?</h3>
+<p><strong>TypeScript 的编译过程:</strong></p>
+<pre><code>源代码 (TypeScript)
+    ↓
+类型检查
+    ↓
+转换 (Transpile)
+    ↓
+目标代码 (JavaScript)
+    ↓
+浏览器/Node.js 运行</code></pre>
+<p><strong>示例:</strong></p>
+<p><strong>TypeScript 源码:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> User {</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  name<span class="op">:</span> <span class="dt">string</span><span class="op">;</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  age<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">greet</span>(user<span class="op">:</span> User)<span class="op">:</span> <span class="dt">string</span> {</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="vs">`Hello, </span><span class="sc">${</span>user<span class="op">.</span><span class="at">name</span><span class="sc">}</span><span class="vs">!`</span><span class="op">;</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>编译后的 JavaScript:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">greet</span>(user) {</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">"Hello, "</span><span class="op">.</span><span class="fu">concat</span>(user<span class="op">.</span><span class="at">name</span><span class="op">,</span> <span class="st">"!"</span>)<span class="op">;</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Node.js 的作用:</strong></p>
+<p>Node.js 是 JavaScript 的运行时环境: - 让 JavaScript 可以在服务器运行 - 提供文件系统、网络等 API - 可以运行编译后的 JavaScript</p>
+</section>
+</section>
+<section id="terminal-终端入门" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="terminal-终端入门"><span class="header-section-number">6.4</span> Terminal 终端入门</h2>
+<section id="什么是终端" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="什么是终端"><span class="header-section-number">6.4.1</span> 什么是终端?</h3>
+<p><strong>终端 = 命令行界面</strong></p>
+<p>通过输入命令来操作计算机，而不是使用图形界面。</p>
+</section>
+<section id="终端shell命令行的区别" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="终端shell命令行的区别"><span class="header-section-number">6.4.2</span> 终端、Shell、命令行的区别</h3>
+<p><strong>终端 (Terminal):</strong> - 显示命令输入和输出的程序 - 例如: Terminal.app, iTerm2, VS Code 终端</p>
+<p><strong>Shell:</strong> - 解析和执行命令的程序 - 例如: Bash, Zsh, Fish</p>
+<p><strong>命令行 (Command Line):</strong> - 通过命令与计算机交互的方式</p>
+<p><strong>关系:</strong></p>
+<pre><code>终端 (显示) → Shell (解析) → 操作系统 (执行)</code></pre>
+</section>
+<section id="打开终端" class="level3" data-number="6.4.3">
+<h3 data-number="6.4.3" class="anchored" data-anchor-id="打开终端"><span class="header-section-number">6.4.3</span> 打开终端</h3>
+<p><strong>Mac:</strong> - 打开 “Terminal” 应用 - 或在 VS Code 中按 <code>Ctrl + ~</code> (Cmd + J)</p>
+<p><strong>Windows:</strong> - 打开 “PowerShell” 或 “Command Prompt” - 或在 VS Code 中按 <code>Ctrl + ~</code></p>
+</section>
+<section id="基本命令" class="level3" data-number="6.4.4">
+<h3 data-number="6.4.4" class="anchored" data-anchor-id="基本命令"><span class="header-section-number">6.4.4</span> 基本命令</h3>
+<section id="查看当前目录" class="level4" data-number="6.4.4.1">
+<h4 data-number="6.4.4.1" class="anchored" data-anchor-id="查看当前目录"><span class="header-section-number">6.4.4.1</span> 1. 查看当前目录</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span>  <span class="co"># Print Working Directory</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>输出:</strong></p>
+<pre><code>/Users/milin/VibeCoding</code></pre>
+</section>
+<section id="列出文件" class="level4" data-number="6.4.4.2">
+<h4 data-number="6.4.4.2" class="anchored" data-anchor-id="列出文件"><span class="header-section-number">6.4.4.2</span> 2. 列出文件</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>  <span class="co"># List files</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>输出:</strong></p>
+<pre><code>chapter1.qmd  chapter2.qmd  chapter3.qmd</code></pre>
+<p><strong>常用选项:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-la</span>  <span class="co"># 显示详细信息 (包括隐藏文件)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="切换目录" class="level4" data-number="6.4.4.3">
+<h4 data-number="6.4.4.3" class="anchored" data-anchor-id="切换目录"><span class="header-section-number">6.4.4.3</span> 3. 切换目录</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> 目录名  <span class="co"># Change Directory</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/milin      <span class="co"># 切换到绝对路径</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..                <span class="co"># 返回上一级</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~                 <span class="co"># 返回家目录</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span>                   <span class="co"># 返回家目录</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="创建目录" class="level4" data-number="6.4.4.4">
+<h4 data-number="6.4.4.4" class="anchored" data-anchor-id="创建目录"><span class="header-section-number">6.4.4.4</span> 4. 创建目录</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> 目录名  <span class="co"># Make Directory</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> my-project</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> parent/child  <span class="co"># 创建多级目录</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="创建文件" class="level4" data-number="6.4.4.5">
+<h4 data-number="6.4.4.5" class="anchored" data-anchor-id="创建文件"><span class="header-section-number">6.4.4.5</span> 5. 创建文件</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> 文件名</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> index.html</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> app.ts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="删除文件目录" class="level4" data-number="6.4.4.6">
+<h4 data-number="6.4.4.6" class="anchored" data-anchor-id="删除文件目录"><span class="header-section-number">6.4.4.6</span> 6. 删除文件/目录</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> 文件名        <span class="co"># Remove file</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-r</span> 目录名     <span class="co"># Remove directory (递归)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>⚠️ 警告: 删除操作不可恢复!</strong></p>
+</section>
+<section id="复制文件" class="level4" data-number="6.4.4.7">
+<h4 data-number="6.4.4.7" class="anchored" data-anchor-id="复制文件"><span class="header-section-number">6.4.4.7</span> 7. 复制文件</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> 源文件 目标文件  <span class="co"># Copy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> index.html backup.html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="移动重命名" class="level4" data-number="6.4.4.8">
+<h4 data-number="6.4.4.8" class="anchored" data-anchor-id="移动重命名"><span class="header-section-number">6.4.4.8</span> 8. 移动/重命名</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> 旧名 新名  <span class="co"># Move/Rename</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> old-name.html new-name.html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="查看文件内容" class="level4" data-number="6.4.4.9">
+<h4 data-number="6.4.4.9" class="anchored" data-anchor-id="查看文件内容"><span class="header-section-number">6.4.4.9</span> 9. 查看文件内容</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> 文件名  <span class="co"># 显示全部内容</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">less</span> 文件名 <span class="co"># 分页查看</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="清屏" class="level4" data-number="6.4.4.10">
+<h4 data-number="6.4.4.10" class="anchored" data-anchor-id="清屏"><span class="header-section-number">6.4.4.10</span> 10. 清屏</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">clear</span>  <span class="co"># 清空屏幕</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="终端快捷键" class="level3" data-number="6.4.5">
+<h3 data-number="6.4.5" class="anchored" data-anchor-id="终端快捷键"><span class="header-section-number">6.4.5</span> 终端快捷键</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>快捷键</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Ctrl + C</code></td>
+<td>中断当前命令</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl + L</code></td>
+<td>清屏 (相当于 clear)</td>
+</tr>
+<tr class="odd">
+<td><code>Ctrl + A</code></td>
+<td>光标移到行首</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl + E</code></td>
+<td>光标移到行尾</td>
+</tr>
+<tr class="odd">
+<td><code>Ctrl + U</code></td>
+<td>删除光标前所有字符</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl + K</code></td>
+<td>删除光标后所有字符</td>
+</tr>
+<tr class="odd">
+<td><code>↑ / ↓</code></td>
+<td>浏览历史命令</td>
+</tr>
+<tr class="even">
+<td><code>Tab</code></td>
+<td>自动补全</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="复制粘贴" class="level3" data-number="6.4.6">
+<h3 data-number="6.4.6" class="anchored" data-anchor-id="复制粘贴"><span class="header-section-number">6.4.6</span> 复制粘贴</h3>
+<p><strong>Mac:</strong> - 复制: <code>Cmd + C</code> - 粘贴: <code>Cmd + V</code></p>
+<p><strong>Windows:</strong> - 复制: <code>Ctrl + C</code> - 粘贴: <code>Ctrl + V</code></p>
+<p><strong>在终端中:</strong> - 复制: <code>Cmd + C</code> (Mac) 或 <code>Ctrl + C</code> (Windows) - 粘贴: <code>Cmd + V</code> (Mac) 或 <code>Ctrl + V</code> (Windows)</p>
+</section>
+<section id="常用技巧" class="level3" data-number="6.4.7">
+<h3 data-number="6.4.7" class="anchored" data-anchor-id="常用技巧"><span class="header-section-number">6.4.7</span> 常用技巧</h3>
+<p><strong>1. Tab 自动补全</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 输入一部分, 按 Tab</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> my-<span class="op">&lt;</span>Tab<span class="op">&gt;</span>  <span class="co"># 自动补全为 my-project</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>2. 命令历史</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 按 ↑ 浏览之前执行的命令</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 按 ↓ 浏览之后执行的命令</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 按 Ctrl + R 搜索历史命令</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>3. 通配符</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># * 表示任意字符</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="pp">*</span>.md      <span class="co"># 列出所有 .md 文件</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> chapter<span class="pp">*</span>  <span class="co"># 列出所有以 chapter 开头的文件</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>4. 管道</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 将一个命令的输出作为另一个命令的输入</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="kw">|</span> <span class="fu">grep</span> chapter  <span class="co"># 列出包含 chapter 的文件</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="依赖和项目配置" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="依赖和项目配置"><span class="header-section-number">6.5</span> 依赖和项目配置</h2>
+<section id="什么是依赖" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="什么是依赖"><span class="header-section-number">6.5.1</span> 什么是依赖?</h3>
+<p><strong>依赖 = 项目需要的外部代码库</strong></p>
+<p>就像做蛋糕需要买材料，写代码需要用别人的库。</p>
+</section>
+<section id="为什么需要依赖" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="为什么需要依赖"><span class="header-section-number">6.5.2</span> 为什么需要依赖?</h3>
+<p><strong>避免重复造轮子:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 不使用依赖: 自己写</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">formatDate</span>(date) {</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> year <span class="op">=</span> date<span class="op">.</span><span class="fu">getFullYear</span>()<span class="op">;</span></span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> month <span class="op">=</span> <span class="bu">String</span>(date<span class="op">.</span><span class="fu">getMonth</span>() <span class="op">+</span> <span class="dv">1</span>)<span class="op">.</span><span class="fu">padStart</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">'0'</span>)<span class="op">;</span></span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> day <span class="op">=</span> <span class="bu">String</span>(date<span class="op">.</span><span class="fu">getDate</span>())<span class="op">.</span><span class="fu">padStart</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">'0'</span>)<span class="op">;</span></span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="vs">`</span><span class="sc">${</span>year<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>month<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>day<span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a><span class="co">// 使用依赖: 用 date-fns 库</span></span>
+<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { format } <span class="im">from</span> <span class="st">'date-fns'</span><span class="op">;</span></span>
+<span id="cb54-11"><a href="#cb54-11" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span>(<span class="kw">new</span> <span class="bu">Date</span>()<span class="op">,</span> <span class="st">'yyyy-MM-dd'</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="nvm-node-版本管理" class="level3" data-number="6.5.3">
+<h3 data-number="6.5.3" class="anchored" data-anchor-id="nvm-node-版本管理"><span class="header-section-number">6.5.3</span> nvm: Node 版本管理</h3>
+<p><strong>nvm = Node Version Manager</strong></p>
+<p>管理不同版本的 Node.js。</p>
+<p><strong>为什么需要 nvm?</strong></p>
+<p>不同项目可能需要不同版本的 Node.js: - 项目 A 需要 Node.js 18 - 项目 B 需要 Node.js 20</p>
+<p><strong>安装 nvm:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mac/Linux</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-o-</span> https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh <span class="kw">|</span> <span class="fu">bash</span></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 重启终端或执行</span></span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/.bashrc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>常用命令:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 安装指定版本</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nvm</span> install 18</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 切换版本</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="ex">nvm</span> use 18</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看已安装版本</span></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a><span class="ex">nvm</span> ls</span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看当前版本</span></span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">--version</span></span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-13"><a href="#cb56-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 设置默认版本</span></span>
+<span id="cb56-14"><a href="#cb56-14" aria-hidden="true" tabindex="-1"></a><span class="ex">nvm</span> alias default 18</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="pnpm-包管理工具" class="level3" data-number="6.5.4">
+<h3 data-number="6.5.4" class="anchored" data-anchor-id="pnpm-包管理工具"><span class="header-section-number">6.5.4</span> pnpm: 包管理工具</h3>
+<p><strong>pnpm = Performant npm</strong></p>
+<p>比 npm 更快的包管理工具。</p>
+<p><strong>为什么用 pnpm?</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>特性</th>
+<th>npm</th>
+<th>pnpm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>速度</td>
+<td>慢</td>
+<td>快 2 倍</td>
+</tr>
+<tr class="even">
+<td>磁盘空间</td>
+<td>浪费</td>
+<td>节省 50%</td>
+</tr>
+<tr class="odd">
+<td>严格模式</td>
+<td>不支持</td>
+<td>支持</td>
+</tr>
+</tbody>
+</table>
+<p><strong>安装 pnpm:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 使用 npm 安装</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install <span class="at">-g</span> pnpm</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 或使用脚本安装</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://get.pnpm.io/install.sh <span class="kw">|</span> <span class="fu">sh</span> <span class="at">-</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="常用-pnpm-命令" class="level3" data-number="6.5.5">
+<h3 data-number="6.5.5" class="anchored" data-anchor-id="常用-pnpm-命令"><span class="header-section-number">6.5.5</span> 常用 pnpm 命令</h3>
+<section id="初始化项目" class="level4" data-number="6.5.5.1">
+<h4 data-number="6.5.5.1" class="anchored" data-anchor-id="初始化项目"><span class="header-section-number">6.5.5.1</span> 1. 初始化项目</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> init</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>创建 <code>package.json</code> 文件。</p>
+</section>
+<section id="安装依赖" class="level4" data-number="6.5.5.2">
+<h4 data-number="6.5.5.2" class="anchored" data-anchor-id="安装依赖"><span class="header-section-number">6.5.5.2</span> 2. 安装依赖</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 安装最新版本</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> install package-name</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 安装指定版本</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> install package-name@1.0.0</span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 安装为开发依赖</span></span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> install <span class="at">-D</span> package-name</span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 安装为全局依赖</span></span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> install <span class="at">-g</span> package-name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> install react</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> install typescript</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> install <span class="at">-D</span> eslint</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> install <span class="at">-g</span> typescript</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="卸载依赖" class="level4" data-number="6.5.5.3">
+<h4 data-number="6.5.5.3" class="anchored" data-anchor-id="卸载依赖"><span class="header-section-number">6.5.5.3</span> 3. 卸载依赖</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> remove package-name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="更新依赖" class="level4" data-number="6.5.5.4">
+<h4 data-number="6.5.5.4" class="anchored" data-anchor-id="更新依赖"><span class="header-section-number">6.5.5.4</span> 4. 更新依赖</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 更新所有依赖</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> update</span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 更新指定依赖</span></span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> update package-name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="运行脚本" class="level4" data-number="6.5.5.5">
+<h4 data-number="6.5.5.5" class="anchored" data-anchor-id="运行脚本"><span class="header-section-number">6.5.5.5</span> 5. 运行脚本</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run script-name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run dev    <span class="co"># 运行开发服务器</span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run build  <span class="co"># 构建项目</span></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run test   <span class="co"># 运行测试</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="package.json" class="level3" data-number="6.5.6">
+<h3 data-number="6.5.6" class="anchored" data-anchor-id="package.json"><span class="header-section-number">6.5.6</span> package.json</h3>
+<p><strong>项目的配置文件</strong></p>
+<p>定义项目信息和依赖。</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"name"</span><span class="fu">:</span> <span class="st">"my-project"</span><span class="fu">,</span></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"version"</span><span class="fu">:</span> <span class="st">"1.0.0"</span><span class="fu">,</span></span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"description"</span><span class="fu">:</span> <span class="st">"My awesome project"</span><span class="fu">,</span></span>
+<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"main"</span><span class="fu">:</span> <span class="st">"index.js"</span><span class="fu">,</span></span>
+<span id="cb65-6"><a href="#cb65-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"scripts"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb65-7"><a href="#cb65-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"dev"</span><span class="fu">:</span> <span class="st">"next dev"</span><span class="fu">,</span></span>
+<span id="cb65-8"><a href="#cb65-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"build"</span><span class="fu">:</span> <span class="st">"next build"</span><span class="fu">,</span></span>
+<span id="cb65-9"><a href="#cb65-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"start"</span><span class="fu">:</span> <span class="st">"next start"</span><span class="fu">,</span></span>
+<span id="cb65-10"><a href="#cb65-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"test"</span><span class="fu">:</span> <span class="st">"jest"</span></span>
+<span id="cb65-11"><a href="#cb65-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb65-12"><a href="#cb65-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"dependencies"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb65-13"><a href="#cb65-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"next"</span><span class="fu">:</span> <span class="st">"^14.0.0"</span><span class="fu">,</span></span>
+<span id="cb65-14"><a href="#cb65-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"react"</span><span class="fu">:</span> <span class="st">"^18.2.0"</span><span class="fu">,</span></span>
+<span id="cb65-15"><a href="#cb65-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"react-dom"</span><span class="fu">:</span> <span class="st">"^18.2.0"</span></span>
+<span id="cb65-16"><a href="#cb65-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb65-17"><a href="#cb65-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"devDependencies"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb65-18"><a href="#cb65-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"typescript"</span><span class="fu">:</span> <span class="st">"^5.0.0"</span><span class="fu">,</span></span>
+<span id="cb65-19"><a href="#cb65-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"eslint"</span><span class="fu">:</span> <span class="st">"^8.0.0"</span></span>
+<span id="cb65-20"><a href="#cb65-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb65-21"><a href="#cb65-21" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>字段说明:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>name</code></td>
+<td>项目名称</td>
+</tr>
+<tr class="even">
+<td><code>version</code></td>
+<td>项目版本</td>
+</tr>
+<tr class="odd">
+<td><code>scripts</code></td>
+<td>可执行的脚本命令</td>
+</tr>
+<tr class="even">
+<td><code>dependencies</code></td>
+<td>生产依赖 (项目运行需要)</td>
+</tr>
+<tr class="odd">
+<td><code>devDependencies</code></td>
+<td>开发依赖 (开发时需要)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pnpm-lock.yaml" class="level3" data-number="6.5.7">
+<h3 data-number="6.5.7" class="anchored" data-anchor-id="pnpm-lock.yaml"><span class="header-section-number">6.5.7</span> pnpm-lock.yaml</h3>
+<p><strong>锁定依赖版本</strong></p>
+<p>确保不同环境安装相同版本的依赖。</p>
+<p><strong>为什么需要?</strong></p>
+<pre><code>package.json: "next": "^14.0.0"
+pnpm-lock.yaml: "next": "14.0.3"
+
+package.json 允许小版本更新 (^14.0.0)
+pnpm-lock.yaml 锁定具体版本 (14.0.3)</code></pre>
+<p><strong>不要手动修改 pnpm-lock.yaml!</strong></p>
+</section>
+<section id="node_modules" class="level3" data-number="6.5.8">
+<h3 data-number="6.5.8" class="anchored" data-anchor-id="node_modules"><span class="header-section-number">6.5.8</span> node_modules</h3>
+<p><strong>存放所有依赖的目录</strong></p>
+<pre><code>project/
+├── node_modules/
+│   ├── next/
+│   ├── react/
+│   ├── react-dom/
+│   └── ... (很多很多)
+├── package.json
+└── pnpm-lock.yaml</code></pre>
+<p><strong>不要提交 node_modules 到 Git!</strong></p>
+<p><strong>在 .gitignore 中添加:</strong></p>
+<pre><code>node_modules</code></pre>
+<p><strong>其他项目拉取代码后, 运行:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> install</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>这会根据 package.json 和 pnpm-lock.yaml 安装依赖。</p>
+</section>
+</section>
+<section id="模型和工具" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="模型和工具"><span class="header-section-number">6.6</span> 模型和工具</h2>
+<section id="ai-模型" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="ai-模型"><span class="header-section-number">6.6.1</span> AI 模型</h3>
+<p><strong>AI 模型 = 生成代码的大脑</strong></p>
+<p><strong>常见模型:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>模型</th>
+<th>特点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>GPT-4</strong></td>
+<td>强大, 通用</td>
+<td>复杂任务</td>
+</tr>
+<tr class="even">
+<td><strong>GPT-3.5</strong></td>
+<td>快速, 便宜</td>
+<td>简单任务</td>
+</tr>
+<tr class="odd">
+<td><strong>Claude</strong></td>
+<td>代码质量高</td>
+<td>代码生成</td>
+</tr>
+<tr class="even">
+<td><strong>Gemini</strong></td>
+<td>集成搜索</td>
+<td>需要搜索</td>
+</tr>
+<tr class="odd">
+<td><strong>GLM</strong></td>
+<td>中文友好</td>
+<td>中文项目</td>
+</tr>
+</tbody>
+</table>
+<p><strong>选择模型的原则:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>场景</th>
+<th>推荐模型</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>复杂架构设计</td>
+<td>GPT-4 / Claude</td>
+</tr>
+<tr class="even">
+<td>简单代码生成</td>
+<td>GPT-3.5</td>
+</tr>
+<tr class="odd">
+<td>中文项目</td>
+<td>GLM / Claude</td>
+</tr>
+<tr class="even">
+<td>需要实时信息</td>
+<td>Gemini</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cli-工具" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="cli-工具"><span class="header-section-number">6.6.2</span> CLI 工具</h3>
+<p><strong>CLI = Command Line Interface</strong></p>
+<p>命令行工具。</p>
+<p><strong>常见 CLI 工具:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>工具</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>iflow</strong></td>
+<td>AI 命令行工具</td>
+</tr>
+<tr class="even">
+<td><strong>Cursor</strong></td>
+<td>AI 代码编辑器</td>
+</tr>
+<tr class="odd">
+<td><strong>Vercel CLI</strong></td>
+<td>部署工具</td>
+</tr>
+<tr class="even">
+<td><strong>Git</strong></td>
+<td>版本控制</td>
+</tr>
+</tbody>
+</table>
+<p><strong>使用场景:</strong> - 在终端中直接使用 - 自动化脚本 - CI/CD 流程</p>
+</section>
+<section id="ide-工具" class="level3" data-number="6.6.3">
+<h3 data-number="6.6.3" class="anchored" data-anchor-id="ide-工具"><span class="header-section-number">6.6.3</span> IDE 工具</h3>
+<p><strong>IDE = Integrated Development Environment</strong></p>
+<p>集成开发环境。</p>
+<p><strong>常见 IDE:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>工具</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>VS Code</strong></td>
+<td>轻量, 插件丰富</td>
+</tr>
+<tr class="even">
+<td><strong>Cursor</strong></td>
+<td>内置 AI</td>
+</tr>
+<tr class="odd">
+<td><strong>WebStorm</strong></td>
+<td>功能强大</td>
+</tr>
+<tr class="even">
+<td><strong>Vim</strong></td>
+<td>高效编辑</td>
+</tr>
+</tbody>
+</table>
+<p><strong>使用场景:</strong> - 日常开发 - 代码编辑 - 调试</p>
+</section>
+<section id="如何选择工具" class="level3" data-number="6.6.4">
+<h3 data-number="6.6.4" class="anchored" data-anchor-id="如何选择工具"><span class="header-section-number">6.6.4</span> 如何选择工具?</h3>
+<p><strong>决策树:</strong></p>
+<pre><code>需要写代码?
+  ├─ 是 → 用 IDE (VS Code / Cursor)
+  │
+需要快速原型?
+  ├─ 是 → 用对话式 AI (ChatGPT / Claude)
+  │
+需要命令行操作?
+  └─ 是 → 用 CLI 工具 (iflow)</code></pre>
+<p><strong>最佳实践:</strong></p>
+<pre><code>IDE (VS Code) + AI 插件 + CLI 工具</code></pre>
+</section>
+<section id="glm-模型配置" class="level3" data-number="6.6.5">
+<h3 data-number="6.6.5" class="anchored" data-anchor-id="glm-模型配置"><span class="header-section-number">6.6.5</span> GLM 模型配置</h3>
+<p><strong>GLM = General Language Model</strong></p>
+<p><strong>配置步骤:</strong></p>
+<p><strong>1. 获取 API Key</strong></p>
+<p>注册并获取 API Key。</p>
+<p><strong>2. 配置环境变量</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mac/Linux</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GLM_API_KEY</span><span class="op">=</span><span class="st">"your-api-key"</span></span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows (PowerShell)</span></span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="ex">:GLM_API_KEY=</span><span class="st">"your-api-key"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>3. 在代码中使用</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { GLM } <span class="im">from</span> <span class="st">'glm-sdk'</span><span class="op">;</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> glm <span class="op">=</span> <span class="kw">new</span> <span class="fu">GLM</span>({</span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">apiKey</span><span class="op">:</span> <span class="bu">process</span><span class="op">.</span><span class="at">env</span><span class="op">.</span><span class="at">GLM_API_KEY</span></span>
+<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-7"><a href="#cb73-7" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> response <span class="op">=</span> <span class="cf">await</span> glm<span class="op">.</span><span class="at">chat</span><span class="op">.</span><span class="at">completions</span><span class="op">.</span><span class="fu">create</span>({</span>
+<span id="cb73-8"><a href="#cb73-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">model</span><span class="op">:</span> <span class="st">'glm-4'</span><span class="op">,</span></span>
+<span id="cb73-9"><a href="#cb73-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">messages</span><span class="op">:</span> [</span>
+<span id="cb73-10"><a href="#cb73-10" aria-hidden="true" tabindex="-1"></a>    { <span class="dt">role</span><span class="op">:</span> <span class="st">'user'</span><span class="op">,</span> <span class="dt">content</span><span class="op">:</span> <span class="st">'Hello!'</span> }</span>
+<span id="cb73-11"><a href="#cb73-11" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb73-12"><a href="#cb73-12" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb73-13"><a href="#cb73-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-14"><a href="#cb73-14" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(response<span class="op">.</span><span class="at">choices</span>[<span class="dv">0</span>]<span class="op">.</span><span class="at">message</span><span class="op">.</span><span class="at">content</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>4. 配置 CLI 工具</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># iflow 配置</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="ex">iflow</span> config set model glm-4</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a><span class="ex">iflow</span> config set api-key your-api-key</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="创建项目" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="创建项目"><span class="header-section-number">6.7</span> 创建项目</h2>
+<section id="文件夹命名规范" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="文件夹命名规范"><span class="header-section-number">6.7.1</span> 文件夹命名规范</h3>
+<p><strong>避免使用中文路径!</strong></p>
+<p><strong>错误示例:</strong></p>
+<pre><code>❌ 我的项目/
+❌ 代码练习/
+❌ 新建文件夹/</code></pre>
+<p><strong>正确示例:</strong></p>
+<pre><code>✅ my-project/
+✅ code-practice/
+✅ new-folder/</code></pre>
+<p><strong>原因:</strong> - 某些工具不支持中文路径 - 容易出现编码问题 - 团队协作不方便</p>
+<p><strong>推荐命名方式:</strong> - 小写字母 - 用连字符分隔单词 - 有意义的名称</p>
+</section>
+<section id="使用脚手架创建项目" class="level3" data-number="6.7.2">
+<h3 data-number="6.7.2" class="anchored" data-anchor-id="使用脚手架创建项目"><span class="header-section-number">6.7.2</span> 使用脚手架创建项目</h3>
+<p><strong>脚手架 = 项目模板生成器</strong></p>
+<p><strong>为什么不用手动创建文件?</strong></p>
+<pre><code>手动创建:
+1. 创建文件夹
+2. 创建 package.json
+3. 创建 tsconfig.json
+4. 创建 index.html
+5. 配置构建工具
+6. 安装依赖
+...
+
+脚手架创建:
+npx create-next-app my-project  # 一行搞定!</code></pre>
+</section>
+<section id="next.js-项目创建" class="level3" data-number="6.7.3">
+<h3 data-number="6.7.3" class="anchored" data-anchor-id="next.js-项目创建"><span class="header-section-number">6.7.3</span> Next.js 项目创建</h3>
+<p><strong>使用官方脚手架:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> create-next-app@latest my-project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>交互式选项:</strong></p>
+<pre><code>Would you like to use TypeScript? No / Yes
+Would you like to use ESLint? No / Yes
+Would you like to use Tailwind CSS? No / Yes
+Would you like to use `src/` directory? No / Yes
+Would you like to use App Router? No / Yes
+Would you like to customize the default import alias (@/*)? No / Yes</code></pre>
+<p><strong>推荐配置:</strong></p>
+<pre><code>TypeScript: Yes
+ESLint: Yes
+Tailwind CSS: Yes
+src/ directory: Yes
+App Router: Yes
+import alias: No</code></pre>
+<p><strong>生成的项目结构:</strong></p>
+<pre><code>my-project/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx       # 根布局
+│   │   ├── page.tsx         # 首页
+│   │   └── globals.css      # 全局样式
+│   └── components/          # 组件目录
+├── public/                  # 静态资源
+├── next.config.js           # Next.js 配置
+├── tsconfig.json            # TypeScript 配置
+├── tailwind.config.ts       # Tailwind CSS 配置
+├── package.json             # 项目配置
+└── pnpm-lock.yaml           # 依赖锁定</code></pre>
+</section>
+<section id="启动开发服务器" class="level3" data-number="6.7.4">
+<h3 data-number="6.7.4" class="anchored" data-anchor-id="启动开发服务器"><span class="header-section-number">6.7.4</span> 启动开发服务器</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> my-project</span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> install</span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>输出:</strong></p>
+<pre><code>✓ Ready in 2.3s
+○ Local: http://localhost:3000</code></pre>
+</section>
+<section id="让-ai-通过脚手架创建项目" class="level3" data-number="6.7.5">
+<h3 data-number="6.7.5" class="anchored" data-anchor-id="让-ai-通过脚手架创建项目"><span class="header-section-number">6.7.5</span> 让 AI 通过脚手架创建项目</h3>
+<p><strong>错误做法:</strong></p>
+<pre><code>用户: 帮我创建一个 Next.js 项目
+AI: (逐个文件生成代码)
+用户: (手动创建文件, 复制粘贴代码)
+结果: 容易出错, 耗时</code></pre>
+<p><strong>正确做法:</strong></p>
+<pre><code>用户: 帮我创建一个 Next.js 项目
+AI: 运行这个命令:
+    npx create-next-app@latest my-project
+用户: (复制命令, 在终端执行)
+结果: 一行命令搞定, 标准结构</code></pre>
+<p><strong>为什么这是正确的?</strong></p>
+<ol type="1">
+<li><strong>标准化</strong>: 脚手架生成的项目结构标准</li>
+<li><strong>快速</strong>: 一行命令, 几秒钟完成</li>
+<li><strong>可靠</strong>: 不会因为手动创建文件而出错</li>
+<li><strong>可维护</strong>: 标准结构, 易于维护</li>
+</ol>
+</section>
+<section id="其他常用脚手架" class="level3" data-number="6.7.6">
+<h3 data-number="6.7.6" class="anchored" data-anchor-id="其他常用脚手架"><span class="header-section-number">6.7.6</span> 其他常用脚手架</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>框架</th>
+<th>脚手架命令</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Next.js</strong></td>
+<td><code>npx create-next-app@latest</code></td>
+</tr>
+<tr class="even">
+<td><strong>Vite + React</strong></td>
+<td><code>npm create vite@latest my-app -- --template react</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Vite + Vue</strong></td>
+<td><code>npm create vite@latest my-app -- --template vue</code></td>
+</tr>
+<tr class="even">
+<td><strong>Create React App</strong></td>
+<td><code>npx create-react-app my-app</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Vue CLI</strong></td>
+<td><code>npm create vue@latest my-app</code></td>
+</tr>
+<tr class="even">
+<td><strong>Express</strong></td>
+<td><code>npx express-generator my-app</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="localhost-和端口" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="localhost-和端口"><span class="header-section-number">6.8</span> Localhost 和端口</h2>
+<section id="什么是-localhost" class="level3" data-number="6.8.1">
+<h3 data-number="6.8.1" class="anchored" data-anchor-id="什么是-localhost"><span class="header-section-number">6.8.1</span> 什么是 Localhost?</h3>
+<p><strong>localhost = 本地主机</strong></p>
+<p>代表你自己的计算机。</p>
+<p><strong>IP 地址:</strong></p>
+<pre><code>localhost → 127.0.0.1</code></pre>
+<p><strong>为什么用 localhost?</strong></p>
+<pre><code>本地开发:
+http://localhost:3000
+
+等同于:
+http://127.0.0.1:3000</code></pre>
+<p><strong>好处:</strong> - 方便: 不需要记住 IP 地址 - 通用: 所有计算机都支持</p>
+</section>
+<section id="什么是端口" class="level3" data-number="6.8.2">
+<h3 data-number="6.8.2" class="anchored" data-anchor-id="什么是端口"><span class="header-section-number">6.8.2</span> 什么是端口?</h3>
+<p><strong>端口 = 服务的入口</strong></p>
+<p>就像一栋楼有很多门, 每个门对应不同的服务。</p>
+<p><strong>URL 格式:</strong></p>
+<pre><code>http://localhost:3000
+          └──┬──┘
+            端口号</code></pre>
+</section>
+<section id="常见端口" class="level3" data-number="6.8.3">
+<h3 data-number="6.8.3" class="anchored" data-anchor-id="常见端口"><span class="header-section-number">6.8.3</span> 常见端口</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>端口</th>
+<th>服务</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>80</strong></td>
+<td>HTTP</td>
+<td>默认 Web 端口</td>
+</tr>
+<tr class="even">
+<td><strong>443</strong></td>
+<td>HTTPS</td>
+<td>安全 Web 端口</td>
+</tr>
+<tr class="odd">
+<td><strong>3000</strong></td>
+<td>Next.js</td>
+<td>常用开发端口</td>
+</tr>
+<tr class="even">
+<td><strong>5173</strong></td>
+<td>Vite</td>
+<td>Vite 开发服务器</td>
+</tr>
+<tr class="odd">
+<td><strong>8080</strong></td>
+<td>通用</td>
+<td>常用备用端口</td>
+</tr>
+<tr class="even">
+<td><strong>3306</strong></td>
+<td>MySQL</td>
+<td>数据库</td>
+</tr>
+<tr class="odd">
+<td><strong>5432</strong></td>
+<td>PostgreSQL</td>
+<td>数据库</td>
+</tr>
+<tr class="even">
+<td><strong>6379</strong></td>
+<td>Redis</td>
+<td>缓存数据库</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="端口占用问题" class="level3" data-number="6.8.4">
+<h3 data-number="6.8.4" class="anchored" data-anchor-id="端口占用问题"><span class="header-section-number">6.8.4</span> 端口占用问题</h3>
+<p><strong>问题:</strong></p>
+<pre><code>Error: listen EADDRINUSE: address already in use :::3000</code></pre>
+<p><strong>原因:</strong> 端口 3000 已经被其他程序占用。</p>
+<p><strong>解决方案:</strong></p>
+<p><strong>方法 1: 停止占用端口的程序</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb90"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 查找占用端口的进程</span></span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lsof</span> <span class="at">-i</span> :3000</span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 输出:</span></span>
+<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a><span class="co"># COMMAND   PID   USER   FD   TYPE   DEVICE SIZE/OFF NODE NAME</span></span>
+<span id="cb90-6"><a href="#cb90-6" aria-hidden="true" tabindex="-1"></a><span class="co"># node    12345   user   23u  IPv6   0t0    TCP    *:3000 (LISTEN)</span></span>
+<span id="cb90-7"><a href="#cb90-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb90-8"><a href="#cb90-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 停止进程</span></span>
+<span id="cb90-9"><a href="#cb90-9" aria-hidden="true" tabindex="-1"></a><span class="bu">kill</span> 12345</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>方法 2: 使用其他端口</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb91"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Next.js</span></span>
+<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run dev <span class="at">--</span> <span class="at">-p</span> 3001</span>
+<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Vite</span></span>
+<span id="cb91-5"><a href="#cb91-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run dev <span class="at">--</span> <span class="at">--port</span> 3001</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>方法 3: 自动查找可用端口</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb92"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 使用 0 端口, 自动分配</span></span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run dev <span class="at">--</span> <span class="at">-p</span> 0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="启动开发服务器-1" class="level3" data-number="6.8.5">
+<h3 data-number="6.8.5" class="anchored" data-anchor-id="启动开发服务器-1"><span class="header-section-number">6.8.5</span> 启动开发服务器</h3>
+<p><strong>Next.js:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb93"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>输出:</strong></p>
+<pre><code>✓ Ready in 2.3s
+○ Local:   http://localhost:3000</code></pre>
+<p><strong>在浏览器中打开:</strong></p>
+<pre><code>http://localhost:3000</code></pre>
+</section>
+<section id="停止开发服务器" class="level3" data-number="6.8.6">
+<h3 data-number="6.8.6" class="anchored" data-anchor-id="停止开发服务器"><span class="header-section-number">6.8.6</span> 停止开发服务器</h3>
+<p><strong>在终端中:</strong></p>
+<pre><code>按 Ctrl + C</code></pre>
+<p><strong>输出:</strong></p>
+<pre><code>^C
+✓ Stopped server</code></pre>
+</section>
+<section id="开发服务器-vs-生产服务器" class="level3" data-number="6.8.7">
+<h3 data-number="6.8.7" class="anchored" data-anchor-id="开发服务器-vs-生产服务器"><span class="header-section-number">6.8.7</span> 开发服务器 vs 生产服务器</h3>
+<p><strong>开发服务器:</strong> - 用于开发阶段 - 支持热重载 - 显示详细错误 - 性能不是重点</p>
+<p><strong>生产服务器:</strong> - 用于线上环境 - 优化性能 - 隐藏错误详情 - 需要先构建</p>
+<p><strong>启动生产服务器:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb98"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. 构建项目</span></span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run build</span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. 启动生产服务器</span></span>
+<span id="cb98-5"><a href="#cb98-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run start</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="端口安全" class="level3" data-number="6.8.8">
+<h3 data-number="6.8.8" class="anchored" data-anchor-id="端口安全"><span class="header-section-number">6.8.8</span> 端口安全</h3>
+<p><strong>开发环境:</strong> - 使用 localhost (127.0.0.1) - 只能本机访问</p>
+<p><strong>生产环境:</strong> - 使用 0.0.0.0 - 允许外部访问</p>
+<p><strong>配置:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb99"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="co">// next.config.js</span></span>
+<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a>module<span class="op">.</span><span class="at">exports</span> <span class="op">=</span> {</span>
+<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 开发环境</span></span>
+<span id="cb99-4"><a href="#cb99-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">devServer</span><span class="op">:</span> {</span>
+<span id="cb99-5"><a href="#cb99-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">host</span><span class="op">:</span> <span class="st">'localhost'</span><span class="op">,</span></span>
+<span id="cb99-6"><a href="#cb99-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">port</span><span class="op">:</span> <span class="dv">3000</span></span>
+<span id="cb99-7"><a href="#cb99-7" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb99-8"><a href="#cb99-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb99-9"><a href="#cb99-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 生产环境</span></span>
+<span id="cb99-10"><a href="#cb99-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">productionBrowserSourceMaps</span><span class="op">:</span> <span class="kw">false</span></span>
+<span id="cb99-11"><a href="#cb99-11" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="实践练习" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="实践练习"><span class="header-section-number">6.9</span> 实践练习</h2>
+<section id="练习-1-创建简单的-html-项目" class="level3" data-number="6.9.1">
+<h3 data-number="6.9.1" class="anchored" data-anchor-id="练习-1-创建简单的-html-项目"><span class="header-section-number">6.9.1</span> 练习 1: 创建简单的 HTML 项目</h3>
+<p><strong>目标:</strong> 创建一个单文件 HTML 应用</p>
+<p><strong>步骤:</strong></p>
+<ol type="1">
+<li>创建项目文件夹</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb100"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> simple-app</span>
+<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> simple-app</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="2" type="1">
+<li>创建 HTML 文件</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb101"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> index.html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="3" type="1">
+<li>编写代码</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb102"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!DOCTYPE</span> html<span class="dt">&gt;</span></span>
+<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">html</span><span class="dt">&gt;</span></span>
+<span id="cb102-3"><a href="#cb102-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb102-4"><a href="#cb102-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>我的应用<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span id="cb102-5"><a href="#cb102-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">style</span><span class="dt">&gt;</span></span>
+<span id="cb102-6"><a href="#cb102-6" aria-hidden="true" tabindex="-1"></a>    body {</span>
+<span id="cb102-7"><a href="#cb102-7" aria-hidden="true" tabindex="-1"></a>      <span class="kw">font-family</span><span class="ch">:</span> <span class="dv">Arial</span><span class="op">,</span> <span class="dv">sans-serif</span><span class="op">;</span></span>
+<span id="cb102-8"><a href="#cb102-8" aria-hidden="true" tabindex="-1"></a>      <span class="kw">display</span><span class="ch">:</span> <span class="dv">flex</span><span class="op">;</span></span>
+<span id="cb102-9"><a href="#cb102-9" aria-hidden="true" tabindex="-1"></a>      <span class="kw">justify-content</span><span class="ch">:</span> <span class="dv">center</span><span class="op">;</span></span>
+<span id="cb102-10"><a href="#cb102-10" aria-hidden="true" tabindex="-1"></a>      <span class="kw">align-items</span><span class="ch">:</span> <span class="dv">center</span><span class="op">;</span></span>
+<span id="cb102-11"><a href="#cb102-11" aria-hidden="true" tabindex="-1"></a>      <span class="kw">height</span><span class="ch">:</span> <span class="dv">100</span><span class="dt">vh</span><span class="op">;</span></span>
+<span id="cb102-12"><a href="#cb102-12" aria-hidden="true" tabindex="-1"></a>      <span class="kw">margin</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb102-13"><a href="#cb102-13" aria-hidden="true" tabindex="-1"></a>      <span class="kw">background</span><span class="ch">:</span> <span class="fu">linear-gradient(</span><span class="dv">135</span><span class="dt">deg</span><span class="op">,</span> <span class="cn">#667eea</span> <span class="dv">0</span><span class="dt">%</span><span class="op">,</span> <span class="cn">#764ba2</span> <span class="dv">100</span><span class="dt">%</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb102-14"><a href="#cb102-14" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb102-15"><a href="#cb102-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">.container</span> {</span>
+<span id="cb102-16"><a href="#cb102-16" aria-hidden="true" tabindex="-1"></a>      <span class="kw">background</span><span class="ch">:</span> <span class="cn">white</span><span class="op">;</span></span>
+<span id="cb102-17"><a href="#cb102-17" aria-hidden="true" tabindex="-1"></a>      <span class="kw">padding</span><span class="ch">:</span> <span class="dv">40</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb102-18"><a href="#cb102-18" aria-hidden="true" tabindex="-1"></a>      <span class="kw">border-radius</span><span class="ch">:</span> <span class="dv">20</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb102-19"><a href="#cb102-19" aria-hidden="true" tabindex="-1"></a>      <span class="kw">box-shadow</span><span class="ch">:</span> <span class="dv">0</span> <span class="dv">20</span><span class="dt">px</span> <span class="dv">60</span><span class="dt">px</span> <span class="fu">rgba(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0.3</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb102-20"><a href="#cb102-20" aria-hidden="true" tabindex="-1"></a>      <span class="kw">text-align</span><span class="ch">:</span> <span class="dv">center</span><span class="op">;</span></span>
+<span id="cb102-21"><a href="#cb102-21" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb102-22"><a href="#cb102-22" aria-hidden="true" tabindex="-1"></a>    h1 {</span>
+<span id="cb102-23"><a href="#cb102-23" aria-hidden="true" tabindex="-1"></a>      <span class="kw">color</span><span class="ch">:</span> <span class="cn">#333</span><span class="op">;</span></span>
+<span id="cb102-24"><a href="#cb102-24" aria-hidden="true" tabindex="-1"></a>      <span class="kw">margin-bottom</span><span class="ch">:</span> <span class="dv">20</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb102-25"><a href="#cb102-25" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb102-26"><a href="#cb102-26" aria-hidden="true" tabindex="-1"></a>    button {</span>
+<span id="cb102-27"><a href="#cb102-27" aria-hidden="true" tabindex="-1"></a>      <span class="kw">background</span><span class="ch">:</span> <span class="cn">#667eea</span><span class="op">;</span></span>
+<span id="cb102-28"><a href="#cb102-28" aria-hidden="true" tabindex="-1"></a>      <span class="kw">color</span><span class="ch">:</span> <span class="cn">white</span><span class="op">;</span></span>
+<span id="cb102-29"><a href="#cb102-29" aria-hidden="true" tabindex="-1"></a>      <span class="kw">border</span><span class="ch">:</span> <span class="dv">none</span><span class="op">;</span></span>
+<span id="cb102-30"><a href="#cb102-30" aria-hidden="true" tabindex="-1"></a>      <span class="kw">padding</span><span class="ch">:</span> <span class="dv">15</span><span class="dt">px</span> <span class="dv">30</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb102-31"><a href="#cb102-31" aria-hidden="true" tabindex="-1"></a>      <span class="kw">font-size</span><span class="ch">:</span> <span class="dv">18</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb102-32"><a href="#cb102-32" aria-hidden="true" tabindex="-1"></a>      <span class="kw">border-radius</span><span class="ch">:</span> <span class="dv">8</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb102-33"><a href="#cb102-33" aria-hidden="true" tabindex="-1"></a>      <span class="kw">cursor</span><span class="ch">:</span> <span class="dv">pointer</span><span class="op">;</span></span>
+<span id="cb102-34"><a href="#cb102-34" aria-hidden="true" tabindex="-1"></a>      <span class="kw">transition</span><span class="ch">:</span> <span class="dv">background 0.3</span><span class="dt">s</span><span class="op">;</span></span>
+<span id="cb102-35"><a href="#cb102-35" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb102-36"><a href="#cb102-36" aria-hidden="true" tabindex="-1"></a>    button<span class="in">:hover</span> {</span>
+<span id="cb102-37"><a href="#cb102-37" aria-hidden="true" tabindex="-1"></a>      <span class="kw">background</span><span class="ch">:</span> <span class="cn">#5568d3</span><span class="op">;</span></span>
+<span id="cb102-38"><a href="#cb102-38" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb102-39"><a href="#cb102-39" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">style</span><span class="dt">&gt;</span></span>
+<span id="cb102-40"><a href="#cb102-40" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb102-41"><a href="#cb102-41" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb102-42"><a href="#cb102-42" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"container"</span><span class="dt">&gt;</span></span>
+<span id="cb102-43"><a href="#cb102-43" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">h1</span><span class="dt">&gt;</span>你好，世界!<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span id="cb102-44"><a href="#cb102-44" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> onclick</span><span class="op">=</span><span class="st">"alert('Hello!')"</span><span class="dt">&gt;</span>点击我<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb102-45"><a href="#cb102-45" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb102-46"><a href="#cb102-46" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb102-47"><a href="#cb102-47" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="4" type="1">
+<li>在浏览器中打开</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb103"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a><span class="ex">open</span> index.html  <span class="co"># Mac</span></span>
+<span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a><span class="ex">start</span> index.html <span class="co"># Windows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="练习-2-创建-next.js-项目" class="level3" data-number="6.9.2">
+<h3 data-number="6.9.2" class="anchored" data-anchor-id="练习-2-创建-next.js-项目"><span class="header-section-number">6.9.2</span> 练习 2: 创建 Next.js 项目</h3>
+<p><strong>目标:</strong> 使用脚手架创建 Next.js 项目</p>
+<p><strong>步骤:</strong></p>
+<ol type="1">
+<li>创建项目</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb104"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> create-next-app@latest my-nextjs-app</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="2" type="1">
+<li>选择配置</li>
+</ol>
+<pre><code>TypeScript: Yes
+ESLint: Yes
+Tailwind CSS: Yes
+src/ directory: Yes
+App Router: Yes
+import alias: No</code></pre>
+<ol start="3" type="1">
+<li>进入项目</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb106"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> my-nextjs-app</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="4" type="1">
+<li>安装依赖</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb107"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> install</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="5" type="1">
+<li>启动开发服务器</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb108"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> run dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="6" type="1">
+<li>在浏览器中打开</li>
+</ol>
+<pre><code>http://localhost:3000</code></pre>
+</section>
+<section id="练习-3-使用终端命令" class="level3" data-number="6.9.3">
+<h3 data-number="6.9.3" class="anchored" data-anchor-id="练习-3-使用终端命令"><span class="header-section-number">6.9.3</span> 练习 3: 使用终端命令</h3>
+<p><strong>目标:</strong> 熟练使用终端命令</p>
+<p><strong>练习:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb110"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. 查看当前目录</span></span>
+<span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-4"><a href="#cb110-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. 列出文件</span></span>
+<span id="cb110-5"><a href="#cb110-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span>
+<span id="cb110-6"><a href="#cb110-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-7"><a href="#cb110-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. 创建新目录</span></span>
+<span id="cb110-8"><a href="#cb110-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> practice</span>
+<span id="cb110-9"><a href="#cb110-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-10"><a href="#cb110-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. 进入新目录</span></span>
+<span id="cb110-11"><a href="#cb110-11" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> practice</span>
+<span id="cb110-12"><a href="#cb110-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-13"><a href="#cb110-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. 创建文件</span></span>
+<span id="cb110-14"><a href="#cb110-14" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> test.txt</span>
+<span id="cb110-15"><a href="#cb110-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-16"><a href="#cb110-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. 查看文件内容</span></span>
+<span id="cb110-17"><a href="#cb110-17" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Hello, World!"</span> <span class="op">&gt;</span> test.txt</span>
+<span id="cb110-18"><a href="#cb110-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> test.txt</span>
+<span id="cb110-19"><a href="#cb110-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-20"><a href="#cb110-20" aria-hidden="true" tabindex="-1"></a><span class="co"># 7. 返回上一级</span></span>
+<span id="cb110-21"><a href="#cb110-21" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span>
+<span id="cb110-22"><a href="#cb110-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-23"><a href="#cb110-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 8. 查看文件</span></span>
+<span id="cb110-24"><a href="#cb110-24" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> practice/</span>
+<span id="cb110-25"><a href="#cb110-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-26"><a href="#cb110-26" aria-hidden="true" tabindex="-1"></a><span class="co"># 9. 删除文件</span></span>
+<span id="cb110-27"><a href="#cb110-27" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> practice/test.txt</span>
+<span id="cb110-28"><a href="#cb110-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-29"><a href="#cb110-29" aria-hidden="true" tabindex="-1"></a><span class="co"># 10. 删除目录</span></span>
+<span id="cb110-30"><a href="#cb110-30" aria-hidden="true" tabindex="-1"></a><span class="fu">rmdir</span> practice</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="练习-4-理解技术栈" class="level3" data-number="6.9.4">
+<h3 data-number="6.9.4" class="anchored" data-anchor-id="练习-4-理解技术栈"><span class="header-section-number">6.9.4</span> 练习 4: 理解技术栈</h3>
+<p><strong>目标:</strong> 分析现有项目的技术栈</p>
+<p><strong>步骤:</strong></p>
+<ol type="1">
+<li>创建一个 Next.js 项目</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb111"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> create-next-app@latest tech-stack-demo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="2" type="1">
+<li>查看 package.json</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb112"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> package.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="3" type="1">
+<li>识别技术栈</li>
+</ol>
+<ul>
+<li>哪些是前端框架?</li>
+<li>哪些是构建工具?</li>
+<li>哪些是开发工具?</li>
+</ul>
+<ol start="4" type="1">
+<li>查看项目结构</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb113"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-la</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="5" type="1">
+<li>理解文件作用</li>
+</ol>
+<ul>
+<li>package.json: 项目配置</li>
+<li>tsconfig.json: TypeScript 配置</li>
+<li>next.config.js: Next.js 配置</li>
+</ul>
+</section>
+</section>
+<section id="总结" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="总结"><span class="header-section-number">6.10</span> 总结</h2>
+<section id="核心概念" class="level3" data-number="6.10.1">
+<h3 data-number="6.10.1" class="anchored" data-anchor-id="核心概念"><span class="header-section-number">6.10.1</span> 核心概念</h3>
+<p><strong>1. 代码格式演变</strong></p>
+<pre><code>单文件 → 多文件 → 模块化 → TypeScript</code></pre>
+<p><strong>2. 技术栈</strong></p>
+<pre><code>前端 + 后端 + 数据库</code></pre>
+<p><strong>3. 浏览器 vs 服务器</strong></p>
+<pre><code>浏览器: 运行前端代码 (HTML/CSS/JavaScript)
+服务器: 运行后端代码 (Node.js/Python/Java)</code></pre>
+<p><strong>4. 开发环境 vs 生产环境</strong></p>
+<pre><code>开发: localhost, 测试数据
+生产: 实际域名, 真实数据</code></pre>
+<p><strong>5. Localhost 和端口</strong></p>
+<pre><code>localhost: 本地主机 (127.0.0.1)
+端口: 服务的入口 (3000, 8080, etc.)</code></pre>
+</section>
+<section id="关键技能" class="level3" data-number="6.10.2">
+<h3 data-number="6.10.2" class="anchored" data-anchor-id="关键技能"><span class="header-section-number">6.10.2</span> 关键技能</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>技能</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>终端操作</strong></td>
+<td>cd, ls, mkdir, rm, etc.</td>
+</tr>
+<tr class="even">
+<td><strong>包管理</strong></td>
+<td>pnpm install, pnpm run</td>
+</tr>
+<tr class="odd">
+<td><strong>项目创建</strong></td>
+<td>使用脚手架, 不手动创建</td>
+</tr>
+<tr class="even">
+<td><strong>服务器管理</strong></td>
+<td>启动/停止, 处理端口占用</td>
+</tr>
+<tr class="odd">
+<td><strong>技术栈识别</strong></td>
+<td>查看 package.json</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="常见问题" class="level3" data-number="6.10.3">
+<h3 data-number="6.10.3" class="anchored" data-anchor-id="常见问题"><span class="header-section-number">6.10.3</span> 常见问题</h3>
+<p><strong>Q: 为什么 AI 给的代码跑不起来?</strong></p>
+<p>A: 可能原因: - 代码格式不匹配 (TypeScript 需要 Node.js) - 缺少依赖 (需要运行 pnpm install) - 环境配置问题 (端口占用、版本不匹配)</p>
+<p><strong>Q: 什么时候用 .html, 什么时候用 .ts?</strong></p>
+<p>A: - 简单项目: .html - 复杂项目: .ts</p>
+<p><strong>Q: localhost 和 127.0.0.1 有什么区别?</strong></p>
+<p>A: 没有区别, localhost 是 127.0.0.1 的别名。</p>
+<p><strong>Q: 为什么需要 pnpm-lock.yaml?</strong></p>
+<p>A: 锁定依赖版本, 确保不同环境安装相同的依赖。</p>
+<p><strong>Q: 如何选择技术栈?</strong></p>
+<p>A: 根据项目需求: - 简单项目: 简单技术栈 - 复杂项目: 完整技术栈 - 团队熟悉的技术优先</p>
+</section>
+<section id="section" class="level3" data-number="6.10.4">
+<h3 data-number="6.10.4" class="anchored" data-anchor-id="section"><span class="header-section-number">6.10.4</span> </h3>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter4.html" class="pagination-link" aria-label="实战：从 0 到 1 开发个人工具">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">实战：从 0 到 1 开发个人工具</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter6.html" class="pagination-link" aria-label="开发工具和 AI 调教指南">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">开发工具和 AI 调教指南</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>17&nbsp; 无服务器部署和CI/CD自动化 – VibeCoding</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter17.html" rel="next">
+<link href="./chapter15.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter16.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">VibeCoding</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">前言</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">从搬一块砖到造一栋房</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">从需求到 Prompt：让 AI 听懂你的话</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">从代码到产品：迭代与优化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">实战：从 0 到 1 开发个人工具</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">环境搭建和代码运行基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">开发工具和 AI 调教指南</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">产品思维与文档驱动</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">项目开发基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">界面(UI)和交互(UX)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">数据持久化和数据库</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">后端API开发</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">安全与用户认证</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">测试框架</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Localhost 和公网访问</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作<img src="images/clipboard-3653818563.png" class="img-fluid" width="350"></span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">云服务器运维和项目部署</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Seo, 分享 和数据统计</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">用户反馈和产品迭代</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">实践</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#序言" id="toc-序言" class="nav-link active" data-scroll-target="#序言"><span class="header-section-number">17.1</span> 序言</a>
+  <ul class="collapse">
+  <li><a href="#cicd-自动化" id="toc-cicd-自动化" class="nav-link" data-scroll-target="#cicd-自动化"><span class="header-section-number">17.1.1</span> CI/CD 自动化</a></li>
+  <li><a href="#部署配置" id="toc-部署配置" class="nav-link" data-scroll-target="#部署配置"><span class="header-section-number">17.1.2</span> 部署配置</a></li>
+  <li><a href="#部署踩坑" id="toc-部署踩坑" class="nav-link" data-scroll-target="#部署踩坑"><span class="header-section-number">17.1.3</span> 部署踩坑</a></li>
+  <li><a href="#灰度发布降低风险" id="toc-灰度发布降低风险" class="nav-link" data-scroll-target="#灰度发布降低风险"><span class="header-section-number">17.1.4</span> 灰度发布——降低风险</a></li>
+  <li><a href="#平台自动优化" id="toc-平台自动优化" class="nav-link" data-scroll-target="#平台自动优化"><span class="header-section-number">17.1.5</span> 平台自动优化</a></li>
+  <li><a href="#cdn" id="toc-cdn" class="nav-link" data-scroll-target="#cdn"><span class="header-section-number">17.1.6</span> CDN</a></li>
+  <li><a href="#缓存的三层防护" id="toc-缓存的三层防护" class="nav-link" data-scroll-target="#缓存的三层防护"><span class="header-section-number">17.1.7</span> 缓存的三层防护</a></li>
+  <li><a href="#成本优化" id="toc-成本优化" class="nav-link" data-scroll-target="#成本优化"><span class="header-section-number">17.1.8</span> 成本优化</a></li>
+  </ul></li>
+  <li><a href="#部署到-edgeone-pages" id="toc-部署到-edgeone-pages" class="nav-link" data-scroll-target="#部署到-edgeone-pages"><span class="header-section-number">17.2</span> 部署到 EdgeOne Pages</a>
+  <ul class="collapse">
+  <li><a href="#为什么选择-edgeone-pages" id="toc-为什么选择-edgeone-pages" class="nav-link" data-scroll-target="#为什么选择-edgeone-pages"><span class="header-section-number">17.2.1</span> 为什么选择 EdgeOne Pages？</a></li>
+  <li><a href="#第一步注册和准备工作" id="toc-第一步注册和准备工作" class="nav-link" data-scroll-target="#第一步注册和准备工作"><span class="header-section-number">17.2.2</span> 第一步：注册和准备工作</a></li>
+  <li><a href="#第二步连接-github" id="toc-第二步连接-github" class="nav-link" data-scroll-target="#第二步连接-github"><span class="header-section-number">17.2.3</span> 第二步：连接 GitHub</a></li>
+  <li><a href="#第三步配置构建设置" id="toc-第三步配置构建设置" class="nav-link" data-scroll-target="#第三步配置构建设置"><span class="header-section-number">17.2.4</span> 第三步：配置构建设置</a></li>
+  <li><a href="#第四步配置环境变量" id="toc-第四步配置环境变量" class="nav-link" data-scroll-target="#第四步配置环境变量"><span class="header-section-number">17.2.5</span> 第四步：配置环境变量</a></li>
+  <li><a href="#第五步加速区域选择" id="toc-第五步加速区域选择" class="nav-link" data-scroll-target="#第五步加速区域选择"><span class="header-section-number">17.2.6</span> 第五步：加速区域选择</a></li>
+  <li><a href="#第六步部署" id="toc-第六步部署" class="nav-link" data-scroll-target="#第六步部署"><span class="header-section-number">17.2.7</span> 第六步：部署</a></li>
+  <li><a href="#常见踩坑" id="toc-常见踩坑" class="nav-link" data-scroll-target="#常见踩坑"><span class="header-section-number">17.2.8</span> 常见踩坑</a></li>
+  <li><a href="#让-ai-帮你部署" id="toc-让-ai-帮你部署" class="nav-link" data-scroll-target="#让-ai-帮你部署"><span class="header-section-number">17.2.9</span> 让 AI 帮你部署</a></li>
+  <li><a href="#部署后的下一步" id="toc-部署后的下一步" class="nav-link" data-scroll-target="#部署后的下一步"><span class="header-section-number">17.2.10</span> 部署后的下一步</a></li>
+  </ul></li>
+  <li><a href="#部署到类-vercel-平台" id="toc-部署到类-vercel-平台" class="nav-link" data-scroll-target="#部署到类-vercel-平台"><span class="header-section-number">17.3</span> 部署到类 Vercel 平台</a>
+  <ul class="collapse">
+  <li><a href="#类-vercel-平台对比" id="toc-类-vercel-平台对比" class="nav-link" data-scroll-target="#类-vercel-平台对比"><span class="header-section-number">17.3.1</span> 类 Vercel 平台对比</a></li>
+  <li><a href="#部署到-vercel示例" id="toc-部署到-vercel示例" class="nav-link" data-scroll-target="#部署到-vercel示例"><span class="header-section-number">17.3.2</span> 部署到 Vercel（示例）</a></li>
+  <li><a href="#第一步注册-vercel" id="toc-第一步注册-vercel" class="nav-link" data-scroll-target="#第一步注册-vercel"><span class="header-section-number">17.3.3</span> 第一步：注册 Vercel</a></li>
+  <li><a href="#第二步导入项目" id="toc-第二步导入项目" class="nav-link" data-scroll-target="#第二步导入项目"><span class="header-section-number">17.3.4</span> 第二步：导入项目</a></li>
+  <li><a href="#第三步配置环境变量" id="toc-第三步配置环境变量" class="nav-link" data-scroll-target="#第三步配置环境变量"><span class="header-section-number">17.3.5</span> 第三步：配置环境变量</a></li>
+  <li><a href="#第四步部署" id="toc-第四步部署" class="nav-link" data-scroll-target="#第四步部署"><span class="header-section-number">17.3.6</span> 第四步：部署</a></li>
+  <li><a href="#第五步国内访问优化" id="toc-第五步国内访问优化" class="nav-link" data-scroll-target="#第五步国内访问优化"><span class="header-section-number">17.3.7</span> 第五步：国内访问优化</a></li>
+  <li><a href="#其他平台的部署步骤" id="toc-其他平台的部署步骤" class="nav-link" data-scroll-target="#其他平台的部署步骤"><span class="header-section-number">17.3.8</span> 其他平台的部署步骤</a></li>
+  <li><a href="#让-ai-帮你部署-1" id="toc-让-ai-帮你部署-1" class="nav-link" data-scroll-target="#让-ai-帮你部署-1"><span class="header-section-number">17.3.9</span> 让 AI 帮你部署</a></li>
+  <li><a href="#部署后的验证" id="toc-部署后的验证" class="nav-link" data-scroll-target="#部署后的验证"><span class="header-section-number">17.3.10</span> 部署后的验证</a></li>
+  </ul></li>
+  <li><a href="#cicd-与自动化" id="toc-cicd-与自动化" class="nav-link" data-scroll-target="#cicd-与自动化"><span class="header-section-number">17.4</span> CI/CD 与自动化</a>
+  <ul class="collapse">
+  <li><a href="#cicd-概念" id="toc-cicd-概念" class="nav-link" data-scroll-target="#cicd-概念"><span class="header-section-number">17.4.1</span> CI/CD 概念</a></li>
+  <li><a href="#github-actions-实战" id="toc-github-actions-实战" class="nav-link" data-scroll-target="#github-actions-实战"><span class="header-section-number">17.4.2</span> GitHub Actions 实战</a></li>
+  <li><a href="#分支策略" id="toc-分支策略" class="nav-link" data-scroll-target="#分支策略"><span class="header-section-number">17.4.3</span> 分支策略</a></li>
+  <li><a href="#多环境部署" id="toc-多环境部署" class="nav-link" data-scroll-target="#多环境部署"><span class="header-section-number">17.4.4</span> 多环境部署</a></li>
+  <li><a href="#pull-request-自动构建" id="toc-pull-request-自动构建" class="nav-link" data-scroll-target="#pull-request-自动构建"><span class="header-section-number">17.4.5</span> Pull Request 自动构建</a></li>
+  <li><a href="#平台内置-cicd" id="toc-平台内置-cicd" class="nav-link" data-scroll-target="#平台内置-cicd"><span class="header-section-number">17.4.6</span> 平台内置 CI/CD</a></li>
+  <li><a href="#让-ai-帮你配置" id="toc-让-ai-帮你配置" class="nav-link" data-scroll-target="#让-ai-帮你配置"><span class="header-section-number">17.4.7</span> 让 AI 帮你配置</a></li>
+  <li><a href="#cicd-最佳实践" id="toc-cicd-最佳实践" class="nav-link" data-scroll-target="#cicd-最佳实践"><span class="header-section-number">17.4.8</span> CI/CD 最佳实践</a></li>
+  </ul></li>
+  <li><a href="#运维基础和成本优化" id="toc-运维基础和成本优化" class="nav-link" data-scroll-target="#运维基础和成本优化"><span class="header-section-number">17.5</span> 运维基础和成本优化</a>
+  <ul class="collapse">
+  <li><a href="#sre-入门意识" id="toc-sre-入门意识" class="nav-link" data-scroll-target="#sre-入门意识"><span class="header-section-number">17.5.1</span> SRE 入门意识</a></li>
+  <li><a href="#可观测性三要素" id="toc-可观测性三要素" class="nav-link" data-scroll-target="#可观测性三要素"><span class="header-section-number">17.5.2</span> 可观测性三要素</a></li>
+  <li><a href="#平台自动做的优化" id="toc-平台自动做的优化" class="nav-link" data-scroll-target="#平台自动做的优化"><span class="header-section-number">17.5.3</span> 平台自动做的优化</a></li>
+  <li><a href="#你可以关注的优化" id="toc-你可以关注的优化" class="nav-link" data-scroll-target="#你可以关注的优化"><span class="header-section-number">17.5.4</span> 你可以关注的优化</a></li>
+  <li><a href="#成本优化-1" id="toc-成本优化-1" class="nav-link" data-scroll-target="#成本优化-1"><span class="header-section-number">17.5.5</span> 成本优化</a></li>
+  <li><a href="#灰度发布" id="toc-灰度发布" class="nav-link" data-scroll-target="#灰度发布"><span class="header-section-number">17.5.6</span> 灰度发布</a></li>
+  <li><a href="#让-ai-帮你分析" id="toc-让-ai-帮你分析" class="nav-link" data-scroll-target="#让-ai-帮你分析"><span class="header-section-number">17.5.7</span> 让 AI 帮你分析</a></li>
+  <li><a href="#运维监控工具" id="toc-运维监控工具" class="nav-link" data-scroll-target="#运维监控工具"><span class="header-section-number">17.5.8</span> 运维监控工具</a></li>
+  <li><a href="#总结" id="toc-总结" class="nav-link" data-scroll-target="#总结"><span class="header-section-number">17.5.9</span> 总结</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="images/clipboard-1628201279.png" class="img-fluid" width="350"></p>
+<section id="序言" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="序言"><span class="header-section-number">17.1</span> 序言</h2>
+<p>老师傅给你推荐了一套零成本起步方案：选择一个<strong>部署平台</strong> + 一个<strong>数据库托管服务</strong>。</p>
+<p><strong>部署平台</strong>负责运行你的前端和后端代码，提供 <strong>Serverless (无服务器)</strong> 环境。注意，Serverless 不是说没有服务器，而是<strong>你不需要管理服务器</strong>。你只管写代码，平台的扩容、维护全交给它处理。</p>
+<p>主流的部署平台有：</p>
+<ul>
+<li><p><strong>腾讯云 EdgeOne Pages</strong>：国内可访问，基于腾讯全球边缘网络，连接 GitHub 后自动部署，对 Next.js 支持很好</p></li>
+<li><p><strong>阿里云 ESA 函数和 Pages</strong>：阿里云的一站式全栈开发平台，深度集成 Git 工作流，国内访问速度快</p></li>
+<li><p><strong>Vercel</strong>：Next.js 的官方部署平台，体验极佳，但国内访问较慢，适合海外用户或有自定义域名的项目</p></li>
+<li><p><strong>Cloudflare Pages</strong>：全球 CDN 加速，免费额度慷慨，支持边缘函数</p></li>
+<li><p><strong>GitHub Pages</strong>：最简单的静态网站托管，适合纯前端项目</p></li>
+</ul>
+<p><strong>数据库托管</strong>负责存储你的数据。老师傅推荐你用 <strong>Neon</strong>——它是一个专注于 PostgreSQL 本身的云服务，提供无服务器架构，可以按需自动扩缩容。最重要的是，它就是标准的 PostgreSQL，你用 <strong>Drizzle ORM</strong> 通过标准连接字符串去连接，完全不涉及任何厂商捆绑。这样哪天你想换数据库服务商，只需要把 <code>DATABASE_URL</code> 一改就行，这叫<strong>保持架构的独立性</strong>。</p>
+<p>如果你需要更多后端功能（比如 Auth 认证、Storage 存储、Realtime 实时订阅），也可以考虑 <strong>Supabase</strong>。它本质上就是一个<strong>云端的 PostgreSQL</strong> 加上一套后端服务。但老师傅提醒你，尽量用 Drizzle ORM 直连数据库，而不是大量使用 Supabase 独有的 JS SDK，这样才能保持迁移的灵活性。</p>
+<section id="cicd-自动化" class="level3" data-number="17.1.1">
+<h3 data-number="17.1.1" class="anchored" data-anchor-id="cicd-自动化"><span class="header-section-number">17.1.1</span> CI/CD 自动化</h3>
+<p>老师傅还提到了一个听起来很高级的词：<strong>CI/CD（持续集成/持续部署）</strong>。 虽然听起来复杂，但在现在的开发流程里，它就意味着**“自动化”**。</p>
+<p>以前，部署网站需要：<code>手动打包 -&gt; 传到服务器 -&gt; SSH 登录服务器 -&gt; 重启服务</code>。 现在，流程变成了：</p>
+<ol type="1">
+<li><p>你在本地运行 <code>git push</code> 把代码推送到 GitHub。</p></li>
+<li><p>GitHub 自动通知部署平台：“嘿，有新代码了！”</p></li>
+<li><p>部署平台收到信号，自动拉取最新代码，下载依赖，运行构建，发布上线。</p></li>
+</ol>
+<p>你不需要懂复杂的运维命令，<strong>保存即发布</strong>。</p>
+<p>CI/CD 让部署变成了”保存即发布”。老师傅告诉你，这种”代码变更时自动触发操作”的理念，和我们在开发时提到的 <strong>Hooks</strong> 是完全一致的。在本地，Hooks 自动运行测试和格式化；在云端，CI/CD 自动运行构建和部署。它们构成了完整的自动化闭环。</p>
+<p><strong>部署生命周期</strong>：完整的部署流程包括几个阶段——你在本地开发写代码，推送到 GitHub 后自动触发构建，构建成功后会生成一个预览链接（国内平台通常是 3 小时有效期），确认没问题后合并到主分支就正式上线了。当部署记录超过一定数量后，旧的部署会被标记为失效，这能帮你节省存储空间。</p>
+</section>
+<section id="部署配置" class="level3" data-number="17.1.2">
+<h3 data-number="17.1.2" class="anchored" data-anchor-id="部署配置"><span class="header-section-number">17.1.2</span> 部署配置</h3>
+<p>在开始部署之前，老师傅告诉你需要先了解几个核心配置参数。虽然现代部署平台能自动识别很多项目，但理解这些参数能让你在出问题时知道如何排查。</p>
+<p><strong>构建设置</strong>：</p>
+<ul>
+<li><p><strong>框架预设</strong>：选择你用的框架（如 Next.js），平台会自动填充推荐配置</p></li>
+<li><p><strong>根目录</strong>：代码在仓库里的位置，默认是仓库根目录 <code>./</code></p></li>
+<li><p><strong>构建命令</strong>：默认是 <code>npm run build</code> 或 <code>pnpm build</code></p></li>
+<li><p><strong>输出目录</strong>：构建产物存放的位置，Next.js 通常是 <code>.next</code> 或 <code>out</code></p></li>
+<li><p><strong>Node 版本</strong>：平台预装了多个 Node 版本（如 18、20、22、24），本教程使用的是 24 大版本</p></li>
+</ul>
+<p><strong>环境变量</strong>：部署后需要单独配置。国内平台通常支持批量导入——直接把 <code>.env</code> 文件的内容粘贴进去，平台会自动识别。注意环境变量的修改只对新部署生效，不会影响已有部署。</p>
+</section>
+<section id="部署踩坑" class="level3" data-number="17.1.3">
+<h3 data-number="17.1.3" class="anchored" data-anchor-id="部署踩坑"><span class="header-section-number">17.1.3</span> 部署踩坑</h3>
+<p>你学会了将 GitHub 项目绑定到部署平台，点击”部署”按钮，第一次构建启动了。</p>
+<p><strong>坑一：Node.js 版本不一致</strong></p>
+<p>红色的 <strong>Failed</strong> 给了你当头一棒。查看日志，发现是 Node 版本太旧导致的。部署平台默认的 Node 版本可能比较老，而你的 Next.js 项目需要更新的版本。你需要在平台的设置里把 Node.js Version 调整为和你本地一致的版本（本教程是 24），然后重新部署。</p>
+<p><strong>坑二：环境变量失踪</strong></p>
+<p>修正版本后，构建成功了，但访问网页全是报错。你猛然想起第六章学过的知识：<strong><code>.env</code> 文件被 <code>.gitignore</code> 拦在门外了！</strong> GitHub 上根本没有你的数据库密码和 API Key。你需要在平台的”环境变量”页面，把本地 <code>.env</code> 里的内容一条条复制填进去。</p>
+<p>国内平台通常支持批量导入——直接粘贴整个 <code>.env</code> 文件的内容，平台会自动识别。</p>
+<p>配置好变量后，你满怀期待地再次访问，网页终于正常显示了。因为你一直用的就是云端数据库，代码和数据都在那里，部署只是换了一个运行代码的地方。</p>
+<p><strong>部署成功</strong></p>
+<p>一切配置妥当后，部署平台给你生成了一个访问链接。你激动地点开，网页在公网上跑起来了，终于获得了那个可以发给朋友的链接。</p>
+</section>
+<section id="灰度发布降低风险" class="level3" data-number="17.1.4">
+<h3 data-number="17.1.4" class="anchored" data-anchor-id="灰度发布降低风险"><span class="header-section-number">17.1.4</span> 灰度发布——降低风险</h3>
+<p>部署成功后，老师傅提到一个进阶策略：“如果你的产品有大量用户，直接推送新功能风险很大。万一有严重 Bug，影响所有用户。”</p>
+<p><strong>灰度发布</strong> 的做法是：先给 10% 的用户推送新版本，观察几天没问题，再扩大到 50%，最后全量。这就像先在小范围试吃，确认没问题再大规模推广。</p>
+<p>这能让你在发现问题及时止损，而不是一次性把所有用户都暴露到风险中。好消息是，一些部署平台支持这个功能，让 AI 帮你配置即可。</p>
+<p>个人项目阶段不需要这么复杂，但理解这个概念有助于理解大厂的做法——为什么你有时候能用上新功能，有时候不能，因为你在不同的灰度批次里。</p>
+</section>
+<section id="平台自动优化" class="level3" data-number="17.1.5">
+<h3 data-number="17.1.5" class="anchored" data-anchor-id="平台自动优化"><span class="header-section-number">17.1.5</span> 平台自动优化</h3>
+<p>部署成功后，老师傅告诉你一个好消息：<strong>这些平台已经帮你做了很多性能优化</strong>。</p>
+<p>比如图片会自动压缩成更高效的格式，代码会自动分割成小块按需加载，静态资源会被分发到全球的加速节点。你不需要自己配置这些，平台默认就帮你做好了。</p>
+<p>当然，如果你的产品用户量很大，这些默认优化可能不够。那时候你再考虑更深入的优化策略。但在早期阶段，平台的默认设置已经足够好了。</p>
+</section>
+<section id="cdn" class="level3" data-number="17.1.6">
+<h3 data-number="17.1.6" class="anchored" data-anchor-id="cdn"><span class="header-section-number">17.1.6</span> CDN</h3>
+<p>老师傅顺便提到了一个重要概念：<strong>CDN（内容分发网络）</strong>。当你把网站部署到公网后，你可能会发现——国内访问快，国外访问慢。这是因为物理距离限制了传输速度，数据绕地球半圈需要时间。</p>
+<p>CDN 的原理是在全球各地部署”缓存服务器”。当用户访问你的网站时，CDN 会自动从离用户最近的服务器返回内容，而不是每次都请求源服务器。这就像在各地开了分店，用户去最近的分店而不是总部。</p>
+<p>现代部署平台（EdgeOne、ESA、Vercel、Cloudflare 等）都内置了 CDN，你不需要额外配置。理解这个原理后，你就知道为什么网站能在全球快速访问了。</p>
+</section>
+<section id="缓存的三层防护" class="level3" data-number="17.1.7">
+<h3 data-number="17.1.7" class="anchored" data-anchor-id="缓存的三层防护"><span class="header-section-number">17.1.7</span> 缓存的三层防护</h3>
+<p>老师傅说：“缓存无处不在，它让网站更快。” 你会遇到三类缓存：</p>
+<ol type="1">
+<li><p><strong>浏览器缓存</strong>：访问过的资源存在本地，下次不用重新下载。你在第四章已经体验过——改了代码刷新还是旧的，因为缓存了。</p></li>
+<li><p><strong>CDN 缓存</strong>：刚才讲的全球节点缓存，离用户最近。</p></li>
+<li><p><strong>服务端缓存</strong>：服务器内存里缓存计算结果或数据库查询结果，避免重复计算。</p></li>
+</ol>
+<p>大部分缓存都是自动的。缓存的核心思想很简单：<strong>把常用的东西存起来，下次直接用</strong>。有时候网站更新了用户看不到，可能就是缓存没刷新，清除缓存或强制刷新（Ctrl+Shift+R）就能解决。</p>
+</section>
+<section id="成本优化" class="level3" data-number="17.1.8">
+<h3 data-number="17.1.8" class="anchored" data-anchor-id="成本优化"><span class="header-section-number">17.1.8</span> 成本优化</h3>
+<p>产品上线一段时间后，你打开账单一看，数字让你心跳加速。老师傅告诉你，这时候需要建立<strong>成本优化意识</strong>。</p>
+<p>关于部署决策，老师傅说要分阶段考虑。MVP阶段（&lt;1000用户）用Serverless零成本起步，不要过早优化。增长期（1000-10000用户）评估混合架构，如果成本增长过快再考虑自建。企业期（&gt;10000用户）才需要为合规或性能优化自建服务器。<strong>过早优化是万恶之源</strong>，不要在阶段一就担心阶段三的问题。</p>
+<p>AI模型成本也值得优化。简单任务用便宜的国产模型（如GLM、DeepSeek），复杂推理用Claude。某AI应用通过智能路由（70% GLM + 30% Claude），API成本降低了80%。关键是匹配任务复杂度和模型能力，不要用大炮打蚊子。</p>
+<p>老师傅还提醒你注意<strong>免费额度陷阱</strong>：很多平台的免费额度只够测试用，一旦有真实用户，费用会指数级增长。记得设置账单告警（比如”超过¥70发邮件提醒”），定期查看用量，做到心中有数。免费额度是用来体验的，不是用来长期跑生产业务的。</p>
+<p>至于运维监控、日志分析等SRE相关的技术实践，我们会在后续云服务器运维中详细讲解。</p>
+<hr>
+</section>
+</section>
+<section id="部署到-edgeone-pages" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="部署到-edgeone-pages"><span class="header-section-number">17.2</span> 部署到 EdgeOne Pages</h2>
+<p>老师傅说：“咱们先从国内访问最快的平台开始。”</p>
+<section id="为什么选择-edgeone-pages" class="level3" data-number="17.2.1">
+<h3 data-number="17.2.1" class="anchored" data-anchor-id="为什么选择-edgeone-pages"><span class="header-section-number">17.2.1</span> 为什么选择 EdgeOne Pages？</h3>
+<p>EdgeOne 是腾讯云推出的边缘计算平台，它的 <strong>Pages</strong> 服务专注于静态网站和 Serverless 应用部署。对国内用户来说，最大的优势就是——<strong>国内访问速度快，而且连接 GitHub 后可以自动部署</strong>。</p>
+<p>老师傅给你列了几个关键特点：</p>
+<ul>
+<li><strong>国内加速</strong>：基于腾讯全球边缘网络，国内访问延迟低</li>
+<li><strong>自动部署</strong>：连接 GitHub 后，推送代码自动触发构建</li>
+<li><strong>免费额度</strong>：新用户有一定免费额度，够个人项目用</li>
+<li><strong>腾讯云生态</strong>：如果你已经在用腾讯云其他服务，集成会很方便</li>
+</ul>
+</section>
+<section id="第一步注册和准备工作" class="level3" data-number="17.2.2">
+<h3 data-number="17.2.2" class="anchored" data-anchor-id="第一步注册和准备工作"><span class="header-section-number">17.2.2</span> 第一步：注册和准备工作</h3>
+<p>打开浏览器，访问 EdgeOne 控制台，用腾讯云账号登录（如果没有就注册一个，手机号注册就行）。</p>
+<p>老师傅提醒你：“首次使用 EdgeOne 可能需要实名认证，按提示上传身份证照片就行，几分钟搞定。”</p>
+</section>
+<section id="第二步连接-github" class="level3" data-number="17.2.3">
+<h3 data-number="17.2.3" class="anchored" data-anchor-id="第二步连接-github"><span class="header-section-number">17.2.3</span> 第二步：连接 GitHub</h3>
+<p>登录后，在 EdgeOne Pages 页面点击”创建站点”，选择”从 Git 导入”。</p>
+<p>系统会弹出一个 GitHub 授权页面。老师傅说：“点’Authorize’授权即可，EdgeOne 只需要读取你的仓库信息和触发 Webhook 的权限，不会修改你的代码。”</p>
+<p>授权成功后，你会看到你的 GitHub 仓库列表。选择你想部署的仓库。</p>
+</section>
+<section id="第三步配置构建设置" class="level3" data-number="17.2.4">
+<h3 data-number="17.2.4" class="anchored" data-anchor-id="第三步配置构建设置"><span class="header-section-number">17.2.4</span> 第三步：配置构建设置</h3>
+<p>选择仓库后，EdgeOne 会自动识别你的项目类型。</p>
+<ul>
+<li><strong>框架预设</strong>：如果识别到 Next.js，会自动选择 Next.js 预设</li>
+<li><strong>根目录</strong>：默认是 <code>./</code>，如果你的项目在子目录，这里要改</li>
+<li><strong>构建命令</strong>：默认是 <code>npm run build</code>，如果你用 pnpm 或 yarn，记得改成对应命令</li>
+<li><strong>输出目录</strong>：Next.js 通常是 <code>.next</code>，但如果你配置了静态导出，是 <code>out</code></li>
+</ul>
+<p><strong>Node 版本设置</strong>：在”环境设置”里找到 Node.js 版本，改成 24（和本教程一致）。</p>
+</section>
+<section id="第四步配置环境变量" class="level3" data-number="17.2.5">
+<h3 data-number="17.2.5" class="anchored" data-anchor-id="第四步配置环境变量"><span class="header-section-number">17.2.5</span> 第四步：配置环境变量</h3>
+<p>点击”环境变量”标签页，这里要配置你的数据库连接和其他敏感信息。</p>
+<p>老师傅说：“最简单的方法是打开你本地的 <code>.env</code> 文件，全选复制，然后粘贴到 EdgeOne 的环境变量输入框里。平台会自动解析成多条环境变量。”</p>
+<p>⚠️ <strong>注意</strong>：<code>.env</code> 文件里有数据库密码、API Key 等敏感信息，<strong>千万不要提交到 GitHub</strong>，第六章已经讲过 <code>.gitignore</code> 的重要性。</p>
+</section>
+<section id="第五步加速区域选择" class="level3" data-number="17.2.6">
+<h3 data-number="17.2.6" class="anchored" data-anchor-id="第五步加速区域选择"><span class="header-section-number">17.2.6</span> 第五步：加速区域选择</h3>
+<p>在”站点设置”里找到”加速区域”选项。</p>
+<ul>
+<li><strong>中国大陆</strong>：国内访问最快，但需要域名备案（ICP备案）</li>
+<li><strong>全球加速</strong>：覆盖全球节点，国内访问速度也不错，不需要备案</li>
+<li><strong>亚太地区</strong>：如果你主要面向东南亚用户，可以选择这个</li>
+</ul>
+<p>老师傅说：“如果你没有备案域名，先选’全球加速’，等需要备案了再切换。备案需要服务器，腾讯云提供免费备案服务，流程大概 20 天。”</p>
+</section>
+<section id="第六步部署" class="level3" data-number="17.2.7">
+<h3 data-number="17.2.7" class="anchored" data-anchor-id="第六步部署"><span class="header-section-number">17.2.7</span> 第六步：部署</h3>
+<p>配置完所有选项后，点击”创建并部署”。</p>
+<p>你会看到构建日志开始滚动。第一次构建会下载所有依赖，可能需要几分钟。构建成功后，你会得到一个类似 <code>https://xxx.pages.edgeone.cloud</code> 的访问链接。</p>
+</section>
+<section id="常见踩坑" class="level3" data-number="17.2.8">
+<h3 data-number="17.2.8" class="anchored" data-anchor-id="常见踩坑"><span class="header-section-number">17.2.8</span> 常见踩坑</h3>
+<p><strong>坑一：构建失败，提示找不到某个包</strong></p>
+<p>检查你的 <code>package.json</code>，确保所有依赖都正确声明。有时候本地开发时安装了某个包但没写入 package.json，云端就会找不到。</p>
+<p><strong>坑二：Node 版本问题</strong></p>
+<p>如果构建失败，日志里提到 Node 版本太旧，回到环境设置，把 Node 版本改成 24 或更高。</p>
+<p><strong>坑三：环境变量配置错误</strong></p>
+<p>如果部署成功但网站报错，检查环境变量是否正确配置。特别是 <code>DATABASE_URL</code>，确保格式正确，没有多余的空格或换行。</p>
+<p><strong>坑四：构建超时</strong></p>
+<p>大型项目第一次构建可能超时，尝试在构建设置里增加超时时间，或者检查是否有不必要的依赖。</p>
+</section>
+<section id="让-ai-帮你部署" class="level3" data-number="17.2.9">
+<h3 data-number="17.2.9" class="anchored" data-anchor-id="让-ai-帮你部署"><span class="header-section-number">17.2.9</span> 让 AI 帮你部署</h3>
+<p>如果你不想手动操作这些步骤，本教程提供了一个 <strong>EdgeOne 部署 Skill</strong>。你只需要告诉 AI：</p>
+<blockquote class="blockquote">
+<p>“帮我把项目部署到 EdgeOne Pages”</p>
+</blockquote>
+<p>AI 会自动帮你： 1. 检查项目配置文件 2. 生成部署脚本 3. 指导你完成 EdgeOne 控制台配置 4. 排查常见的部署问题</p>
+</section>
+<section id="部署后的下一步" class="level3" data-number="17.2.10">
+<h3 data-number="17.2.10" class="anchored" data-anchor-id="部署后的下一步"><span class="header-section-number">17.2.10</span> 部署后的下一步</h3>
+<p>部署成功后，你有一个可以公网访问的链接。老师傅建议你：</p>
+<ol type="1">
+<li><strong>测试所有功能</strong>：确保没有遗漏环境变量，所有 API 都能正常调用</li>
+<li><strong>配置自定义域名</strong>：如果你有域名，可以在 EdgeOne 绑定，这样访问更专业</li>
+<li><strong>设置 HTTPS</strong>：EdgeOne 会自动为你的域名配置 SSL 证书，不需要手动操作</li>
+<li><strong>开启自动部署</strong>：确保 GitHub Webhook 配置正确，推送代码后自动触发部署</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="部署到类-vercel-平台" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="部署到类-vercel-平台"><span class="header-section-number">17.3</span> 部署到类 Vercel 平台</h2>
+<p>老师说：“国内平台适合国内用户，如果你的用户主要在海外，或者想要更丰富的功能，可以试试 Vercel 和它的同类平台。”</p>
+<section id="类-vercel-平台对比" class="level3" data-number="17.3.1">
+<h3 data-number="17.3.1" class="anchored" data-anchor-id="类-vercel-平台对比"><span class="header-section-number">17.3.1</span> 类 Vercel 平台对比</h3>
+<p><strong>Vercel</strong>：Next.js 的官方部署平台，体验极佳，但国内访问速度慢，适合海外用户或有自定义域名的项目。</p>
+<p><strong>Netlify</strong>：老牌静态网站托管平台，支持很多框架，免费额度慷慨，但国内访问速度一般。</p>
+<p><strong>Railway</strong>：全栈部署平台，可以同时部署前端和后端，支持数据库，但免费额度有限。</p>
+<p><strong>Render</strong>：Railway 的竞争对手，功能类似，但价格稍微便宜一点。</p>
+<p><strong>阿里云 ESA</strong>：国内的全栈开发平台，深度集成 Git 工作流，国内访问速度快。</p>
+<p>老师傅给你总结了一下这些平台的共同特点：</p>
+<ul>
+<li><strong>GitHub 集成</strong>：都可以连接 GitHub，自动部署</li>
+<li><strong>自动预览</strong>：每次提交或 Pull Request 都会生成预览链接</li>
+<li><strong>内置 CDN</strong>：全球节点加速</li>
+<li><strong>Serverless</strong>：无需管理服务器</li>
+<li><strong>环境变量管理</strong>：方便地配置敏感信息</li>
+</ul>
+</section>
+<section id="部署到-vercel示例" class="level3" data-number="17.3.2">
+<h3 data-number="17.3.2" class="anchored" data-anchor-id="部署到-vercel示例"><span class="header-section-number">17.3.2</span> 部署到 Vercel（示例）</h3>
+<p>老师傅说：“Vercel 的体验是最好的，我们以它为例。其他平台的操作大同小异。”</p>
+</section>
+<section id="第一步注册-vercel" class="level3" data-number="17.3.3">
+<h3 data-number="17.3.3" class="anchored" data-anchor-id="第一步注册-vercel"><span class="header-section-number">17.3.3</span> 第一步：注册 Vercel</h3>
+<p>访问 vercel.com，用 GitHub 账号登录（推荐，这样可以方便地连接仓库）。</p>
+</section>
+<section id="第二步导入项目" class="level3" data-number="17.3.4">
+<h3 data-number="17.3.4" class="anchored" data-anchor-id="第二步导入项目"><span class="header-section-number">17.3.4</span> 第二步：导入项目</h3>
+<p>登录后，点击”Add New” -&gt; “Project”，你会看到你的 GitHub 仓库列表。选择你要部署的仓库。</p>
+<p>Vercel 会自动检测你的项目类型，并显示推荐的配置：</p>
+<ul>
+<li><strong>Framework Preset</strong>：Next.js</li>
+<li><strong>Root Directory</strong>：<code>./</code></li>
+<li><strong>Build Command</strong>：<code>npm run build</code></li>
+<li><strong>Output Directory</strong>：<code>.next</code></li>
+</ul>
+<p>通常不需要修改，直接点”Deploy”。</p>
+</section>
+<section id="第三步配置环境变量" class="level3" data-number="17.3.5">
+<h3 data-number="17.3.5" class="anchored" data-anchor-id="第三步配置环境变量"><span class="header-section-number">17.3.5</span> 第三步：配置环境变量</h3>
+<p>在部署页面，找到”Environment Variables”部分，逐条添加你的环境变量：</p>
+<ul>
+<li><code>DATABASE_URL</code>：你的 Neon 数据库连接字符串</li>
+<li><code>NEXT_PUBLIC_API_KEY</code>：你的 API Key</li>
+<li>其他自定义变量</li>
+</ul>
+<p>老师傅说：“Vercel 不支持批量导入，得一条一条加，稍微麻烦点。但可以点击 ‘Add All’ 一次性保存。”</p>
+</section>
+<section id="第四步部署" class="level3" data-number="17.3.6">
+<h3 data-number="17.3.6" class="anchored" data-anchor-id="第四步部署"><span class="header-section-number">17.3.6</span> 第四步：部署</h3>
+<p>配置完成后，点击”Deploy”。第一次构建会下载依赖，可能需要几分钟。</p>
+<p>构建成功后，你会得到一个类似 <code>https://your-project.vercel.app</code> 的访问链接。</p>
+</section>
+<section id="第五步国内访问优化" class="level3" data-number="17.3.7">
+<h3 data-number="17.3.7" class="anchored" data-anchor-id="第五步国内访问优化"><span class="header-section-number">17.3.7</span> 第五步：国内访问优化</h3>
+<p>Vercel 默认的域名在国内访问速度慢。如果你有域名，可以这样做：</p>
+<ol type="1">
+<li>在 Vercel 项目设置里，点击”Domains”，添加你的域名</li>
+<li>按照提示配置 DNS 记录（通常是 CNAME 记录）</li>
+<li>Vercel 会自动为你的域名配置 SSL 证书</li>
+</ol>
+<p>如果你没有域名，可以考虑使用 Cloudflare 的 Workers，或者直接用国内的平台（如 EdgeOne Pages）。</p>
+</section>
+<section id="其他平台的部署步骤" class="level3" data-number="17.3.8">
+<h3 data-number="17.3.8" class="anchored" data-anchor-id="其他平台的部署步骤"><span class="header-section-number">17.3.8</span> 其他平台的部署步骤</h3>
+<p><strong>Netlify</strong>： 1. 注册 Netlify 账号 2. 连接 GitHub，导入项目 3. 在”Build settings”里配置构建命令和输出目录 4. 在”Environment variables”里添加环境变量 5. 点击”Deploy site”</p>
+<p><strong>Railway</strong>： 1. 注册 Railway 账号 2. 点击”New Project”，选择”Deploy from GitHub repo” 3. Railway 会自动检测你的项目类型 4. 配置环境变量 5. 点击”Deploy”</p>
+<p><strong>Render</strong>： 1. 注册 Render 账号 2. 点击”New +“，选择”Web Service” 3. 连接 GitHub，选择仓库 4. 配置构建命令和启动命令 5. 添加环境变量 6. 点击”Create Web Service”</p>
+<p><strong>阿里云 ESA</strong>： 1. 登录阿里云控制台，进入 ESA 服务 2. 点击”创建应用”，选择”从 Git 导入” 3. 连接 GitHub，选择仓库 4. 配置构建设置和环境变量 5. 点击”创建并部署”</p>
+</section>
+<section id="让-ai-帮你部署-1" class="level3" data-number="17.3.9">
+<h3 data-number="17.3.9" class="anchored" data-anchor-id="让-ai-帮你部署-1"><span class="header-section-number">17.3.9</span> 让 AI 帮你部署</h3>
+<p>如果你不想手动操作这些步骤，本教程提供了一个 <strong>Vercel 部署 Skill</strong>。你只需要告诉 AI：</p>
+<blockquote class="blockquote">
+<p>“帮我把项目部署到 Vercel”</p>
+</blockquote>
+<p>或者：</p>
+<blockquote class="blockquote">
+<p>“帮我把项目部署到 Netlify” / “Railway” / “Render” / “ESA”</p>
+</blockquote>
+<p>AI 会自动帮你： 1. 检查项目配置文件 2. 生成部署脚本 3. 指导你完成平台控制台配置 4. 排查常见的部署问题</p>
+</section>
+<section id="部署后的验证" class="level3" data-number="17.3.10">
+<h3 data-number="17.3.10" class="anchored" data-anchor-id="部署后的验证"><span class="header-section-number">17.3.10</span> 部署后的验证</h3>
+<p>部署成功后，老师傅建议你：</p>
+<ol type="1">
+<li><strong>测试所有功能</strong>：确保 API 调用、数据库连接都正常</li>
+<li><strong>检查性能</strong>：使用 Chrome DevTools 检查加载速度</li>
+<li><strong>查看日志</strong>：如果遇到问题，查看平台的构建日志和运行日志</li>
+<li><strong>配置监控</strong>：大部分平台都有免费的监控功能，开启它</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="cicd-与自动化" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="cicd-与自动化"><span class="header-section-number">17.4</span> CI/CD 与自动化</h2>
+<p>老师说：“我们已经学会了如何部署，但每次都要手动点部署按钮，这不够自动化。接下来我们看看如何让部署全自动。”</p>
+<section id="cicd-概念" class="level3" data-number="17.4.1">
+<h3 data-number="17.4.1" class="anchored" data-anchor-id="cicd-概念"><span class="header-section-number">17.4.1</span> CI/CD 概念</h3>
+<p><strong>CI（Continuous Integration，持续集成）</strong>：每次代码提交后，自动运行测试、构建，确保代码质量。</p>
+<p><strong>CD（Continuous Deployment，持续部署）</strong>：构建成功后，自动部署到生产环境。</p>
+<p>老师傅说：“听起来很复杂，但在现代开发流程里，CI/CD 就是’自动化’。你推送代码，一切自动完成。”</p>
+</section>
+<section id="github-actions-实战" class="level3" data-number="17.4.2">
+<h3 data-number="17.4.2" class="anchored" data-anchor-id="github-actions-实战"><span class="header-section-number">17.4.2</span> GitHub Actions 实战</h3>
+<p>GitHub 提供了一个内置的 CI/CD 工具叫 <strong>GitHub Actions</strong>，它可以让你在 GitHub 仓库里定义自动化工作流。</p>
+<p>老师傅给你看了一个 <code>.github/workflows/deploy.yml</code> 文件的例子：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Deploy</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> master</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">pull_request</span><span class="kw">:</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> master</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">build</span><span class="kw">:</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Checkout code</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Setup Node.js</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/setup-node@v4</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">node-version</span><span class="kw">:</span><span class="at"> </span><span class="st">'24'</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Install dependencies</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm ci</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Run tests</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm test</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Build</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm run build</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Deploy to Vercel</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> github.ref == 'refs/heads/master'</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> amondnet/vercel-action@v25</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-token</span><span class="kw">:</span><span class="at"> ${{ secrets.VERCEL_TOKEN }}</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-org-id</span><span class="kw">:</span><span class="at"> ${{ secrets.ORG_ID }}</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-project-id</span><span class="kw">:</span><span class="at"> ${{ secrets.PROJECT_ID }}</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-args</span><span class="kw">:</span><span class="at"> </span><span class="st">'--prod'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅解释这个文件：</p>
+<ul>
+<li><code>on</code>：定义触发条件，<code>push</code> 到 <code>master</code> 分支，或者 <code>pull_request</code> 到 <code>master</code> 分支</li>
+<li><code>jobs</code>：定义要执行的任务，这里只有一个 <code>build</code> 任务</li>
+<li><code>steps</code>：任务的具体步骤
+<ul>
+<li><code>Checkout code</code>：拉取代码</li>
+<li><code>Setup Node.js</code>：设置 Node.js 版本</li>
+<li><code>Install dependencies</code>：安装依赖</li>
+<li><code>Run tests</code>：运行测试（如果有的话）</li>
+<li><code>Build</code>：构建项目</li>
+<li><code>Deploy to Vercel</code>：部署到 Vercel（只有 master 分支才会执行）</li>
+</ul></li>
+</ul>
+</section>
+<section id="分支策略" class="level3" data-number="17.4.3">
+<h3 data-number="17.4.3" class="anchored" data-anchor-id="分支策略"><span class="header-section-number">17.4.3</span> 分支策略</h3>
+<p>老师傅说：“一个好的分支策略能让 CI/CD 更清晰。”</p>
+<p><strong>master 分支</strong>： - 代表生产环境 - 推送到 master 分支会触发自动部署到生产环境 - 只有通过测试和 review 的代码才能合并到 master</p>
+<p><strong>develop 分支</strong>： - 代表开发环境 - 推送到 develop 分支会触发部署到开发环境 - 用于日常开发，可以频繁推送</p>
+<p><strong>feature 分支</strong>： - 从 develop 分支切出来 - 用于开发新功能 - 开发完成后，创建 Pull Request 到 develop 分支 - Pull Request 会触发自动构建和测试</p>
+<p><strong>hotfix 分支</strong>： - 从 master 分支切出来 - 用于紧急修复生产环境的问题 - 修复完成后，合并到 master 和 develop 分支</p>
+</section>
+<section id="多环境部署" class="level3" data-number="17.4.4">
+<h3 data-number="17.4.4" class="anchored" data-anchor-id="多环境部署"><span class="header-section-number">17.4.4</span> 多环境部署</h3>
+<p>老师傅给你看了一个更复杂的例子，支持多环境部署：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Deploy</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> master</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> develop</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">build</span><span class="kw">:</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Checkout code</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Setup Node.js</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/setup-node@v4</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">node-version</span><span class="kw">:</span><span class="at"> </span><span class="st">'24'</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Install dependencies</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm ci</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Run tests</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm test</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Build</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm run build</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Deploy to Production</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> github.ref == 'refs/heads/master'</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> amondnet/vercel-action@v25</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-token</span><span class="kw">:</span><span class="at"> ${{ secrets.VERCEL_TOKEN }}</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-org-id</span><span class="kw">:</span><span class="at"> ${{ secrets.ORG_ID }}</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-project-id</span><span class="kw">:</span><span class="at"> ${{ secrets.PROJECT_ID }}</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-args</span><span class="kw">:</span><span class="at"> </span><span class="st">'--prod'</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Deploy to Staging</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> github.ref == 'refs/heads/develop'</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> amondnet/vercel-action@v25</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-token</span><span class="kw">:</span><span class="at"> ${{ secrets.VERCEL_TOKEN }}</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-org-id</span><span class="kw">:</span><span class="at"> ${{ secrets.ORG_ID }}</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-project-id</span><span class="kw">:</span><span class="at"> ${{ secrets.PROJECT_ID }}</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">vercel-args</span><span class="kw">:</span><span class="at"> </span><span class="st">''</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>这个例子中： - 推送到 <code>master</code> 分支会部署到生产环境 - 推送到 <code>develop</code> 分支会部署到开发环境</p>
+</section>
+<section id="pull-request-自动构建" class="level3" data-number="17.4.5">
+<h3 data-number="17.4.5" class="anchored" data-anchor-id="pull-request-自动构建"><span class="header-section-number">17.4.5</span> Pull Request 自动构建</h3>
+<p>当你创建 Pull Request 时，GitHub Actions 会自动运行构建和测试。如果构建失败，Pull Request 会被标记为”检查失败”，提醒你修复问题。</p>
+<p>老师傅说：“这能防止有问题的代码合并到主分支。”</p>
+</section>
+<section id="平台内置-cicd" class="level3" data-number="17.4.6">
+<h3 data-number="17.4.6" class="anchored" data-anchor-id="平台内置-cicd"><span class="header-section-number">17.4.6</span> 平台内置 CI/CD</h3>
+<p>大部分部署平台（EdgeOne、Vercel、Netlify 等）都内置了 CI/CD，你不需要自己写 GitHub Actions。</p>
+<p><strong>EdgeOne Pages</strong>： - 连接 GitHub 后，推送代码自动触发部署 - 可以在设置里配置部署触发条件（比如只部署 master 分支）</p>
+<p><strong>Vercel</strong>： - 推送代码自动触发部署 - 每次 Pull Request 都会生成预览链接 - 可以在设置里配置部署规则</p>
+<p><strong>Netlify</strong>： - 推送代码自动触发部署 - 支持 Deploy Previews（预览部署） - 可以配置部署钩子（Deploy Hooks）</p>
+</section>
+<section id="让-ai-帮你配置" class="level3" data-number="17.4.7">
+<h3 data-number="17.4.7" class="anchored" data-anchor-id="让-ai-帮你配置"><span class="header-section-number">17.4.7</span> 让 AI 帮你配置</h3>
+<p>如果你不想自己写 GitHub Actions，或者不确定如何配置，本教程提供了一个 <strong>CI/CD 配置 Skill</strong>。你只需要告诉 AI：</p>
+<blockquote class="blockquote">
+<p>“解释 CI/CD 工作流程，main 分支和 develop 分支的不同部署策略”</p>
+</blockquote>
+<p>或者：</p>
+<blockquote class="blockquote">
+<p>“帮我写一个 GitHub Actions 文件，自动部署到 Vercel”</p>
+</blockquote>
+<p>AI 会自动帮你： 1. 解释 CI/CD 的工作原理 2. 生成 GitHub Actions 配置文件 3. 指导你配置环境变量 4. 排查常见的 CI/CD 问题</p>
+</section>
+<section id="cicd-最佳实践" class="level3" data-number="17.4.8">
+<h3 data-number="17.4.8" class="anchored" data-anchor-id="cicd-最佳实践"><span class="header-section-number">17.4.8</span> CI/CD 最佳实践</h3>
+<p>老师傅总结了一些最佳实践：</p>
+<ol type="1">
+<li><strong>自动化一切</strong>：测试、构建、部署都应该自动化</li>
+<li><strong>快速反馈</strong>：构建和测试要快，这样开发者能快速得到反馈</li>
+<li><strong>环境隔离</strong>：开发、测试、生产环境要分开</li>
+<li><strong>回滚机制</strong>：如果部署失败，要能快速回滚到上一个版本</li>
+<li><strong>监控告警</strong>：部署失败要及时通知开发者</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="运维基础和成本优化" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="运维基础和成本优化"><span class="header-section-number">17.5</span> 运维基础和成本优化</h2>
+<p>老师说：“部署成功只是第一步，接下来要考虑运维和成本问题。”</p>
+<section id="sre-入门意识" class="level3" data-number="17.5.1">
+<h3 data-number="17.5.1" class="anchored" data-anchor-id="sre-入门意识"><span class="header-section-number">17.5.1</span> SRE 入门意识</h3>
+<p><strong>SRE（Site Reliability Engineering，站点可靠性工程）</strong> 是 Google 提出的概念，强调通过工程化的方法来提高系统的可靠性。</p>
+<p>老师傅说：“SRE 听起来很高大上，但核心思想很简单——自动化、监控、渐进式发布。”</p>
+</section>
+<section id="可观测性三要素" class="level3" data-number="17.5.2">
+<h3 data-number="17.5.2" class="anchored" data-anchor-id="可观测性三要素"><span class="header-section-number">17.5.2</span> 可观测性三要素</h3>
+<p>老师傅说：“你无法优化你无法衡量的东西。可观测性让你知道系统在做什么。”</p>
+<p><strong>1. 指标（Metrics）</strong></p>
+<p>指标是数值化的数据，比如： - 请求响应时间 - 错误率 - QPS（每秒请求数） - CPU 使用率 - 内存使用率</p>
+<p>常用工具：Prometheus、Grafana、CloudWatch</p>
+<p><strong>2. 日志（Logs）</strong></p>
+<p>日志是事件的记录，比如： - 用户访问日志 - 错误日志 - 系统日志</p>
+<p>常用工具：ELK Stack（Elasticsearch、Logstash、Kibana）、Loki</p>
+<p><strong>3. 追踪（Tracing）</strong></p>
+<p>追踪是请求在系统中的流转路径，比如： - 一个请求经过了哪些服务 - 每个服务的响应时间 - 哪里出现了错误</p>
+<p>常用工具：Jaeger、Zipkin、OpenTelemetry</p>
+<p>老师傅说：“个人项目阶段不需要搞这么复杂，但要有这个意识。”</p>
+</section>
+<section id="平台自动做的优化" class="level3" data-number="17.5.3">
+<h3 data-number="17.5.3" class="anchored" data-anchor-id="平台自动做的优化"><span class="header-section-number">17.5.3</span> 平台自动做的优化</h3>
+<p>老师傅说：“好消息是，大部分性能优化平台已经帮你做了。”</p>
+<p><strong>1. 图片优化</strong></p>
+<ul>
+<li>自动压缩图片（WebP、AVIF 等格式）</li>
+<li>按需加载图片（懒加载）</li>
+<li>响应式图片（根据设备加载不同尺寸）</li>
+</ul>
+<p><strong>2. 代码优化</strong></p>
+<ul>
+<li>自动代码分割（Code Splitting）</li>
+<li>Tree Shaking（删除未使用的代码）</li>
+<li>压缩 JavaScript 和 CSS</li>
+</ul>
+<p><strong>3. 缓存优化</strong></p>
+<ul>
+<li>CDN 缓存静态资源</li>
+<li>浏览器缓存</li>
+<li>服务端缓存</li>
+</ul>
+<p><strong>4. HTTP/2 和 HTTP/3</strong></p>
+<ul>
+<li>多路复用（并行请求）</li>
+<li>服务器推送（Server Push）</li>
+<li>QUIC 协议（减少延迟）</li>
+</ul>
+</section>
+<section id="你可以关注的优化" class="level3" data-number="17.5.4">
+<h3 data-number="17.5.4" class="anchored" data-anchor-id="你可以关注的优化"><span class="header-section-number">17.5.4</span> 你可以关注的优化</h3>
+<p>老师傅说：“平台做的优化已经不错了，但你还可以做这些。”</p>
+<p><strong>1. 前端性能优化</strong></p>
+<ul>
+<li>减少首屏加载时间（Critical CSS、预加载关键资源）</li>
+<li>优化第三方脚本（Google Analytics、广告等）</li>
+<li>使用 Service Worker 离线缓存</li>
+<li>优化动画和交互（避免阻塞主线程）</li>
+</ul>
+<p><strong>2. 后端性能优化</strong></p>
+<ul>
+<li>数据库优化（索引、查询优化）</li>
+<li>API 响应时间优化（减少不必要的计算）</li>
+<li>使用缓存（Redis、Memcached）</li>
+<li>异步处理（队列、后台任务）</li>
+</ul>
+<p><strong>3. 架构优化</strong></p>
+<ul>
+<li>微服务架构（如果系统复杂）</li>
+<li>读写分离（数据库）</li>
+<li>负载均衡（多个服务器）</li>
+</ul>
+</section>
+<section id="成本优化-1" class="level3" data-number="17.5.5">
+<h3 data-number="17.5.5" class="anchored" data-anchor-id="成本优化-1"><span class="header-section-number">17.5.5</span> 成本优化</h3>
+<p>老师傅说：“成本优化不是省钱，而是把钱花在刀刃上。”</p>
+<p><strong>分阶段决策</strong></p>
+<ul>
+<li><strong>MVP 阶段（&lt; 1000 用户）</strong>：用 Serverless 零成本起步，不要过早优化</li>
+<li><strong>增长期（1000-10000 用户）</strong>：评估混合架构，如果成本增长过快再考虑自建</li>
+<li><strong>企业期（&gt; 10000 用户）</strong>：考虑自建服务器，优化性能和成本</li>
+</ul>
+<p><strong>AI 模型成本优化</strong></p>
+<p>老师傅说：“AI 模型很贵，要聪明地用。”</p>
+<ul>
+<li>简单任务用便宜的国产模型（如 GLM、DeepSeek）</li>
+<li>复杂推理用 Claude 或 GPT-4</li>
+<li>智能路由（70% GLM + 30% Claude），API 成本降低 80%</li>
+<li>匹配任务复杂度和模型能力，不要用大炮打蚊子</li>
+</ul>
+<p><strong>免费额度陷阱</strong></p>
+<p>老师傅提醒你：“很多平台的免费额度只够测试用，一旦有真实用户，费用会指数级增长。”</p>
+<ul>
+<li>了解免费额度的限制（请求数、带宽、存储）</li>
+<li>设置账单告警（比如”超过¥70发邮件提醒”）</li>
+<li>定期查看用量，做到心中有数</li>
+<li>免费额度是用来体验的，不是用来长期跑生产业务的</li>
+</ul>
+<p><strong>其他成本优化技巧</strong></p>
+<ul>
+<li>使用 CDN 减少带宽成本</li>
+<li>压缩图片和视频减少存储成本</li>
+<li>使用预留实例（如果用量稳定）</li>
+<li>定期清理无用资源（旧的部署、无用的函数）</li>
+</ul>
+</section>
+<section id="灰度发布" class="level3" data-number="17.5.6">
+<h3 data-number="17.5.6" class="anchored" data-anchor-id="灰度发布"><span class="header-section-number">17.5.6</span> 灰度发布</h3>
+<p>老师傅说：“灰度发布是降低风险的好方法。”</p>
+<p><strong>什么是灰度发布？</strong></p>
+<p>灰度发布（Canary Release）是先给一小部分用户推送新版本，观察几天没问题，再逐步扩大范围。</p>
+<p><strong>灰度发布的步骤</strong></p>
+<ol type="1">
+<li>准备两个版本：旧版本（稳定版）和新版本（测试版）</li>
+<li>配置路由规则，让 10% 的用户访问新版本</li>
+<li>监控新版本的错误率、性能指标</li>
+<li>如果没问题，逐步扩大到 50%、100%</li>
+<li>如果有问题，快速回滚到旧版本</li>
+</ol>
+<p><strong>为什么需要灰度发布？</strong></p>
+<ul>
+<li>降低风险：不会一次性把所有用户暴露到有问题的版本</li>
+<li>快速发现 bug：小范围测试，问题更容易发现</li>
+<li>用户体验：小部分用户遇到问题比所有用户遇到问题好</li>
+</ul>
+<p><strong>灰度发布的工具</strong></p>
+<ul>
+<li>Vercel：支持流量分配</li>
+<li>EdgeOne：支持 A/B 测试</li>
+<li>Netlify：支持 Split Testing</li>
+<li>自建：使用 Nginx、Traefik 等反向代理</li>
+</ul>
+<p>老师傅说：“个人项目阶段不需要这么复杂，但理解这个概念有助于理解大厂的做法。”</p>
+</section>
+<section id="让-ai-帮你分析" class="level3" data-number="17.5.7">
+<h3 data-number="17.5.7" class="anchored" data-anchor-id="让-ai-帮你分析"><span class="header-section-number">17.5.7</span> 让 AI 帮你分析</h3>
+<p>如果你不知道从哪里开始优化，本教程提供了一个 <strong>性能分析 Skill</strong>。你只需要告诉 AI：</p>
+<blockquote class="blockquote">
+<p>“分析我的网站性能，给出优化建议”</p>
+</blockquote>
+<p>AI 会自动帮你： 1. 分析你的网站性能数据 2. 找出性能瓶颈 3. 给出具体的优化建议 4. 推荐合适的工具和方法</p>
+</section>
+<section id="运维监控工具" class="level3" data-number="17.5.8">
+<h3 data-number="17.5.8" class="anchored" data-anchor-id="运维监控工具"><span class="header-section-number">17.5.8</span> 运维监控工具</h3>
+<p>老师傅给你推荐了一些免费或便宜的监控工具：</p>
+<ul>
+<li><strong>Uptime Robot</strong>：免费监控网站可用性，每 5 分钟检查一次</li>
+<li><strong>Pingdom</strong>：监控网站性能，给出优化建议</li>
+<li><strong>Sentry</strong>：错误监控，自动收集前端和后端错误</li>
+<li><strong>Logtail</strong>：日志分析，免费版够个人项目用</li>
+<li><strong>CloudWatch</strong>：AWS 的监控服务，免费额度够用</li>
+</ul>
+<p>老师说：“监控能让你在问题发生前发现它，而不是等用户投诉。”</p>
+</section>
+<section id="总结" class="level3" data-number="17.5.9">
+<h3 data-number="17.5.9" class="anchored" data-anchor-id="总结"><span class="header-section-number">17.5.9</span> 总结</h3>
+<p>老师傅最后说：“部署和运维是一个持续的过程。一开始可以简单，随着项目成长，逐步完善。记住——过早优化是万恶之源，但也别等到用户流失了才想起来优化。”</p>
+<p><strong>关键要点</strong>：</p>
+<ol type="1">
+<li>选择合适的部署平台（国内 vs 海外）</li>
+<li>配置 CI/CD 自动化部署</li>
+<li>建立可观测性（指标、日志、追踪）</li>
+<li>关注性能优化（平台自动做的 + 你可以做的）</li>
+<li>控制成本（分阶段决策、避免免费额度陷阱）</li>
+<li>使用灰度发布降低风险</li>
+<li>建立监控和告警机制</li>
+</ol>
+<p>““好了，部署和运维的知识就讲到这里。现在你的应用已经可以上线了，接下来就是持续迭代和优化了。祝你的项目越来越好！”</p>
+<p>————————————————————————”</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter15.html" class="pagination-link" aria-label="Git 版本控制与跨平台协作![](images/clipboard-3653818563.png){width=&quot;350&quot;}">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作<img src="images/clipboard-3653818563.png" class="img-fluid" width="350"></span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter17.html" class="pagination-link" aria-label="域名、DNS和HTTPS">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

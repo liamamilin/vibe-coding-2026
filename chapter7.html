@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; 产品思维与文档驱动 – VibeCoding</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter8.html" rel="next">
+<link href="./chapter6.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter7.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">产品思维与文档驱动</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">VibeCoding</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">前言</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">从搬一块砖到造一栋房</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">从需求到 Prompt：让 AI 听懂你的话</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">从代码到产品：迭代与优化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">实战：从 0 到 1 开发个人工具</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">环境搭建和代码运行基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">开发工具和 AI 调教指南</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">产品思维与文档驱动</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">项目开发基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">界面(UI)和交互(UX)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">数据持久化和数据库</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">后端API开发</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">安全与用户认证</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">测试框架</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Localhost 和公网访问</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作<img src="images/clipboard-3653818563.png" class="img-fluid" width="350"></span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">云服务器运维和项目部署</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Seo, 分享 和数据统计</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">用户反馈和产品迭代</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">实践</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#prd-模板" id="toc-prd-模板" class="nav-link active" data-scroll-target="#prd-模板"><span class="header-section-number">8.1</span> PRD 模板</a>
+  <ul class="collapse">
+  <li><a href="#什么是-prd" id="toc-什么是-prd" class="nav-link" data-scroll-target="#什么是-prd"><span class="header-section-number">8.1.1</span> 什么是 PRD?</a></li>
+  <li><a href="#prd-五部分结构" id="toc-prd-五部分结构" class="nav-link" data-scroll-target="#prd-五部分结构"><span class="header-section-number">8.1.2</span> PRD 五部分结构</a></li>
+  <li><a href="#可直接复制使用的-prd-模板" id="toc-可直接复制使用的-prd-模板" class="nav-link" data-scroll-target="#可直接复制使用的-prd-模板"><span class="header-section-number">8.1.3</span> 可直接复制使用的 PRD 模板</a></li>
+  <li><a href="#简化版-prd-模板适合小项目" id="toc-简化版-prd-模板适合小项目" class="nav-link" data-scroll-target="#简化版-prd-模板适合小项目"><span class="header-section-number">8.1.4</span> 简化版 PRD 模板（适合小项目）</a></li>
+  </ul></li>
+  <li><a href="#想法验证实战" id="toc-想法验证实战" class="nav-link" data-scroll-target="#想法验证实战"><span class="header-section-number">8.2</span> 想法验证实战</a>
+  <ul class="collapse">
+  <li><a href="#产品验证三步法" id="toc-产品验证三步法" class="nav-link" data-scroll-target="#产品验证三步法"><span class="header-section-number">8.2.1</span> 产品验证三步法</a></li>
+  <li><a href="#真实访谈法" id="toc-真实访谈法" class="nav-link" data-scroll-target="#真实访谈法"><span class="header-section-number">8.2.2</span> 真实访谈法</a></li>
+  <li><a href="#避免虚假验证信号" id="toc-避免虚假验证信号" class="nav-link" data-scroll-target="#避免虚假验证信号"><span class="header-section-number">8.2.3</span> 避免虚假验证信号</a></li>
+  </ul></li>
+  <li><a href="#与-ai-确认需求" id="toc-与-ai-确认需求" class="nav-link" data-scroll-target="#与-ai-确认需求"><span class="header-section-number">8.3</span> 与 AI 确认需求</a>
+  <ul class="collapse">
+  <li><a href="#ai-的理解盲区" id="toc-ai-的理解盲区" class="nav-link" data-scroll-target="#ai-的理解盲区"><span class="header-section-number">8.3.1</span> AI 的理解盲区</a></li>
+  <li><a href="#让-ai-确认理解的提示词模板" id="toc-让-ai-确认理解的提示词模板" class="nav-link" data-scroll-target="#让-ai-确认理解的提示词模板"><span class="header-section-number">8.3.2</span> 让 AI 确认理解的提示词模板</a></li>
+  <li><a href="#确认清单" id="toc-确认清单" class="nav-link" data-scroll-target="#确认清单"><span class="header-section-number">8.3.3</span> 确认清单</a></li>
+  <li><a href="#发现盲点的方法" id="toc-发现盲点的方法" class="nav-link" data-scroll-target="#发现盲点的方法"><span class="header-section-number">8.3.4</span> 发现盲点的方法</a></li>
+  </ul></li>
+  <li><a href="#prd-编写实战" id="toc-prd-编写实战" class="nav-link" data-scroll-target="#prd-编写实战"><span class="header-section-number">8.4</span> PRD 编写实战</a>
+  <ul class="collapse">
+  <li><a href="#prd-的五部分结构" id="toc-prd-的五部分结构" class="nav-link" data-scroll-target="#prd-的五部分结构"><span class="header-section-number">8.4.1</span> PRD 的五部分结构</a></li>
+  <li><a href="#初稿-中稿-定稿迭代原则" id="toc-初稿-中稿-定稿迭代原则" class="nav-link" data-scroll-target="#初稿-中稿-定稿迭代原则"><span class="header-section-number">8.4.2</span> “初稿-中稿-定稿”迭代原则</a></li>
+  <li><a href="#c.-数据模型" id="toc-c.-数据模型" class="nav-link" data-scroll-target="#c.-数据模型"><span class="header-section-number">8.4.3</span> C. 数据模型</a></li>
+  <li><a href="#d.-api-接口" id="toc-d.-api-接口" class="nav-link" data-scroll-target="#d.-api-接口"><span class="header-section-number">8.4.4</span> D. API 接口</a></li>
+  <li><a href="#范围管理" id="toc-范围管理" class="nav-link" data-scroll-target="#范围管理"><span class="header-section-number">8.4.5</span> 范围管理</a></li>
+  </ul></li>
+  <li><a href="#从-prd-到代码" id="toc-从-prd-到代码" class="nav-link" data-scroll-target="#从-prd-到代码"><span class="header-section-number">8.5</span> 从 PRD 到代码</a>
+  <ul class="collapse">
+  <li><a href="#ai-如何阅读和执行-prd" id="toc-ai-如何阅读和执行-prd" class="nav-link" data-scroll-target="#ai-如何阅读和执行-prd"><span class="header-section-number">8.5.1</span> AI 如何”阅读”和执行 PRD</a></li>
+  <li><a href="#prd-细节如何影响生成代码质量" id="toc-prd-细节如何影响生成代码质量" class="nav-link" data-scroll-target="#prd-细节如何影响生成代码质量"><span class="header-section-number">8.5.2</span> PRD 细节如何影响生成代码质量</a></li>
+  <li><a href="#使用可视化减少误解" id="toc-使用可视化减少误解" class="nav-link" data-scroll-target="#使用可视化减少误解"><span class="header-section-number">8.5.3</span> 使用可视化减少误解</a></li>
+  <li><a href="#api-接口设计" id="toc-api-接口设计" class="nav-link" data-scroll-target="#api-接口设计"><span class="header-section-number">8.5.4</span> 2. API 接口设计</a></li>
+  <li><a href="#前端组件设计" id="toc-前端组件设计" class="nav-link" data-scroll-target="#前端组件设计"><span class="header-section-number">8.5.5</span> 3. 前端组件设计</a></li>
+  <li><a href="#部署方案" id="toc-部署方案" class="nav-link" data-scroll-target="#部署方案"><span class="header-section-number">8.5.6</span> 4. 部署方案</a></li>
+  <li><a href="#关键技能" id="toc-关键技能" class="nav-link" data-scroll-target="#关键技能"><span class="header-section-number">8.5.7</span> 关键技能</a></li>
+  <li><a href="#最佳实践" id="toc-最佳实践" class="nav-link" data-scroll-target="#最佳实践"><span class="header-section-number">8.5.8</span> 最佳实践</a></li>
+  <li><a href="#常见问题" id="toc-常见问题" class="nav-link" data-scroll-target="#常见问题"><span class="header-section-number">8.5.9</span> 常见问题</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><span class="header-section-number">8.5.10</span> </a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">产品思维与文档驱动</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="images/clipboard-2537475587.png" class="img-fluid" width="350"></p>
+<p>前六章我们学习了产品思维、Prompt 技巧、代码审查优化、实战开发、环境搭建和 AI 工具调教。现在，让我们深入理解如何用产品思维和文档驱动开发。</p>
+<p><strong>为什么需要这一章?</strong></p>
+<p>很多开发者会遇到这些问题: - 不知道如何编写高质量的 PRD - 想法没有验证就开发，结果没人用 - AI 理解的需求和实际需求不一致 - PRD 写得太简单，AI 生成的代码不完整 - PRD 写得太复杂，AI 看不懂</p>
+<p><strong>这一章的目标:</strong> - 掌握 PRD 编写方法 - 学会想法验证实战技巧 - 能够与 AI 确认需求 - 理解从 PRD 到代码的完整流程</p>
+<section id="prd-模板" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="prd-模板"><span class="header-section-number">8.1</span> PRD 模板</h2>
+<section id="什么是-prd" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="什么是-prd"><span class="header-section-number">8.1.1</span> 什么是 PRD?</h3>
+<p><strong>PRD = Product Requirements Document (产品需求文档)</strong></p>
+<p>详细描述产品的功能、需求、约束和验收标准。</p>
+<p><strong>为什么需要 PRD?</strong></p>
+<ol type="1">
+<li><strong>明确需求</strong>: 清楚地知道要做什么</li>
+<li><strong>指导开发</strong>: 开发者按文档实现</li>
+<li><strong>质量保证</strong>: 按文档测试验收</li>
+<li><strong>团队协作</strong>: 统一认知，减少沟通成本</li>
+</ol>
+</section>
+<section id="prd-五部分结构" class="level3" data-number="8.1.2">
+<h3 data-number="8.1.2" class="anchored" data-anchor-id="prd-五部分结构"><span class="header-section-number">8.1.2</span> PRD 五部分结构</h3>
+<pre><code>┌─────────────────────────────────────┐
+│  1. 项目概述                         │
+│  - 项目背景                          │
+│  - 目标用户                          │
+│  - 核心价值                          │
+├─────────────────────────────────────┤
+│  2. 功能需求                         │
+│  - 必须做 (Must Have)                │
+│  - 应该做 (Should Have)              │
+│  - 可以做 (Could Have)               │
+│  - 不做 (Won't Have)                 │
+├─────────────────────────────────────┤
+│  3. 技术约束                         │
+│  - 技术栈                            │
+│  - 性能要求                          │
+│  - 安全要求                          │
+├─────────────────────────────────────┤
+│  4. 验收标准                         │
+│  - 功能验收                          │
+│  - 性能验收                          │
+│  - 用户体验验收                      │
+├─────────────────────────────────────┤
+│  5. 交付物                           │
+│  - 代码                              │
+│  - 文档                              │
+│  - 测试                              │
+└─────────────────────────────────────┘</code></pre>
+</section>
+<section id="可直接复制使用的-prd-模板" class="level3" data-number="8.1.3">
+<h3 data-number="8.1.3" class="anchored" data-anchor-id="可直接复制使用的-prd-模板"><span class="header-section-number">8.1.3</span> 可直接复制使用的 PRD 模板</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># [项目名称] 产品需求文档</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. 项目概述</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1.1 项目背景</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">描述为什么需要这个项目</span><span class="co">]</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1.2 目标用户</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">描述目标用户群体</span><span class="co">]</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1.3 核心价值</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">描述这个项目能解决什么问题，带来什么价值</span><span class="co">]</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1.4 成功指标</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">如何衡量项目成功</span><span class="co">]</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. 功能需求</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.1 必须做 (Must Have - MVP)</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 1</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: <span class="co">[</span><span class="ot">功能描述</span><span class="co">]</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>优先级: P0</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: <span class="co">[</span><span class="ot">如何验证</span><span class="co">]</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 2</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: <span class="co">[</span><span class="ot">功能描述</span><span class="co">]</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>优先级: P0</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: <span class="co">[</span><span class="ot">如何验证</span><span class="co">]</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.2 应该做 (Should Have)</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 3</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: <span class="co">[</span><span class="ot">功能描述</span><span class="co">]</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>优先级: P1</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: <span class="co">[</span><span class="ot">如何验证</span><span class="co">]</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 4</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: <span class="co">[</span><span class="ot">功能描述</span><span class="co">]</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>优先级: P1</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: <span class="co">[</span><span class="ot">如何验证</span><span class="co">]</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.3 可以做 (Could Have)</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 5</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: <span class="co">[</span><span class="ot">功能描述</span><span class="co">]</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>优先级: P2</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: <span class="co">[</span><span class="ot">如何验证</span><span class="co">]</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.4 不做 (Won't Have)</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>功能 X: <span class="co">[</span><span class="ot">原因</span><span class="co">]</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>功能 Y: <span class="co">[</span><span class="ot">原因</span><span class="co">]</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. 技术约束</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.1 技术栈</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>前端: <span class="co">[</span><span class="ot">技术栈</span><span class="co">]</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>后端: <span class="co">[</span><span class="ot">技术栈</span><span class="co">]</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据库: <span class="co">[</span><span class="ot">数据库</span><span class="co">]</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>其他: <span class="co">[</span><span class="ot">其他工具</span><span class="co">]</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.2 性能要求</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>响应时间: <span class="co">[</span><span class="ot">要求</span><span class="co">]</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>并发处理: <span class="co">[</span><span class="ot">要求</span><span class="co">]</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据量: <span class="co">[</span><span class="ot">要求</span><span class="co">]</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.3 安全要求</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>认证: <span class="co">[</span><span class="ot">要求</span><span class="co">]</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>授权: <span class="co">[</span><span class="ot">要求</span><span class="co">]</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据加密: <span class="co">[</span><span class="ot">要求</span><span class="co">]</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.4 兼容性要求</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>浏览器: <span class="co">[</span><span class="ot">要求</span><span class="co">]</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>设备: <span class="co">[</span><span class="ot">要求</span><span class="co">]</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>操作系统: <span class="co">[</span><span class="ot">要求</span><span class="co">]</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. 验收标准</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4.1 功能验收</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 1 验收</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>测试用例: <span class="co">[</span><span class="ot">测试用例</span><span class="co">]</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>预期结果: <span class="co">[</span><span class="ot">预期结果</span><span class="co">]</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 2 验收</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>测试用例: <span class="co">[</span><span class="ot">测试用例</span><span class="co">]</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>预期结果: <span class="co">[</span><span class="ot">预期结果</span><span class="co">]</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4.2 性能验收</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 响应时间验收</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>测试方法: <span class="co">[</span><span class="ot">测试方法</span><span class="co">]</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>预期结果: <span class="co">[</span><span class="ot">预期结果</span><span class="co">]</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4.3 用户体验验收</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 易用性验收</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>测试方法: <span class="co">[</span><span class="ot">测试方法</span><span class="co">]</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>预期结果: <span class="co">[</span><span class="ot">预期结果</span><span class="co">]</span></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. 交付物</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="fu">### 5.1 代码</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 源代码</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 单元测试</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 集成测试</span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a><span class="fu">### 5.2 文档</span></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> API 文档</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 用户手册</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 部署文档</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="fu">### 5.3 其他</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 部署脚本</span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 配置文件</span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. 时间计划</span></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 阶段 <span class="pp">|</span> 任务 <span class="pp">|</span> 预计时间 <span class="pp">|</span> 负责人 <span class="pp">|</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|------|---------|--------|</span></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 阶段 1 <span class="pp">|</span> <span class="co">[</span><span class="ot">任务</span><span class="co">]</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">时间</span><span class="co">]</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">负责人</span><span class="co">]</span> <span class="pp">|</span></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 阶段 2 <span class="pp">|</span> <span class="co">[</span><span class="ot">任务</span><span class="co">]</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">时间</span><span class="co">]</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">负责人</span><span class="co">]</span> <span class="pp">|</span></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7. 风险管理</span></span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 风险 <span class="pp">|</span> 可能性 <span class="pp">|</span> 影响 <span class="pp">|</span> 应对措施 <span class="pp">|</span></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|--------|------|---------|</span></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 风险 1 <span class="pp">|</span> <span class="co">[</span><span class="ot">高/中/低</span><span class="co">]</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">高/中/低</span><span class="co">]</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">应对措施</span><span class="co">]</span> <span class="pp">|</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 风险 2 <span class="pp">|</span> <span class="co">[</span><span class="ot">高/中/低</span><span class="co">]</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">高/中/低</span><span class="co">]</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">应对措施</span><span class="co">]</span> <span class="pp">|</span></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a><span class="fu">## 8. 附录</span></span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a><span class="fu">### 8.1 参考资料</span></span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">参考资料 1</span><span class="co">]</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">参考资料 2</span><span class="co">]</span></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a><span class="fu">### 8.2 术语表</span></span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">术语 1</span><span class="co">]</span>: <span class="co">[</span><span class="ot">解释</span><span class="co">]</span></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">术语 2</span><span class="co">]</span>: <span class="co">[</span><span class="ot">解释</span><span class="co">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="简化版-prd-模板适合小项目" class="level3" data-number="8.1.4">
+<h3 data-number="8.1.4" class="anchored" data-anchor-id="简化版-prd-模板适合小项目"><span class="header-section-number">8.1.4</span> 简化版 PRD 模板（适合小项目）</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># [项目名称] 产品需求文档</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 目标</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">一句话描述项目目标</span><span class="co">]</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## 用户</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>目标用户: <span class="co">[</span><span class="ot">描述</span><span class="co">]</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>使用场景: <span class="co">[</span><span class="ot">描述</span><span class="co">]</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## 功能</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">### 必须做 (MVP)</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 1</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 2</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">### 应该做</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 3</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 4</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">### 不做</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>功能 X: <span class="co">[</span><span class="ot">原因</span><span class="co">]</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## 技术栈</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>前端: <span class="co">[</span><span class="ot">技术栈</span><span class="co">]</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>后端: <span class="co">[</span><span class="ot">技术栈</span><span class="co">]</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据库: <span class="co">[</span><span class="ot">数据库</span><span class="co">]</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## 验收标准</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>功能 1: <span class="co">[</span><span class="ot">如何验证</span><span class="co">]</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>功能 2: <span class="co">[</span><span class="ot">如何验证</span><span class="co">]</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## 时间计划</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>阶段 1: <span class="co">[</span><span class="ot">时间</span><span class="co">]</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>阶段 2: <span class="co">[</span><span class="ot">时间</span><span class="co">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="想法验证实战" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="想法验证实战"><span class="header-section-number">8.2</span> 想法验证实战</h2>
+<section id="产品验证三步法" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="产品验证三步法"><span class="header-section-number">8.2.1</span> 产品验证三步法</h3>
+<pre><code>灵魂三问 → MVP 思维 → 快速验证</code></pre>
+<section id="步骤-1-灵魂三问" class="level4" data-number="8.2.1.1">
+<h4 data-number="8.2.1.1" class="anchored" data-anchor-id="步骤-1-灵魂三问"><span class="header-section-number">8.2.1.1</span> 步骤 1: 灵魂三问</h4>
+<p><strong>问题 1: 给谁用?</strong></p>
+<p><strong>为什么重要:</strong> - 不同的用户有不同的需求 - 明确用户才能设计合适的功能</p>
+<p><strong>示例:</strong></p>
+<p><strong>想法: 做一个待办事项应用</strong></p>
+<p><strong>问题 1: 给谁用?</strong></p>
+<p><strong>回答 A: 给所有人用</strong> - ❌ 问题: 太宽泛，无法聚焦 - ❌ 后果: 功能太多，无法满足所有人</p>
+<p><strong>回答 B: 给个人用户用</strong> - ✅ 清晰: 明确了目标用户 - ✅ 聚焦: 可以设计个人用户需要的功能</p>
+<p><strong>回答 C: 给团队协作用</strong> - ✅ 清晰: 明确了目标用户 - ✅ 聚焦: 可以设计协作功能</p>
+<p><strong>问题 2: 解决什么问题?</strong></p>
+<p><strong>为什么重要:</strong> - 明确问题才能设计解决方案 - 避免做不需要的功能</p>
+<p><strong>示例:</strong></p>
+<p><strong>想法: 做一个待办事项应用</strong></p>
+<p><strong>问题 2: 解决什么问题?</strong></p>
+<p><strong>回答 A: 让用户可以记录任务</strong> - ❌ 问题: 太泛，没有明确痛点 - ❌ 后果: 功能平淡，没有竞争力</p>
+<p><strong>回答 B: 解决用户忘记任务的问题</strong> - ✅ 具体: 明确了痛点 - ✅ 可衡量: 可以验证是否解决了问题</p>
+<p><strong>回答 C: 解决团队任务管理混乱的问题</strong> - ✅ 具体: 明确了痛点 - ✅ 可衡量: 可以验证是否解决了问题</p>
+<p><strong>问题 3: 成功的标准是什么?</strong></p>
+<p><strong>为什么重要:</strong> - 明确成功标准才能知道是否达成目标 - 避免无休止地开发</p>
+<p><strong>示例:</strong></p>
+<p><strong>想法: 做一个待办事项应用</strong></p>
+<p><strong>问题 3: 成功的标准是什么?</strong></p>
+<p><strong>回答 A: 用户说好用</strong> - ❌ 问题: 太主观，无法衡量 - ❌ 后果: 不知道什么时候算成功</p>
+<p><strong>回答 B: 有 100 个用户使用</strong> - ✅ 具体: 有明确数字 - ✅ 可衡量: 可以统计用户数</p>
+<p><strong>回答 C: 用户使用率达到 80%</strong> - ✅ 具体: 有明确指标 - ✅ 可衡量: 可以计算使用率</p>
+</section>
+<section id="步骤-2-mvp-思维" class="level4" data-number="8.2.1.2">
+<h4 data-number="8.2.1.2" class="anchored" data-anchor-id="步骤-2-mvp-思维"><span class="header-section-number">8.2.1.2</span> 步骤 2: MVP 思维</h4>
+<p><strong>MVP = Minimum Viable Product (最小可行产品)</strong></p>
+<p><strong>核心思想:</strong> - 用最少的资源验证核心假设 - 快速推向市场，获取反馈 - 根据反馈迭代改进</p>
+<p><strong>MVP 的特征:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>特征</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>最小</strong></td>
+<td>只包含核心功能</td>
+</tr>
+<tr class="even">
+<td><strong>可行</strong></td>
+<td>能实际使用，不是原型</td>
+</tr>
+<tr class="odd">
+<td><strong>产品</strong></td>
+<td>可以交付给用户</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例: 待办事项应用的 MVP</strong></p>
+<p><strong>版本 1 (MVP):</strong> - 添加任务 - 标记完成 - 删除任务 - 本地存储</p>
+<p><strong>版本 2 (迭代):</strong> - 任务分类 - 任务优先级 - 提醒功能</p>
+<p><strong>版本 3 (迭代):</strong> - 云同步 - 多设备支持 - 团队协作</p>
+<p><strong>为什么这样做?</strong></p>
+<pre><code>版本 1 (MVP) → 验证核心功能是否有人用
+  ↓ 如果有用户
+版本 2 → 根据用户反馈添加功能
+  ↓ 如果有需求
+版本 3 → 根据用户反馈继续迭代</code></pre>
+</section>
+<section id="步骤-3-快速验证" class="level4" data-number="8.2.1.3">
+<h4 data-number="8.2.1.3" class="anchored" data-anchor-id="步骤-3-快速验证"><span class="header-section-number">8.2.1.3</span> 步骤 3: 快速验证</h4>
+<p><strong>验证方法:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>方法</th>
+<th>适用场景</th>
+<th>成本</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>用户访谈</strong></td>
+<td>验证需求</td>
+<td>低</td>
+</tr>
+<tr class="even">
+<td><strong>原型测试</strong></td>
+<td>验证交互</td>
+<td>中</td>
+</tr>
+<tr class="odd">
+<td><strong>MVP 发布</strong></td>
+<td>验证市场</td>
+<td>高</td>
+</tr>
+</tbody>
+</table>
+<p><strong>验证流程:</strong></p>
+<pre><code>1. 提出假设
+   ↓
+2. 设计验证方案
+   ↓
+3. 执行验证
+   ↓
+4. 收集反馈
+   ↓
+5. 分析结果
+   ↓
+6. 做出决策</code></pre>
+</section>
+</section>
+<section id="真实访谈法" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="真实访谈法"><span class="header-section-number">8.2.2</span> 真实访谈法</h3>
+<p><strong>真实访谈法 = 与真实用户面对面交流</strong></p>
+<p><strong>为什么重要:</strong> - 获取真实的用户需求 - 发现你没考虑到的问题 - 验证你的假设是否正确</p>
+<p><strong>三条原则:</strong></p>
+<section id="原则-1-倾听而不是说服" class="level4" data-number="8.2.2.1">
+<h4 data-number="8.2.2.1" class="anchored" data-anchor-id="原则-1-倾听而不是说服"><span class="header-section-number">8.2.2.1</span> 原则 1: 倾听而不是说服</h4>
+<p><strong>错误做法:</strong></p>
+<pre><code>开发者: "你觉得这个功能怎么样?"
+用户: "好像不太实用"
+开发者: "不会的，这个功能很棒，你还没理解..."</code></pre>
+<p><strong>正确做法:</strong></p>
+<pre><code>开发者: "你觉得这个功能怎么样?"
+用户: "好像不太实用"
+开发者: "能详细说说吗?你遇到什么场景会用到它?"</code></pre>
+<p><strong>为什么:</strong> - 你需要了解用户的真实想法 - 而不是让用户接受你的想法</p>
+</section>
+<section id="原则-2-问开放式问题" class="level4" data-number="8.2.2.2">
+<h4 data-number="8.2.2.2" class="anchored" data-anchor-id="原则-2-问开放式问题"><span class="header-section-number">8.2.2.2</span> 原则 2: 问开放式问题</h4>
+<p><strong>坏问题 vs 好问题:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 36%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>坏问题</th>
+<th>好问题</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“你喜欢这个功能吗?”</td>
+<td>“你什么时候会用到这个功能?”</td>
+<td>好问题能获取更多信息</td>
+</tr>
+<tr class="even">
+<td>“你觉得这个功能有用吗?”</td>
+<td>“这个功能解决了你什么问题?”</td>
+<td>好问题能发现真实需求</td>
+</tr>
+<tr class="odd">
+<td>“你会用这个功能吗?”</td>
+<td>“什么情况下你会用这个功能?”</td>
+<td>好问题能了解使用场景</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么:</strong> - 开放式问题能获取更多细节 - 封闭式问题只能得到是/否的回答</p>
+</section>
+<section id="原则-3-关注过去而不是未来" class="level4" data-number="8.2.2.3">
+<h4 data-number="8.2.2.3" class="anchored" data-anchor-id="原则-3-关注过去而不是未来"><span class="header-section-number">8.2.2.3</span> 原则 3: 关注过去而不是未来</h4>
+<p><strong>错误做法:</strong></p>
+<pre><code>开发者: "如果我有这个功能，你会用吗?"
+用户: "应该会吧"</code></pre>
+<p><strong>正确做法:</strong></p>
+<pre><code>开发者: "你最近遇到过类似的问题吗?"
+用户: "遇到过，上个月..."
+开发者: "当时你是怎么解决的?"
+用户: "我用了..."</code></pre>
+<p><strong>为什么:</strong> - 过去的行为是真实的 - 未来的行为是猜测，不可靠</p>
+</section>
+</section>
+<section id="避免虚假验证信号" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="避免虚假验证信号"><span class="header-section-number">8.2.3</span> 避免虚假验证信号</h3>
+<p><strong>什么是虚假验证信号?</strong></p>
+<p>看起来是正面反馈，但实际上不是真正的用户需求。</p>
+<p><strong>常见的虚假验证信号:</strong></p>
+<section id="我肯定会用" class="level4" data-number="8.2.3.1">
+<h4 data-number="8.2.3.1" class="anchored" data-anchor-id="我肯定会用"><span class="header-section-number">8.2.3.1</span> 1. “我肯定会用”</h4>
+<p><strong>问题:</strong> - 用户说会用，但实际不会 - 这是一种礼貌性回答</p>
+<p><strong>真实验证:</strong> - 观察用户是否真的在使用 - 统计用户的使用频率</p>
+</section>
+<section id="这个功能太棒了" class="level4" data-number="8.2.3.2">
+<h4 data-number="8.2.3.2" class="anchored" data-anchor-id="这个功能太棒了"><span class="header-section-number">8.2.3.2</span> 2. “这个功能太棒了”</h4>
+<p><strong>问题:</strong> - 用户在夸赞，但没有明确需求 - 这是一种社交性回答</p>
+<p><strong>真实验证:</strong> - 询问具体使用场景 - 询问愿意为此功能付费吗</p>
+</section>
+<section id="我一直在等这样的产品" class="level4" data-number="8.2.3.3">
+<h4 data-number="8.2.3.3" class="anchored" data-anchor-id="我一直在等这样的产品"><span class="header-section-number">8.2.3.3</span> 3. “我一直在等这样的产品”</h4>
+<p><strong>问题:</strong> - 用户在表达兴奋，但没有实际行动 - 这是一种情绪性回答</p>
+<p><strong>真实验证:</strong> - 询问用户是否愿意付费 - 询问用户是否愿意推荐给朋友</p>
+</section>
+<section id="问卷调查的满意选项" class="level4" data-number="8.2.3.4">
+<h4 data-number="8.2.3.4" class="anchored" data-anchor-id="问卷调查的满意选项"><span class="header-section-number">8.2.3.4</span> 4. 问卷调查的”满意”选项</h4>
+<p><strong>问题:</strong> - 用户可能只是随便选 - 满意不代表会使用</p>
+<p><strong>真实验证:</strong> - 观察实际使用行为 - 统计用户留存率</p>
+<p><strong>如何避免虚假验证信号?</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>观察行为</strong></td>
+<td>看用户做什么，而不是说什么</td>
+</tr>
+<tr class="even">
+<td><strong>询问具体场景</strong></td>
+<td>让用户描述具体的使用场景</td>
+</tr>
+<tr class="odd">
+<td><strong>询问付费意愿</strong></td>
+<td>愿意付费才是真需求</td>
+</tr>
+<tr class="even">
+<td><strong>询问推荐意愿</strong></td>
+<td>愿意推荐才是真认可</td>
+</tr>
+<tr class="odd">
+<td><strong>统计使用数据</strong></td>
+<td>使用数据不会撒谎</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="与-ai-确认需求" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="与-ai-确认需求"><span class="header-section-number">8.3</span> 与 AI 确认需求</h2>
+<section id="ai-的理解盲区" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="ai-的理解盲区"><span class="header-section-number">8.3.1</span> AI 的理解盲区</h3>
+<p><strong>AI 的理解盲区 = AI 不容易理解或容易误解的内容</strong></p>
+<p><strong>常见的理解盲区:</strong></p>
+<section id="隐含的业务逻辑" class="level4" data-number="8.3.1.1">
+<h4 data-number="8.3.1.1" class="anchored" data-anchor-id="隐含的业务逻辑"><span class="header-section-number">8.3.1.1</span> 1. 隐含的业务逻辑</h4>
+<p><strong>问题描述:</strong></p>
+<pre><code>用户: 实现一个订单功能
+AI: [生成一个简单的订单创建功能]</code></pre>
+<p><strong>问题:</strong> - AI 不知道订单的业务规则 - 例如: 库存检查、支付流程、状态流转</p>
+<p><strong>正确做法:</strong></p>
+<pre><code>用户: 实现一个订单功能。
+
+业务规则:
+1. 创建订单前需要检查库存
+2. 订单创建后扣除库存
+3. 支付成功后更新订单状态为"已支付"
+4. 支付失败后恢复库存
+5. 30分钟未支付自动取消订单</code></pre>
+</section>
+<section id="边缘情况" class="level4" data-number="8.3.1.2">
+<h4 data-number="8.3.1.2" class="anchored" data-anchor-id="边缘情况"><span class="header-section-number">8.3.1.2</span> 2. 边缘情况</h4>
+<p><strong>问题描述:</strong></p>
+<pre><code>用户: 实现一个用户注册功能
+AI: [生成基本的注册功能]</code></pre>
+<p><strong>问题:</strong> - AI 可能没考虑边缘情况 - 例如: 用户名已存在、邮箱格式错误、密码太短</p>
+<p><strong>正确做法:</strong></p>
+<pre><code>用户: 实现一个用户注册功能。
+
+需要处理的边缘情况:
+1. 用户名已存在 → 返回错误提示
+2. 邮箱格式错误 → 返回错误提示
+3. 密码少于8位 → 返回错误提示
+4. 数据库连接失败 → 返回友好错误
+5. 网络超时 → 重试3次</code></pre>
+</section>
+<section id="性能要求" class="level4" data-number="8.3.1.3">
+<h4 data-number="8.3.1.3" class="anchored" data-anchor-id="性能要求"><span class="header-section-number">8.3.1.3</span> 3. 性能要求</h4>
+<p><strong>问题描述:</strong></p>
+<pre><code>用户: 实现一个数据导出功能
+AI: [生成一个简单的导出功能]</code></pre>
+<p><strong>问题:</strong> - AI 不知道性能要求 - 例如: 大数据量导出会很慢</p>
+<p><strong>正确做法:</strong></p>
+<pre><code>用户: 实现一个数据导出功能。
+
+性能要求:
+1. 支持10万条数据导出
+2. 导出时间不超过30秒
+3. 使用流式处理，避免内存溢出
+4. 提供进度显示</code></pre>
+</section>
+<section id="安全要求" class="level4" data-number="8.3.1.4">
+<h4 data-number="8.3.1.4" class="anchored" data-anchor-id="安全要求"><span class="header-section-number">8.3.1.4</span> 4. 安全要求</h4>
+<p><strong>问题描述:</strong></p>
+<pre><code>用户: 实现一个登录功能
+AI: [生成一个基本的登录功能]</code></pre>
+<p><strong>问题:</strong> - AI 可能忽略安全要求 - 例如: 密码加密、防暴力破解</p>
+<p><strong>正确做法:</strong></p>
+<pre><code>用户: 实现一个登录功能。
+
+安全要求:
+1. 密码使用 bcrypt 加密
+2. 登录失败3次后锁定账户5分钟
+3. 使用 JWT 认证
+4. Token 有效期24小时
+5. 支持刷新 Token</code></pre>
+</section>
+</section>
+<section id="让-ai-确认理解的提示词模板" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="让-ai-确认理解的提示词模板"><span class="header-section-number">8.3.2</span> 让 AI 确认理解的提示词模板</h3>
+<section id="模板-1-确认理解" class="level4" data-number="8.3.2.1">
+<h4 data-number="8.3.2.1" class="anchored" data-anchor-id="模板-1-确认理解"><span class="header-section-number">8.3.2.1</span> 模板 1: 确认理解</h4>
+<pre><code>请确认你理解了以下需求:
+
+[需求描述]
+
+请回答:
+1. 我理解对了吗?
+2. 你是如何理解的?
+3. 有哪些地方需要澄清?</code></pre>
+<p><strong>示例:</strong></p>
+<pre><code>请确认你理解了以下需求:
+
+我需要实现一个用户注册功能，包含用户名、邮箱、密码字段。
+
+请回答:
+1. 我理解对了吗?
+2. 你是如何理解的?
+3. 有哪些地方需要澄清?</code></pre>
+<p><strong>AI 回答:</strong></p>
+<pre><code>1. 我理解对了吗?
+基本正确，但有些细节需要确认。
+
+2. 你是如何理解的?
+我理解你要实现一个用户注册功能，需要:
+- 用户名字段
+- 邮箱字段
+- 密码字段
+
+3. 有哪些地方需要澄清?
+- 是否需要验证用户名和邮箱的格式?
+- 密码是否有最小长度要求?
+- 是否需要检查用户名和邮箱是否已存在?
+- 注册成功后是否需要自动登录?
+- 是否需要发送验证邮件?</code></pre>
+</section>
+<section id="模板-2-确认业务逻辑" class="level4" data-number="8.3.2.2">
+<h4 data-number="8.3.2.2" class="anchored" data-anchor-id="模板-2-确认业务逻辑"><span class="header-section-number">8.3.2.2</span> 模板 2: 确认业务逻辑</h4>
+<pre><code>请确认你理解了以下业务逻辑:
+
+[业务逻辑描述]
+
+请回答:
+1. 这个逻辑是否有遗漏?
+2. 有哪些边缘情况需要处理?
+3. 你会如何实现这个逻辑?</code></pre>
+<p><strong>示例:</strong></p>
+<pre><code>请确认你理解了以下业务逻辑:
+
+订单创建流程:
+1. 用户提交订单
+2. 检查库存
+3. 如果库存充足，扣减库存
+4. 创建订单
+5. 如果库存不足，返回错误
+
+请回答:
+1. 这个逻辑是否有遗漏?
+2. 有哪些边缘情况需要处理?
+3. 你会如何实现这个逻辑?</code></pre>
+<p><strong>AI 回答:</strong></p>
+<pre><code>1. 这个逻辑是否有遗漏?
+有几个可能的遗漏:
+- 没有提到支付流程
+- 没有提到订单状态管理
+- 没有提到订单取消流程
+- 没有提到库存恢复机制
+
+2. 有哪些边缘情况需要处理?
+- 库存检查和扣减需要原子操作，避免并发问题
+- 订单创建失败时需要回滚
+- 需要处理超时情况
+- 需要处理网络异常
+
+3. 你会如何实现这个逻辑?
+我会使用数据库事务来保证原子性:
+1. 开始事务
+2. 检查库存（SELECT ... FOR UPDATE）
+3. 扣减库存
+4. 创建订单
+5. 提交事务
+6. 如果失败，回滚事务</code></pre>
+</section>
+<section id="模板-3-确认边缘情况" class="level4" data-number="8.3.2.3">
+<h4 data-number="8.3.2.3" class="anchored" data-anchor-id="模板-3-确认边缘情况"><span class="header-section-number">8.3.2.3</span> 模板 3: 确认边缘情况</h4>
+<pre><code>请列出这个需求的所有边缘情况:
+
+[需求描述]
+
+请回答:
+1. 有哪些可能的边缘情况?
+2. 每种边缘情况应该如何处理?
+3. 是否有我没想到的情况?</code></pre>
+<p><strong>示例:</strong></p>
+<pre><code>请列出这个需求的所有边缘情况:
+
+用户上传头像功能，支持 JPG、PNG 格式，最大 5MB。
+
+请回答:
+1. 有哪些可能的边缘情况?
+2. 每种边缘情况应该如何处理?
+3. 是否有我没想到的情况?</code></pre>
+<p><strong>AI 回答:</strong></p>
+<pre><code>1. 有哪些可能的边缘情况?
+- 文件格式不正确（非 JPG/PNG）
+- 文件大小超过 5MB
+- 文件损坏或格式错误
+- 上传中断
+- 文件名为空或过长
+- 文件名包含特殊字符
+- 网络超时
+- 服务器磁盘空间不足
+
+2. 每种边缘情况应该如何处理?
+- 文件格式不正确 → 返回错误提示"只支持 JPG 和 PNG 格式"
+- 文件大小超过 5MB → 返回错误提示"文件大小不能超过 5MB"
+- 文件损坏 → 返回错误提示"文件损坏，请重新上传"
+- 上传中断 → 允许重新上传
+- 文件名为空 → 使用默认文件名
+- 文件名过长 → 截断或使用 UUID
+- 文件名包含特殊字符 → 过滤或替换特殊字符
+- 网络超时 → 返回错误提示"上传超时，请重试"
+- 磁盘空间不足 → 返回错误提示"服务器空间不足，请稍后再试"
+
+3. 是否有我没想到的情况?
+- 用户并发上传大量文件可能导致服务器崩溃
+- 建议添加上传频率限制
+- 建议添加文件内容安全检查（防止上传恶意文件）</code></pre>
+</section>
+</section>
+<section id="确认清单" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="确认清单"><span class="header-section-number">8.3.3</span> 确认清单</h3>
+<p><strong>确认清单 = 需要向 AI 确认的关键细节</strong></p>
+<section id="功能确认清单" class="level4" data-number="8.3.3.1">
+<h4 data-number="8.3.3.1" class="anchored" data-anchor-id="功能确认清单"><span class="header-section-number">8.3.3.1</span> 功能确认清单</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 功能确认清单</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 核心功能</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能的目标是什么?</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能的使用场景是什么?</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能的输入是什么?</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能的输出是什么?</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能的成功标准是什么?</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## 业务逻辑</span></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 正常流程是什么?</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 异常流程是什么?</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 有哪些状态转换?</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 有哪些约束条件?</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## 边缘情况</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 输入为空怎么办?</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 输入超出范围怎么办?</span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 网络失败怎么办?</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 数据库失败怎么办?</span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 并发访问怎么办?</span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## 性能要求</span></span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 响应时间要求?</span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 并发量要求?</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 数据量要求?</span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 是否需要缓存?</span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a><span class="fu">## 安全要求</span></span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 需要认证吗?</span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 需要授权吗?</span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 需要加密吗?</span>
+<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 需要日志吗?</span>
+<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## 兼容性</span></span>
+<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 支持哪些浏览器?</span>
+<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 支持哪些设备?</span>
+<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 支持哪些操作系统?</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="技术确认清单" class="level4" data-number="8.3.3.2">
+<h4 data-number="8.3.3.2" class="anchored" data-anchor-id="技术确认清单"><span class="header-section-number">8.3.3.2</span> 技术确认清单</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 技术确认清单</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 技术栈</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 前端框架?</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 后端框架?</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 数据库?</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 缓存?</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 队列?</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## 部署环境</span></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 部署在什么环境?</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 服务器配置要求?</span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 是否需要负载均衡?</span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 是否需要 CDN?</span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## 监控和日志</span></span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 需要监控哪些指标?</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 需要记录哪些日志?</span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 告警机制是什么?</span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## 测试</span></span>
+<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 需要哪些测试?</span>
+<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 测试覆盖率要求?</span>
+<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 是否需要性能测试?</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="发现盲点的方法" class="level3" data-number="8.3.4">
+<h3 data-number="8.3.4" class="anchored" data-anchor-id="发现盲点的方法"><span class="header-section-number">8.3.4</span> 发现盲点的方法</h3>
+<section id="方法-1-让-ai-反问" class="level4" data-number="8.3.4.1">
+<h4 data-number="8.3.4.1" class="anchored" data-anchor-id="方法-1-让-ai-反问"><span class="header-section-number">8.3.4.1</span> 方法 1: 让 AI 反问</h4>
+<pre><code>请仔细阅读我的需求，并提出 3-5 个你认为重要但我可能遗漏的问题。
+
+[需求描述]</code></pre>
+<p><strong>示例:</strong></p>
+<pre><code>请仔细阅读我的需求，并提出 3-5 个你认为重要但我可能遗漏的问题。
+
+我需要实现一个用户注册功能，包含用户名、邮箱、密码字段。</code></pre>
+<p><strong>AI 回答:</strong></p>
+<pre><code>基于你的需求，我有以下问题:
+
+1. 用户名和邮箱是否需要唯一性检查?
+2. 密码是否有最小长度和复杂度要求?
+3. 是否需要邮箱验证?
+4. 注册成功后是否需要自动登录?
+5. 是否需要发送欢迎邮件?
+6. 是否有频率限制（防止恶意注册）?
+7. 是否需要记录注册时间?</code></pre>
+</section>
+<section id="方法-2-让-ai-模拟用户" class="level4" data-number="8.3.4.2">
+<h4 data-number="8.3.4.2" class="anchored" data-anchor-id="方法-2-让-ai-模拟用户"><span class="header-section-number">8.3.4.2</span> 方法 2: 让 AI 模拟用户</h4>
+<pre><code>请模拟一个真实用户使用这个功能，描述他可能遇到的所有情况，包括正常和异常情况。
+
+[功能描述]</code></pre>
+<p><strong>示例:</strong></p>
+<pre><code>请模拟一个真实用户使用这个功能，描述他可能遇到的所有情况，包括正常和异常情况。
+
+用户注册功能</code></pre>
+<p><strong>AI 回答:</strong></p>
+<pre><code>模拟用户场景:
+
+**正常情况:**
+1. 用户填写完整的注册信息 → 注册成功
+2. 用户收到验证邮件 → 点击验证链接 → 账号激活
+
+**异常情况:**
+1. 用户忘记填写用户名 → 提示"请填写用户名"
+2. 用户忘记填写邮箱 → 提示"请填写邮箱"
+3. 用户忘记填写密码 → 提示"请填写密码"
+4. 用户名已被占用 → 提示"用户名已存在"
+5. 邮箱已被注册 → 提示"邮箱已被注册"
+6. 密码太短 → 提示"密码至少8位"
+7. 邮箱格式错误 → 提示"邮箱格式不正确"
+8. 网络连接失败 → 提示"网络连接失败，请检查网络"
+9. 服务器错误 → 提示"服务器错误，请稍后再试"
+10. 验证邮件发送失败 → 提示"验证邮件发送失败，请重试"
+
+**边缘情况:**
+1. 用户快速点击注册按钮多次 → 防止重复提交
+2. 用户使用特殊字符作为用户名 → 过滤或提示
+3. 用户使用过长的用户名 → 提示长度限制
+4. 用户使用过长的邮箱 → 提示长度限制
+5. 用户使用非常弱的密码 → 提示密码强度要求</code></pre>
+</section>
+<section id="方法-3-让-ai-列出风险" class="level4" data-number="8.3.4.3">
+<h4 data-number="8.3.4.3" class="anchored" data-anchor-id="方法-3-让-ai-列出风险"><span class="header-section-number">8.3.4.3</span> 方法 3: 让 AI 列出风险</h4>
+<pre><code>请列出实现这个功能可能遇到的所有风险，以及如何应对这些风险。
+
+[功能描述]</code></pre>
+<p><strong>示例:</strong></p>
+<pre><code>请列出实现这个功能可能遇到的所有风险，以及如何应对这些风险。
+
+用户注册功能</code></pre>
+<p><strong>AI 回答:</strong></p>
+<pre><code>可能遇到的风险及应对:
+
+**安全风险:**
+1. 暴力破解密码
+   - 应对: 密码加密存储、登录失败锁定、验证码
+
+2. SQL 注入
+   - 应对: 使用参数化查询、输入验证
+
+3. XSS 攻击
+   - 应对: 输入过滤、输出转义
+
+4. CSRF 攻击
+   - 应对: 使用 CSRF Token
+
+5. 恶意注册
+   - 应对: 邮箱验证、频率限制、IP 限制
+
+**性能风险:**
+1. 并发注册导致数据库锁死
+   - 应对: 使用乐观锁、队列处理
+
+2. 大量用户同时注册导致服务器崩溃
+   - 应对: 负载均衡、限流
+
+3. 验证邮件发送慢
+   - 应对: 使用消息队列异步发送
+
+**数据风险:**
+1. 用户数据丢失
+   - 应对: 数据库备份、冗余存储
+
+2. 密码泄露
+   - 应对: 密码加密、定期更换
+
+**业务风险:**
+1. 用户注册后不使用
+   - 应对: 引导用户完成首次操作
+
+2. 用户注册后立即注销
+   - 应对: 了解注销原因，改进产品</code></pre>
+</section>
+</section>
+</section>
+<section id="prd-编写实战" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="prd-编写实战"><span class="header-section-number">8.4</span> PRD 编写实战</h2>
+<section id="prd-的五部分结构" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="prd-的五部分结构"><span class="header-section-number">8.4.1</span> PRD 的五部分结构</h3>
+<section id="部分-1-项目概述" class="level4" data-number="8.4.1.1">
+<h4 data-number="8.4.1.1" class="anchored" data-anchor-id="部分-1-项目概述"><span class="header-section-number">8.4.1.1</span> 部分 1: 项目概述</h4>
+<p><strong>作用:</strong> 让读者快速了解项目</p>
+<p><strong>内容:</strong> - 项目背景 - 目标用户 - 核心价值 - 成功指标</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. 项目概述</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1.1 项目背景</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>当前团队使用 Excel 管理任务，存在以下问题:</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>信息分散，难以查找</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>缺乏实时更新</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>无法协作</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>没有统计分析</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1.2 目标用户</span></span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>团队成员（10-50人）</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>需要任务管理和协作</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>熟悉基本电脑操作</span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1.3 核心价值</span></span>
+<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>集中管理所有任务</span>
+<span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>实时同步任务状态</span>
+<span id="cb39-18"><a href="#cb39-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>支持团队协作</span>
+<span id="cb39-19"><a href="#cb39-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>提供统计分析</span>
+<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-21"><a href="#cb39-21" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1.4 成功指标</span></span>
+<span id="cb39-22"><a href="#cb39-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>团队成员使用率达到 80%</span>
+<span id="cb39-23"><a href="#cb39-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>任务完成率提升 30%</span>
+<span id="cb39-24"><a href="#cb39-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>任务查找时间减少 50%</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="部分-2-功能需求" class="level4" data-number="8.4.1.2">
+<h4 data-number="8.4.1.2" class="anchored" data-anchor-id="部分-2-功能需求"><span class="header-section-number">8.4.1.2</span> 部分 2: 功能需求</h4>
+<p><strong>作用:</strong> 详细描述需要实现的功能</p>
+<p><strong>内容:</strong> - 必须做（MVP） - 应该做 - 可以做 - 不做</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. 功能需求</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.1 必须做（MVP）</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务创建</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: 用户可以创建新任务</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>输入: 任务名称、描述、截止日期、优先级</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>输出: 任务创建成功</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: 可以成功创建任务</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务列表</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: 显示所有任务</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>展示: 任务名称、状态、截止日期、优先级</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>排序: 按截止日期排序</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: 可以看到所有任务</span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务状态更新</span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: 用户可以更新任务状态</span>
+<span id="cb40-18"><a href="#cb40-18" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>状态: 待办、进行中、已完成</span>
+<span id="cb40-19"><a href="#cb40-19" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: 可以成功更新任务状态</span>
+<span id="cb40-20"><a href="#cb40-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-21"><a href="#cb40-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务删除</span>
+<span id="cb40-22"><a href="#cb40-22" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: 用户可以删除任务</span>
+<span id="cb40-23"><a href="#cb40-23" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: 可以成功删除任务</span>
+<span id="cb40-24"><a href="#cb40-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-25"><a href="#cb40-25" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.2 应该做</span></span>
+<span id="cb40-26"><a href="#cb40-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务搜索</span>
+<span id="cb40-27"><a href="#cb40-27" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: 用户可以搜索任务</span>
+<span id="cb40-28"><a href="#cb40-28" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>搜索字段: 任务名称、描述</span>
+<span id="cb40-29"><a href="#cb40-29" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: 可以搜索到相关任务</span>
+<span id="cb40-30"><a href="#cb40-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-31"><a href="#cb40-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务分类</span>
+<span id="cb40-32"><a href="#cb40-32" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: 用户可以为任务添加分类</span>
+<span id="cb40-33"><a href="#cb40-33" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: 可以成功添加分类</span>
+<span id="cb40-34"><a href="#cb40-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-35"><a href="#cb40-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务统计</span>
+<span id="cb40-36"><a href="#cb40-36" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: 显示任务统计信息</span>
+<span id="cb40-37"><a href="#cb40-37" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>统计: 总数、待办、进行中、已完成</span>
+<span id="cb40-38"><a href="#cb40-38" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: 可以看到正确的统计信息</span>
+<span id="cb40-39"><a href="#cb40-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-40"><a href="#cb40-40" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.3 可以做</span></span>
+<span id="cb40-41"><a href="#cb40-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务提醒</span>
+<span id="cb40-42"><a href="#cb40-42" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: 任务截止前发送提醒</span>
+<span id="cb40-43"><a href="#cb40-43" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: 可以收到提醒通知</span>
+<span id="cb40-44"><a href="#cb40-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-45"><a href="#cb40-45" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务评论</span>
+<span id="cb40-46"><a href="#cb40-46" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: 用户可以在任务下添加评论</span>
+<span id="cb40-47"><a href="#cb40-47" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: 可以成功添加评论</span>
+<span id="cb40-48"><a href="#cb40-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-49"><a href="#cb40-49" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.4 不做</span></span>
+<span id="cb40-50"><a href="#cb40-50" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>任务模板: MVP 阶段不需要</span>
+<span id="cb40-51"><a href="#cb40-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>任务依赖: MVP 阶段不需要</span>
+<span id="cb40-52"><a href="#cb40-52" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>任务归档: MVP 阶段不需要</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="部分-3-技术约束" class="level4" data-number="8.4.1.3">
+<h4 data-number="8.4.1.3" class="anchored" data-anchor-id="部分-3-技术约束"><span class="header-section-number">8.4.1.3</span> 部分 3: 技术约束</h4>
+<p><strong>作用:</strong> 说明技术方面的限制和要求</p>
+<p><strong>内容:</strong> - 技术栈 - 性能要求 - 安全要求 - 兼容性要求</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. 技术约束</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.1 技术栈</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>前端: React + TypeScript + Tailwind CSS</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>后端: Node.js + Express</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据库: PostgreSQL</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>认证: JWT</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.2 性能要求</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>页面加载时间 &lt; 2秒</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>API 响应时间 &lt; 500ms</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>支持 100 并发用户</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>支持 10000 条任务数据</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.3 安全要求</span></span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>用户密码使用 bcrypt 加密</span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>API 使用 JWT 认证</span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>输入必须验证</span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>输出必须转义</span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>使用 HTTPS</span>
+<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-22"><a href="#cb41-22" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.4 兼容性要求</span></span>
+<span id="cb41-23"><a href="#cb41-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>浏览器: Chrome 90+, Firefox 88+, Safari 14+</span>
+<span id="cb41-24"><a href="#cb41-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>设备: 桌面、平板</span>
+<span id="cb41-25"><a href="#cb41-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>操作系统: Windows 10+, macOS 10.15+</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="部分-4-验收标准" class="level4" data-number="8.4.1.4">
+<h4 data-number="8.4.1.4" class="anchored" data-anchor-id="部分-4-验收标准"><span class="header-section-number">8.4.1.4</span> 部分 4: 验收标准</h4>
+<p><strong>作用:</strong> 明确如何验证功能是否正确</p>
+<p><strong>内容:</strong> - 功能验收 - 性能验收 - 用户体验验收</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. 验收标准</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4.1 功能验收</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务创建验收</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>测试用例: 创建一个任务，名称为"完成报告"</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>预期结果: 任务创建成功，可以在任务列表中看到</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务列表验收</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>测试用例: 创建 3 个任务，查看任务列表</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>预期结果: 可以看到所有 3 个任务，按截止日期排序</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务状态更新验收</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>测试用例: 将任务状态从"待办"更新为"进行中"</span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>预期结果: 任务状态成功更新</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务删除验收</span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>测试用例: 删除一个任务</span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>预期结果: 任务成功删除，不再显示在列表中</span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4.2 性能验收</span></span>
+<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 页面加载时间验收</span>
+<span id="cb42-22"><a href="#cb42-22" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>测试方法: 清空缓存，刷新页面，测量加载时间</span>
+<span id="cb42-23"><a href="#cb42-23" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>预期结果: 加载时间 &lt; 2秒</span>
+<span id="cb42-24"><a href="#cb42-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-25"><a href="#cb42-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> API 响应时间验收</span>
+<span id="cb42-26"><a href="#cb42-26" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>测试方法: 调用创建任务 API，测量响应时间</span>
+<span id="cb42-27"><a href="#cb42-27" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>预期结果: 响应时间 &lt; 500ms</span>
+<span id="cb42-28"><a href="#cb42-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-29"><a href="#cb42-29" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4.3 用户体验验收</span></span>
+<span id="cb42-30"><a href="#cb42-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 易用性验收</span>
+<span id="cb42-31"><a href="#cb42-31" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>测试方法: 让 5 个用户完成任务创建</span>
+<span id="cb42-32"><a href="#cb42-32" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>预期结果: 所有用户都能在 2 分钟内完成任务创建</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="部分-5-交付物" class="level4" data-number="8.4.1.5">
+<h4 data-number="8.4.1.5" class="anchored" data-anchor-id="部分-5-交付物"><span class="header-section-number">8.4.1.5</span> 部分 5: 交付物</h4>
+<p><strong>作用:</strong> 明确需要交付的内容</p>
+<p><strong>内容:</strong> - 代码 - 文档 - 其他</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. 交付物</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">### 5.1 代码</span></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 源代码</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 单元测试（覆盖率 &gt; 80%）</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 集成测试</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a><span class="fu">### 5.2 文档</span></span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> API 文档</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 用户手册</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 部署文档</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a><span class="fu">### 5.3 其他</span></span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 部署脚本</span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 配置文件</span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 环境变量模板</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="初稿-中稿-定稿迭代原则" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="初稿-中稿-定稿迭代原则"><span class="header-section-number">8.4.2</span> “初稿-中稿-定稿”迭代原则</h3>
+<p><strong>原则:</strong></p>
+<pre><code>初稿 → 收集反馈 → 中稿 → 收集反馈 → 定稿</code></pre>
+<section id="初稿" class="level4" data-number="8.4.2.1">
+<h4 data-number="8.4.2.1" class="anchored" data-anchor-id="初稿"><span class="header-section-number">8.4.2.1</span> 初稿</h4>
+<p><strong>目标:</strong> 快速写出第一版，不追求完美</p>
+<p><strong>内容:</strong> - 核心功能 - 基本技术栈 - 简单的验收标准</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 任务管理系统 PRD（初稿）</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 目标</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>让团队可以在线管理任务</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## 功能（MVP）</span></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>创建任务</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>查看任务列表</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>更新任务状态</span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>删除任务</span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## 技术栈</span></span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>前端: React</span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>后端: Node.js</span>
+<span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据库: PostgreSQL</span>
+<span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-17"><a href="#cb45-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## 验收标准</span></span>
+<span id="cb45-18"><a href="#cb45-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>可以创建任务</span>
+<span id="cb45-19"><a href="#cb45-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>可以查看任务列表</span>
+<span id="cb45-20"><a href="#cb45-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>可以更新任务状态</span>
+<span id="cb45-21"><a href="#cb45-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>可以删除任务</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="中稿" class="level4" data-number="8.4.2.2">
+<h4 data-number="8.4.2.2" class="anchored" data-anchor-id="中稿"><span class="header-section-number">8.4.2.2</span> 中稿</h4>
+<p><strong>目标:</strong> 根据反馈完善细节</p>
+<p><strong>内容:</strong> - 详细的功能描述 - 完整的技术约束 - 明确的验收标准</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 任务管理系统 PRD（中稿）</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. 项目概述</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">详细的概述...</span><span class="co">]</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. 功能需求</span></span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.1 必须做（MVP）</span></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务创建</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>描述: 用户可以创建新任务</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>输入: 任务名称、描述、截止日期、优先级</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>输出: 任务创建成功</span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>验收标准: 可以成功创建任务</span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">其他功能...</span><span class="co">]</span></span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.2 应该做</span></span>
+<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">应该做的功能...</span><span class="co">]</span></span>
+<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-19"><a href="#cb46-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. 技术约束</span></span>
+<span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">详细的技术约束...</span><span class="co">]</span></span>
+<span id="cb46-21"><a href="#cb46-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-22"><a href="#cb46-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. 验收标准</span></span>
+<span id="cb46-23"><a href="#cb46-23" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">详细的验收标准...</span><span class="co">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="定稿" class="level4" data-number="8.4.2.3">
+<h4 data-number="8.4.2.3" class="anchored" data-anchor-id="定稿"><span class="header-section-number">8.4.2.3</span> 定稿</h4>
+<p><strong>目标:</strong> 最终版本，可以用于开发</p>
+<p><strong>内容:</strong> - 完整的五部分结构 - 详细的描述 - 清晰的图表</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 任务管理系统 PRD（定稿）</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">完整的五部分结构...</span><span class="co">]</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## 附录</span></span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a><span class="fu">### A. 用户故事</span></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">用户故事...</span><span class="co">]</span></span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a><span class="fu">### B. 流程图</span></span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a><span class="in">```mermaid</span></span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a>graph TD</span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a>    A[用户] --&gt; B[创建任务]</span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a>    B --&gt; C[任务列表]</span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a>    C --&gt; D[更新状态]</span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a>    D --&gt; E[任务完成]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="c.-数据模型" class="level3" data-number="8.4.3">
+<h3 data-number="8.4.3" class="anchored" data-anchor-id="c.-数据模型"><span class="header-section-number">8.4.3</span> C. 数据模型</h3>
+<p>[数据模型…]</p>
+</section>
+<section id="d.-api-接口" class="level3" data-number="8.4.4">
+<h3 data-number="8.4.4" class="anchored" data-anchor-id="d.-api-接口"><span class="header-section-number">8.4.4</span> D. API 接口</h3>
+<p>[API 接口…]</p>
+<pre><code>
+### 用 Markdown 和 Mermaid 编写 AI 友好的 PRD
+
+**为什么使用 Markdown?**
+
+- ✅ 纯文本，易于版本控制
+- ✅ 结构清晰，易于阅读
+- ✅ AI 理解良好
+- ✅ 可以转换为其他格式
+
+**为什么使用 Mermaid?**
+
+- ✅ 用文本描述图表
+- ✅ 易于维护
+- ✅ AI 理解良好
+- ✅ 可以自动渲染
+
+**示例: Mermaid 流程图**
+
+```markdown
+```mermaid
+graph TD
+    A[用户] --&gt; B{是否有账号?}
+    B --&gt;|是| C[登录]
+    B --&gt;|否| D[注册]
+    C --&gt; E[创建任务]
+    D --&gt; E
+    E --&gt; F[查看任务列表]
+    F --&gt; G[更新任务状态]
+    G --&gt; H[完成任务]</code></pre>
+<pre><code>
+**示例: Mermaid 数据模型**
+
+```markdown
+```mermaid
+erDiagram
+    User ||--o{ Task : has
+    Task {
+        int id PK
+        string title
+        text description
+        date due_date
+        enum status
+        int priority
+        int user_id FK
+    }
+    User {
+        int id PK
+        string username
+        string email
+        string password_hash
+        datetime created_at
+    }</code></pre>
+<pre><code>
+**示例: Mermaid 时序图**
+
+```markdown
+```mermaid
+sequenceDiagram
+    participant User
+    participant Frontend
+    participant Backend
+    participant Database
+
+    User-&gt;&gt;Frontend: 创建任务
+    Frontend-&gt;&gt;Backend: POST /api/tasks
+    Backend-&gt;&gt;Database: 插入任务
+    Database--&gt;&gt;Backend: 返回任务ID
+    Backend--&gt;&gt;Frontend: 返回任务信息
+    Frontend--&gt;&gt;User: 显示任务</code></pre>
+<pre><code>
+### 边缘情况处理
+
+**常见的边缘情况:**
+
+| 边缘情况 | 处理方式 |
+|---------|---------|
+| **输入为空** | 返回错误提示 |
+| **输入超出范围** | 返回错误提示或截断 |
+| **网络失败** | 重试或返回错误 |
+| **数据库失败** | 回滚事务，返回错误 |
+| **并发访问** | 使用锁或乐观锁 |
+| **数据不存在** | 返回 404 或空结果 |
+| **权限不足** | 返回 403 |
+| **格式错误** | 返回错误提示 |
+
+**示例: 边缘情况处理**
+
+```markdown
+## 边缘情况处理
+
+### 任务创建
+
+| 边缘情况 | 处理方式 | 错误提示 |
+|---------|---------|---------|
+| 任务名称为空 | 返回错误 | "任务名称不能为空" |
+| 任务名称过长（&gt;100字符） | 返回错误 | "任务名称不能超过100个字符" |
+| 截止日期为空 | 返回错误 | "截止日期不能为空" |
+| 截止日期早于今天 | 返回错误 | "截止日期不能早于今天" |
+| 数据库连接失败 | 重试3次 | "创建任务失败，请稍后再试" |
+| 用户未登录 | 返回403 | "请先登录" |
+
+### 任务列表
+
+| 边缘情况 | 处理方式 | 错误提示 |
+|---------|---------|---------|
+| 没有任务 | 显示空状态 | "暂无任务，点击创建" |
+| 任务列表为空 | 显示空状态 | "暂无任务，点击创建" |
+| 数据库查询失败 | 重试3次 | "加载任务失败，请刷新重试" |
+| 网络超时 | 重试3次 | "网络超时，请刷新重试" |
+
+### 任务状态更新
+
+| 边缘情况 | 处理方式 | 错误提示 |
+|---------|---------|---------|
+| 任务不存在 | 返回404 | "任务不存在" |
+| 任务状态无效 | 返回错误 | "无效的任务状态" |
+| 无权限修改 | 返回403 | "无权限修改此任务" |
+| 并发修改 | 使用乐观锁 | "任务已被修改，请刷新后重试" |</code></pre>
+</section>
+<section id="范围管理" class="level3" data-number="8.4.5">
+<h3 data-number="8.4.5" class="anchored" data-anchor-id="范围管理"><span class="header-section-number">8.4.5</span> 范围管理</h3>
+<p><strong>什么是范围管理?</strong></p>
+<p>控制项目的范围，避免范围蔓延（Scope Creep）。</p>
+<p><strong>范围蔓延的危害:</strong></p>
+<ul>
+<li>项目延期</li>
+<li>成本超支</li>
+<li>质量下降</li>
+<li>团队疲惫</li>
+</ul>
+<p><strong>范围管理方法:</strong></p>
+<section id="方法-1-明确不做清单" class="level4" data-number="8.4.5.1">
+<h4 data-number="8.4.5.1" class="anchored" data-anchor-id="方法-1-明确不做清单"><span class="header-section-number">8.4.5.1</span> 方法 1: 明确”不做”清单</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 不做清单</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务模板（V2.0 考虑）</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务依赖（V2.0 考虑）</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务归档（V2.0 考虑）</span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务提醒（V2.0 考虑）</span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务评论（V2.0 考虑）</span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务附件（V3.0 考虑）</span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务标签（V3.0 考虑）</span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务审批（V3.0 考虑）</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="方法-2-使用-moscow-方法" class="level4" data-number="8.4.5.2">
+<h4 data-number="8.4.5.2" class="anchored" data-anchor-id="方法-2-使用-moscow-方法"><span class="header-section-number">8.4.5.2</span> 方法 2: 使用 MoSCoW 方法</h4>
+<p><strong>MoSCoW = Must, Should, Could, Won’t</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>优先级</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Must</strong></td>
+<td>必须做，没有它产品无法使用</td>
+<td>创建任务、查看任务列表</td>
+</tr>
+<tr class="even">
+<td><strong>Should</strong></td>
+<td>应该做，重要但不是必需</td>
+<td>任务搜索、任务分类</td>
+</tr>
+<tr class="odd">
+<td><strong>Could</strong></td>
+<td>可以做，有时间就做</td>
+<td>任务提醒、任务评论</td>
+</tr>
+<tr class="even">
+<td><strong>Won’t</strong></td>
+<td>不做，明确排除</td>
+<td>任务模板、任务依赖</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="方法-3-版本规划" class="level4" data-number="8.4.5.3">
+<h4 data-number="8.4.5.3" class="anchored" data-anchor-id="方法-3-版本规划"><span class="header-section-number">8.4.5.3</span> 方法 3: 版本规划</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 版本规划</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="fu">### V1.0 (MVP)</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 创建任务</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 查看任务列表</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 更新任务状态</span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 删除任务</span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a><span class="fu">### V1.1</span></span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务搜索</span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务分类</span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务统计</span>
+<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a><span class="fu">### V2.0</span></span>
+<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务模板</span>
+<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务依赖</span>
+<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务归档</span>
+<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务提醒</span>
+<span id="cb53-19"><a href="#cb53-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-20"><a href="#cb53-20" aria-hidden="true" tabindex="-1"></a><span class="fu">### V3.0</span></span>
+<span id="cb53-21"><a href="#cb53-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务附件</span>
+<span id="cb53-22"><a href="#cb53-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务标签</span>
+<span id="cb53-23"><a href="#cb53-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 任务审批</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="从-prd-到代码" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="从-prd-到代码"><span class="header-section-number">8.5</span> 从 PRD 到代码</h2>
+<section id="ai-如何阅读和执行-prd" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="ai-如何阅读和执行-prd"><span class="header-section-number">8.5.1</span> AI 如何”阅读”和执行 PRD</h3>
+<p><strong>AI 阅读流程:</strong></p>
+<pre><code>1. 解析 PRD 文档
+   ↓
+2. 提取关键信息
+   - 功能需求
+   - 技术约束
+   - 验收标准
+   ↓
+3. 理解业务逻辑
+   - 正常流程
+   - 异常流程
+   - 边缘情况
+   ↓
+4. 规划实现方案
+   - 数据模型设计
+   - API 接口设计
+   - 组件设计
+   ↓
+5. 生成代码
+   - 数据库模型
+   - API 接口
+   - 前端组件
+   - 测试用例</code></pre>
+<p><strong>AI 执行流程:</strong></p>
+<pre><code>1. 按优先级实现功能
+   ↓
+2. 处理边缘情况
+   ↓
+3. 遵循技术约束
+   ↓
+4. 满足验收标准
+   ↓
+5. 生成测试用例</code></pre>
+</section>
+<section id="prd-细节如何影响生成代码质量" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="prd-细节如何影响生成代码质量"><span class="header-section-number">8.5.2</span> PRD 细节如何影响生成代码质量</h3>
+<p><strong>细节越多，代码质量越高</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>PRD 细节程度</th>
+<th>代码质量</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>太简单</strong></td>
+<td>低</td>
+<td>AI 猜测需求，容易出错</td>
+</tr>
+<tr class="even">
+<td><strong>一般</strong></td>
+<td>中</td>
+<td>AI 理解基本需求，但可能遗漏细节</td>
+</tr>
+<tr class="odd">
+<td><strong>详细</strong></td>
+<td>高</td>
+<td>AI 完全理解需求，代码质量高</td>
+</tr>
+<tr class="even">
+<td><strong>非常详细</strong></td>
+<td>很高</td>
+<td>AI 理解所有细节，代码质量很高</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例:</strong></p>
+<p><strong>PRD 太简单:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 任务管理系统</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 功能</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>创建任务</span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>查看任务列表</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>更新任务状态</span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>删除任务</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>AI 生成的代码:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 缺少类型定义</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">createTask</span>(task) {</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 缺少输入验证</span></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 缺少错误处理</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 缺少边缘情况处理</span></span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">getTasks</span>() {</span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 缺少分页</span></span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 缺少排序</span></span>
+<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 缺少过滤</span></span>
+<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>PRD 详细:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 任务管理系统</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 功能</span></span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a><span class="fu">### 创建任务</span></span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>输入:</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>title: string (1-100字符，必填)</span>
+<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>description: text (可选)</span>
+<span id="cb58-9"><a href="#cb58-9" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>dueDate: date (必填，不能早于今天)</span>
+<span id="cb58-10"><a href="#cb58-10" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>priority: enum (low, medium, high，默认 medium)</span>
+<span id="cb58-11"><a href="#cb58-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>输出:</span>
+<span id="cb58-12"><a href="#cb58-12" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>id: number</span>
+<span id="cb58-13"><a href="#cb58-13" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>title: string</span>
+<span id="cb58-14"><a href="#cb58-14" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>description: text</span>
+<span id="cb58-15"><a href="#cb58-15" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>dueDate: date</span>
+<span id="cb58-16"><a href="#cb58-16" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>priority: enum</span>
+<span id="cb58-17"><a href="#cb58-17" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>status: enum (todo, in_progress, done，默认 todo)</span>
+<span id="cb58-18"><a href="#cb58-18" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>createdAt: date</span>
+<span id="cb58-19"><a href="#cb58-19" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>updatedAt: date</span>
+<span id="cb58-20"><a href="#cb58-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>边缘情况:</span>
+<span id="cb58-21"><a href="#cb58-21" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>title 为空 → 返回错误 "任务名称不能为空"</span>
+<span id="cb58-22"><a href="#cb58-22" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>title 过长 → 返回错误 "任务名称不能超过100个字符"</span>
+<span id="cb58-23"><a href="#cb58-23" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>dueDate 早于今天 → 返回错误 "截止日期不能早于今天"</span>
+<span id="cb58-24"><a href="#cb58-24" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>数据库失败 → 返回错误 "创建任务失败，请稍后再试"</span>
+<span id="cb58-25"><a href="#cb58-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-26"><a href="#cb58-26" aria-hidden="true" tabindex="-1"></a><span class="fu">### 查看任务列表</span></span>
+<span id="cb58-27"><a href="#cb58-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>输入:</span>
+<span id="cb58-28"><a href="#cb58-28" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>page: number (默认 1)</span>
+<span id="cb58-29"><a href="#cb58-29" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>pageSize: number (默认 10)</span>
+<span id="cb58-30"><a href="#cb58-30" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>status: enum (可选，过滤条件)</span>
+<span id="cb58-31"><a href="#cb58-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>输出:</span>
+<span id="cb58-32"><a href="#cb58-32" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>tasks: Task[]</span>
+<span id="cb58-33"><a href="#cb58-33" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>total: number</span>
+<span id="cb58-34"><a href="#cb58-34" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>page: number</span>
+<span id="cb58-35"><a href="#cb58-35" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>pageSize: number</span>
+<span id="cb58-36"><a href="#cb58-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>排序: 按截止日期升序</span>
+<span id="cb58-37"><a href="#cb58-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>边缘情况:</span>
+<span id="cb58-38"><a href="#cb58-38" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>page &lt; 1 → 使用 1</span>
+<span id="cb58-39"><a href="#cb58-39" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>pageSize &lt; 1 → 使用 10</span>
+<span id="cb58-40"><a href="#cb58-40" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>pageSize &gt; 100 → 使用 100</span>
+<span id="cb58-41"><a href="#cb58-41" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>数据库失败 → 返回错误 "加载任务失败，请刷新重试"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>AI 生成的代码:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 完整的类型定义</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> Task {</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  id<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>  title<span class="op">:</span> <span class="dt">string</span><span class="op">;</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>  description<span class="op">?:</span> <span class="dt">string</span><span class="op">;</span></span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a>  dueDate<span class="op">:</span> <span class="bu">Date</span><span class="op">;</span></span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>  priority<span class="op">:</span> <span class="st">'low'</span> <span class="op">|</span> <span class="st">'medium'</span> <span class="op">|</span> <span class="st">'high'</span><span class="op">;</span></span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a>  status<span class="op">:</span> <span class="st">'todo'</span> <span class="op">|</span> <span class="st">'in_progress'</span> <span class="op">|</span> <span class="st">'done'</span><span class="op">;</span></span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>  createdAt<span class="op">:</span> <span class="bu">Date</span><span class="op">;</span></span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a>  updatedAt<span class="op">:</span> <span class="bu">Date</span><span class="op">;</span></span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb59-12"><a href="#cb59-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-13"><a href="#cb59-13" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> CreateTaskInput {</span>
+<span id="cb59-14"><a href="#cb59-14" aria-hidden="true" tabindex="-1"></a>  title<span class="op">:</span> <span class="dt">string</span><span class="op">;</span></span>
+<span id="cb59-15"><a href="#cb59-15" aria-hidden="true" tabindex="-1"></a>  description<span class="op">?:</span> <span class="dt">string</span><span class="op">;</span></span>
+<span id="cb59-16"><a href="#cb59-16" aria-hidden="true" tabindex="-1"></a>  dueDate<span class="op">:</span> <span class="bu">Date</span><span class="op">;</span></span>
+<span id="cb59-17"><a href="#cb59-17" aria-hidden="true" tabindex="-1"></a>  priority<span class="op">?:</span> <span class="st">'low'</span> <span class="op">|</span> <span class="st">'medium'</span> <span class="op">|</span> <span class="st">'high'</span><span class="op">;</span></span>
+<span id="cb59-18"><a href="#cb59-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb59-19"><a href="#cb59-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-20"><a href="#cb59-20" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> CreateTaskOutput {</span>
+<span id="cb59-21"><a href="#cb59-21" aria-hidden="true" tabindex="-1"></a>  task<span class="op">:</span> Task<span class="op">;</span></span>
+<span id="cb59-22"><a href="#cb59-22" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb59-23"><a href="#cb59-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-24"><a href="#cb59-24" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> GetTasksInput {</span>
+<span id="cb59-25"><a href="#cb59-25" aria-hidden="true" tabindex="-1"></a>  page<span class="op">?:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb59-26"><a href="#cb59-26" aria-hidden="true" tabindex="-1"></a>  pageSize<span class="op">?:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb59-27"><a href="#cb59-27" aria-hidden="true" tabindex="-1"></a>  status<span class="op">?:</span> <span class="st">'todo'</span> <span class="op">|</span> <span class="st">'in_progress'</span> <span class="op">|</span> <span class="st">'done'</span><span class="op">;</span></span>
+<span id="cb59-28"><a href="#cb59-28" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb59-29"><a href="#cb59-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-30"><a href="#cb59-30" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> GetTasksOutput {</span>
+<span id="cb59-31"><a href="#cb59-31" aria-hidden="true" tabindex="-1"></a>  tasks<span class="op">:</span> Task[]<span class="op">;</span></span>
+<span id="cb59-32"><a href="#cb59-32" aria-hidden="true" tabindex="-1"></a>  total<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb59-33"><a href="#cb59-33" aria-hidden="true" tabindex="-1"></a>  page<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb59-34"><a href="#cb59-34" aria-hidden="true" tabindex="-1"></a>  pageSize<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb59-35"><a href="#cb59-35" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb59-36"><a href="#cb59-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-37"><a href="#cb59-37" aria-hidden="true" tabindex="-1"></a><span class="co">// 完整的输入验证</span></span>
+<span id="cb59-38"><a href="#cb59-38" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">validateCreateTaskInput</span>(input<span class="op">:</span> CreateTaskInput)<span class="op">:</span> <span class="dt">string</span>[] {</span>
+<span id="cb59-39"><a href="#cb59-39" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> errors<span class="op">:</span> <span class="dt">string</span>[] <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb59-40"><a href="#cb59-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-41"><a href="#cb59-41" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>input<span class="op">.</span><span class="at">title</span> <span class="op">||</span> input<span class="op">.</span><span class="at">title</span><span class="op">.</span><span class="fu">trim</span>()<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span>) {</span>
+<span id="cb59-42"><a href="#cb59-42" aria-hidden="true" tabindex="-1"></a>    errors<span class="op">.</span><span class="fu">push</span>(<span class="st">'任务名称不能为空'</span>)<span class="op">;</span></span>
+<span id="cb59-43"><a href="#cb59-43" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb59-44"><a href="#cb59-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-45"><a href="#cb59-45" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (input<span class="op">.</span><span class="at">title</span> <span class="op">&amp;&amp;</span> input<span class="op">.</span><span class="at">title</span><span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">100</span>) {</span>
+<span id="cb59-46"><a href="#cb59-46" aria-hidden="true" tabindex="-1"></a>    errors<span class="op">.</span><span class="fu">push</span>(<span class="st">'任务名称不能超过100个字符'</span>)<span class="op">;</span></span>
+<span id="cb59-47"><a href="#cb59-47" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb59-48"><a href="#cb59-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-49"><a href="#cb59-49" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>input<span class="op">.</span><span class="at">dueDate</span>) {</span>
+<span id="cb59-50"><a href="#cb59-50" aria-hidden="true" tabindex="-1"></a>    errors<span class="op">.</span><span class="fu">push</span>(<span class="st">'截止日期不能为空'</span>)<span class="op">;</span></span>
+<span id="cb59-51"><a href="#cb59-51" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb59-52"><a href="#cb59-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-53"><a href="#cb59-53" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (input<span class="op">.</span><span class="at">dueDate</span> <span class="op">&amp;&amp;</span> input<span class="op">.</span><span class="at">dueDate</span> <span class="op">&lt;</span> <span class="kw">new</span> <span class="bu">Date</span>()) {</span>
+<span id="cb59-54"><a href="#cb59-54" aria-hidden="true" tabindex="-1"></a>    errors<span class="op">.</span><span class="fu">push</span>(<span class="st">'截止日期不能早于今天'</span>)<span class="op">;</span></span>
+<span id="cb59-55"><a href="#cb59-55" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb59-56"><a href="#cb59-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-57"><a href="#cb59-57" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> errors<span class="op">;</span></span>
+<span id="cb59-58"><a href="#cb59-58" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb59-59"><a href="#cb59-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-60"><a href="#cb59-60" aria-hidden="true" tabindex="-1"></a><span class="co">// 完整的边缘情况处理</span></span>
+<span id="cb59-61"><a href="#cb59-61" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">createTask</span>(input<span class="op">:</span> CreateTaskInput)<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span>CreateTaskOutput<span class="op">&gt;</span> {</span>
+<span id="cb59-62"><a href="#cb59-62" aria-hidden="true" tabindex="-1"></a>  <span class="co">// 验证输入</span></span>
+<span id="cb59-63"><a href="#cb59-63" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> errors <span class="op">=</span> <span class="fu">validateCreateTaskInput</span>(input)<span class="op">;</span></span>
+<span id="cb59-64"><a href="#cb59-64" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (errors<span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb59-65"><a href="#cb59-65" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(errors<span class="op">.</span><span class="fu">join</span>(<span class="st">', '</span>))<span class="op">;</span></span>
+<span id="cb59-66"><a href="#cb59-66" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb59-67"><a href="#cb59-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-68"><a href="#cb59-68" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb59-69"><a href="#cb59-69" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 创建任务</span></span>
+<span id="cb59-70"><a href="#cb59-70" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> task <span class="op">=</span> <span class="cf">await</span> db<span class="op">.</span><span class="at">task</span><span class="op">.</span><span class="fu">create</span>({</span>
+<span id="cb59-71"><a href="#cb59-71" aria-hidden="true" tabindex="-1"></a>      data<span class="op">:</span> {</span>
+<span id="cb59-72"><a href="#cb59-72" aria-hidden="true" tabindex="-1"></a>        title<span class="op">:</span> input<span class="op">.</span><span class="at">title</span><span class="op">,</span></span>
+<span id="cb59-73"><a href="#cb59-73" aria-hidden="true" tabindex="-1"></a>        description<span class="op">:</span> input<span class="op">.</span><span class="at">description</span><span class="op">,</span></span>
+<span id="cb59-74"><a href="#cb59-74" aria-hidden="true" tabindex="-1"></a>        dueDate<span class="op">:</span> input<span class="op">.</span><span class="at">dueDate</span><span class="op">,</span></span>
+<span id="cb59-75"><a href="#cb59-75" aria-hidden="true" tabindex="-1"></a>        priority<span class="op">:</span> input<span class="op">.</span><span class="at">priority</span> <span class="op">||</span> <span class="st">'medium'</span><span class="op">,</span></span>
+<span id="cb59-76"><a href="#cb59-76" aria-hidden="true" tabindex="-1"></a>        status<span class="op">:</span> <span class="st">'todo'</span><span class="op">,</span></span>
+<span id="cb59-77"><a href="#cb59-77" aria-hidden="true" tabindex="-1"></a>      }<span class="op">,</span></span>
+<span id="cb59-78"><a href="#cb59-78" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb59-79"><a href="#cb59-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-80"><a href="#cb59-80" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> { task }<span class="op">;</span></span>
+<span id="cb59-81"><a href="#cb59-81" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (error) {</span>
+<span id="cb59-82"><a href="#cb59-82" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">'创建任务失败，请稍后再试'</span>)<span class="op">;</span></span>
+<span id="cb59-83"><a href="#cb59-83" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb59-84"><a href="#cb59-84" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb59-85"><a href="#cb59-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-86"><a href="#cb59-86" aria-hidden="true" tabindex="-1"></a><span class="co">// 完整的边缘情况处理</span></span>
+<span id="cb59-87"><a href="#cb59-87" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">getTasks</span>(input<span class="op">:</span> GetTasksInput)<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span>GetTasksOutput<span class="op">&gt;</span> {</span>
+<span id="cb59-88"><a href="#cb59-88" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> page <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">1</span><span class="op">,</span> input<span class="op">.</span><span class="at">page</span> <span class="op">||</span> <span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb59-89"><a href="#cb59-89" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> pageSize <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">100</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">1</span><span class="op">,</span> input<span class="op">.</span><span class="at">pageSize</span> <span class="op">||</span> <span class="dv">10</span>))<span class="op">;</span></span>
+<span id="cb59-90"><a href="#cb59-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-91"><a href="#cb59-91" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb59-92"><a href="#cb59-92" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> [tasks<span class="op">,</span> total] <span class="op">=</span> <span class="cf">await</span> <span class="bu">Promise</span><span class="op">.</span><span class="fu">all</span>([</span>
+<span id="cb59-93"><a href="#cb59-93" aria-hidden="true" tabindex="-1"></a>      db<span class="op">.</span><span class="at">task</span><span class="op">.</span><span class="fu">findMany</span>({</span>
+<span id="cb59-94"><a href="#cb59-94" aria-hidden="true" tabindex="-1"></a>        where<span class="op">:</span> input<span class="op">.</span><span class="at">status</span> <span class="op">?</span> { status<span class="op">:</span> input<span class="op">.</span><span class="at">status</span> } <span class="op">:</span> <span class="dt">undefined</span><span class="op">,</span></span>
+<span id="cb59-95"><a href="#cb59-95" aria-hidden="true" tabindex="-1"></a>        orderBy<span class="op">:</span> { dueDate<span class="op">:</span> <span class="st">'asc'</span> }<span class="op">,</span></span>
+<span id="cb59-96"><a href="#cb59-96" aria-hidden="true" tabindex="-1"></a>        skip<span class="op">:</span> (page <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> pageSize<span class="op">,</span></span>
+<span id="cb59-97"><a href="#cb59-97" aria-hidden="true" tabindex="-1"></a>        take<span class="op">:</span> pageSize<span class="op">,</span></span>
+<span id="cb59-98"><a href="#cb59-98" aria-hidden="true" tabindex="-1"></a>      })<span class="op">,</span></span>
+<span id="cb59-99"><a href="#cb59-99" aria-hidden="true" tabindex="-1"></a>      db<span class="op">.</span><span class="at">task</span><span class="op">.</span><span class="fu">count</span>({</span>
+<span id="cb59-100"><a href="#cb59-100" aria-hidden="true" tabindex="-1"></a>        where<span class="op">:</span> input<span class="op">.</span><span class="at">status</span> <span class="op">?</span> { status<span class="op">:</span> input<span class="op">.</span><span class="at">status</span> } <span class="op">:</span> <span class="dt">undefined</span><span class="op">,</span></span>
+<span id="cb59-101"><a href="#cb59-101" aria-hidden="true" tabindex="-1"></a>      })<span class="op">,</span></span>
+<span id="cb59-102"><a href="#cb59-102" aria-hidden="true" tabindex="-1"></a>    ])<span class="op">;</span></span>
+<span id="cb59-103"><a href="#cb59-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-104"><a href="#cb59-104" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> { tasks<span class="op">,</span> total<span class="op">,</span> page<span class="op">,</span> pageSize }<span class="op">;</span></span>
+<span id="cb59-105"><a href="#cb59-105" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (error) {</span>
+<span id="cb59-106"><a href="#cb59-106" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">'加载任务失败，请刷新重试'</span>)<span class="op">;</span></span>
+<span id="cb59-107"><a href="#cb59-107" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb59-108"><a href="#cb59-108" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="使用可视化减少误解" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="使用可视化减少误解"><span class="header-section-number">8.5.3</span> 使用可视化减少误解</h3>
+<p><strong>为什么使用可视化?</strong></p>
+<ul>
+<li>✅ 图表比文字更直观</li>
+<li>✅ 减少歧义</li>
+<li>✅ AI 理解更好</li>
+<li>✅ 易于维护</li>
+</ul>
+<p><strong>常用的可视化:</strong></p>
+<section id="流程图" class="level4" data-number="8.5.3.1">
+<h4 data-number="8.5.3.1" class="anchored" data-anchor-id="流程图"><span class="header-section-number">8.5.3.1</span> 1. 流程图</h4>
+<p><strong>用途:</strong> 展示业务流程</p>
+<p><strong>示例:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="in">```mermaid</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>graph TD</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>    A[用户] --&gt; B[创建任务]</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>    B --&gt; C{输入验证}</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>    C --&gt;|通过| D[保存到数据库]</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>    C --&gt;|失败| E[返回错误]</span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>    D --&gt; F[返回任务信息]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>
+#### 2. 数据模型图
+
+**用途:** 展示数据结构
+
+**示例:**
+
+```markdown
+```mermaid
+erDiagram
+    User ||--o{ Task : has
+    Task {
+        int id PK
+        string title
+        text description
+        date due_date
+        enum status
+        int priority
+        int user_id FK
+    }</code></pre>
+<pre><code>
+#### 3. 时序图
+
+**用途:** 展示交互流程
+
+**示例:**
+
+```markdown
+```mermaid
+sequenceDiagram
+    participant User
+    participant Frontend
+    participant Backend
+    participant Database
+
+    User-&gt;&gt;Frontend: 创建任务
+    Frontend-&gt;&gt;Frontend: 验证输入
+    Frontend-&gt;&gt;Backend: POST /api/tasks
+    Backend-&gt;&gt;Backend: 验证输入
+    Backend-&gt;&gt;Database: INSERT task
+    Database--&gt;&gt;Backend: 返回任务
+    Backend--&gt;&gt;Frontend: 返回任务
+    Frontend--&gt;&gt;User: 显示任务</code></pre>
+<pre><code>
+#### 4. 状态图
+
+**用途:** 展示状态转换
+
+**示例:**
+
+```markdown
+```mermaid
+stateDiagram-v2
+    [*] --&gt; 待办
+    待办 --&gt; 进行中
+    进行中 --&gt; 已完成
+    已完成 --&gt; [*]
+    待办 --&gt; 已取消
+    进行中 --&gt; 已取消</code></pre>
+<pre><code>
+### "方案先行"的工作方法
+
+**什么是"方案先行"?**
+
+先让 AI 设计方案，确认后再实现代码。
+
+**为什么"方案先行"?**
+
+- ✅ 避免方向错误
+- ✅ 提前发现问题
+- ✅ 统一认知
+- ✅ 减少返工
+
+**"方案先行"流程:**</code></pre>
+<ol type="1">
+<li>AI 设计方案 ↓</li>
+<li>人工审查方案 ↓</li>
+<li>讨论和修改 ↓</li>
+<li>确认方案 ↓</li>
+<li>AI 实现代码</li>
+</ol>
+<pre><code>
+**示例:**
+
+**步骤 1: AI 设计方案**</code></pre>
+<p>我: 请为任务管理系统设计技术方案。</p>
+<p>PRD: [粘贴 PRD]</p>
+<p>要求: 1. 数据库设计 2. API 接口设计 3. 前端组件设计 4. 部署方案</p>
+<p>请提供详细的设计方案。</p>
+<pre><code>
+**AI 输出:**
+
+```markdown
+## 技术方案
+
+### 1. 数据库设计
+
+#### Task 表
+```sql
+CREATE TABLE tasks (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(100) NOT NULL,
+  description TEXT,
+  due_date DATE NOT NULL,
+  priority VARCHAR(20) NOT NULL DEFAULT 'medium',
+  status VARCHAR(20) NOT NULL DEFAULT 'todo',
+  user_id INTEGER NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE INDEX idx_tasks_user_id ON tasks(user_id);
+CREATE INDEX idx_tasks_status ON tasks(status);
+CREATE INDEX idx_tasks_due_date ON tasks(due_date);</code></pre>
+</section>
+</section>
+<section id="api-接口设计" class="level3" data-number="8.5.4">
+<h3 data-number="8.5.4" class="anchored" data-anchor-id="api-接口设计"><span class="header-section-number">8.5.4</span> 2. API 接口设计</h3>
+<section id="创建任务" class="level4" data-number="8.5.4.1">
+<h4 data-number="8.5.4.1" class="anchored" data-anchor-id="创建任务"><span class="header-section-number">8.5.4.1</span> 创建任务</h4>
+<ul>
+<li>URL: POST /api/tasks</li>
+<li>请求体:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"title"</span><span class="fu">:</span> <span class="st">"任务名称"</span><span class="fu">,</span></span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"description"</span><span class="fu">:</span> <span class="st">"任务描述"</span><span class="fu">,</span></span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"dueDate"</span><span class="fu">:</span> <span class="st">"2024-12-31"</span><span class="fu">,</span></span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"priority"</span><span class="fu">:</span> <span class="st">"high"</span></span>
+<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>响应:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"task"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"id"</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"title"</span><span class="fu">:</span> <span class="st">"任务名称"</span><span class="fu">,</span></span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"description"</span><span class="fu">:</span> <span class="st">"任务描述"</span><span class="fu">,</span></span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"dueDate"</span><span class="fu">:</span> <span class="st">"2024-12-31"</span><span class="fu">,</span></span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"priority"</span><span class="fu">:</span> <span class="st">"high"</span><span class="fu">,</span></span>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"status"</span><span class="fu">:</span> <span class="st">"todo"</span><span class="fu">,</span></span>
+<span id="cb68-9"><a href="#cb68-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"createdAt"</span><span class="fu">:</span> <span class="st">"2024-01-01T00:00:00Z"</span><span class="fu">,</span></span>
+<span id="cb68-10"><a href="#cb68-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"updatedAt"</span><span class="fu">:</span> <span class="st">"2024-01-01T00:00:00Z"</span></span>
+<span id="cb68-11"><a href="#cb68-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb68-12"><a href="#cb68-12" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="获取任务列表" class="level4" data-number="8.5.4.2">
+<h4 data-number="8.5.4.2" class="anchored" data-anchor-id="获取任务列表"><span class="header-section-number">8.5.4.2</span> 获取任务列表</h4>
+<ul>
+<li>URL: GET /api/tasks?page=1&amp;pageSize=10&amp;status=todo</li>
+<li>响应:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"tasks"</span><span class="fu">:</span> <span class="ot">[</span><span class="er">...</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"total"</span><span class="fu">:</span> <span class="dv">100</span><span class="fu">,</span></span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"page"</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"pageSize"</span><span class="fu">:</span> <span class="dv">10</span></span>
+<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="前端组件设计" class="level3" data-number="8.5.5">
+<h3 data-number="8.5.5" class="anchored" data-anchor-id="前端组件设计"><span class="header-section-number">8.5.5</span> 3. 前端组件设计</h3>
+<section id="taskform-组件" class="level4" data-number="8.5.5.1">
+<h4 data-number="8.5.5.1" class="anchored" data-anchor-id="taskform-组件"><span class="header-section-number">8.5.5.1</span> TaskForm 组件</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> TaskFormProps {</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>  onSubmit<span class="op">:</span> (task<span class="op">:</span> CreateTaskInput) <span class="kw">=&gt;</span> <span class="dt">void</span><span class="op">;</span></span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="tasklist-组件" class="level4" data-number="8.5.5.2">
+<h4 data-number="8.5.5.2" class="anchored" data-anchor-id="tasklist-组件"><span class="header-section-number">8.5.5.2</span> TaskList 组件</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> TaskListProps {</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>  tasks<span class="op">:</span> Task[]<span class="op">;</span></span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>  onStatusChange<span class="op">:</span> (taskId<span class="op">:</span> <span class="dt">number</span><span class="op">,</span> status<span class="op">:</span> TaskStatus) <span class="kw">=&gt;</span> <span class="dt">void</span><span class="op">;</span></span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a>  onDelete<span class="op">:</span> (taskId<span class="op">:</span> <span class="dt">number</span>) <span class="kw">=&gt;</span> <span class="dt">void</span><span class="op">;</span></span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="部署方案" class="level3" data-number="8.5.6">
+<h3 data-number="8.5.6" class="anchored" data-anchor-id="部署方案"><span class="header-section-number">8.5.6</span> 4. 部署方案</h3>
+<ul>
+<li>使用 Docker 容器化</li>
+<li>使用 PostgreSQL 数据库</li>
+<li>使用 Nginx 反向代理</li>
+<li>部署到 Vercel 或 AWS</li>
+</ul>
+<pre><code>
+**步骤 2: 人工审查方案**</code></pre>
+<p>我: 我看了一下方案，有几个问题:</p>
+<ol type="1">
+<li>Task 表缺少 updated_at 的自动更新触发器</li>
+<li>API 接口缺少错误响应格式</li>
+<li>前端组件缺少 loading 状态</li>
+<li>没有考虑分页优化</li>
+</ol>
+<p>请修改方案。</p>
+<pre><code>
+**步骤 3: AI 修改方案**</code></pre>
+<p>AI: 好的，我来修改方案。</p>
+<p>[修改后的方案…]</p>
+<pre><code>
+**步骤 4: 确认方案**</code></pre>
+<p>我: 方案看起来不错，可以开始实现了。</p>
+<pre><code>
+**步骤 5: AI 实现代码**</code></pre>
+<p>我: 请按照确认的方案实现代码。</p>
+<p>方案: [粘贴确认的方案]</p>
+<p>要求: 1. 生成完整的代码 2. 包含测试用例 3. 包含注释</p>
+<pre><code>
+## 实践练习
+
+### 练习 1: 编写 PRD
+
+**目标:** 为一个简单的应用编写完整的 PRD
+
+**任务:** 为"个人记账应用"编写 PRD
+
+**练习:**
+1. 使用 PRD 模板
+2. 包含五部分结构
+3. 使用 Mermaid 绘制流程图
+4. 详细描述边缘情况
+
+### 练习 2: 产品验证三步法
+
+**目标:** 使用产品验证三步法验证一个想法
+
+**任务:** 验证"在线会议记录工具"这个想法
+
+**练习:**
+1. 灵魂三问
+2. MVP 设计
+3. 快速验证方案
+
+### 练习 3: 与 AI 确认需求
+
+**目标:** 让 AI 确认理解你的需求
+
+**任务:** 描述一个功能，让 AI 确认理解
+
+**练习:**
+1. 描述一个复杂的功能
+2. 使用确认模板
+3. 让 AI 提出问题
+4. 回答 AI 的问题
+5. 让 AI 重新确认
+
+### 练习 4: 方案先行
+
+**目标:** 使用"方案先行"的方法实现功能
+
+**任务:** 实现"用户评论功能"
+
+**练习:**
+1. 让 AI 设计方案
+2. 审查方案
+3. 提出修改建议
+4. 确认方案
+5. 让 AI 实现代码
+
+## 总结
+
+### 核心概念
+
+**1. PRD 的五部分结构**</code></pre>
+<p>项目概述 + 功能需求 + 技术约束 + 验收标准 + 交付物</p>
+<pre><code>
+**2. 产品验证三步法**</code></pre>
+<p>灵魂三问 + MVP 思维 + 快速验证</p>
+<pre><code>
+**3. AI 的理解盲区**</code></pre>
+<p>隐含的业务逻辑 + 边缘情况 + 性能要求 + 安全要求</p>
+<pre><code>
+**4. "方案先行"方法**</code></pre>
+<p>设计方案 → 审查方案 → 确认方案 → 实现代码</p>
+<pre><code>
+**5. PRD 细节影响代码质量**</code></pre>
+<p>细节越多，代码质量越高 ```</p>
+</section>
+<section id="关键技能" class="level3" data-number="8.5.7">
+<h3 data-number="8.5.7" class="anchored" data-anchor-id="关键技能"><span class="header-section-number">8.5.7</span> 关键技能</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>技能</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>PRD 编写</strong></td>
+<td>使用模板、结构清晰、详细描述</td>
+</tr>
+<tr class="even">
+<td><strong>产品验证</strong></td>
+<td>灵魂三问、MVP 思维、快速验证</td>
+</tr>
+<tr class="odd">
+<td><strong>需求确认</strong></td>
+<td>使用模板、让 AI 反问、确认清单</td>
+</tr>
+<tr class="even">
+<td><strong>可视化</strong></td>
+<td>使用 Mermaid 绘制流程图、数据模型图</td>
+</tr>
+<tr class="odd">
+<td><strong>方案先行</strong></td>
+<td>先设计，后实现</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="最佳实践" class="level3" data-number="8.5.8">
+<h3 data-number="8.5.8" class="anchored" data-anchor-id="最佳实践"><span class="header-section-number">8.5.8</span> 最佳实践</h3>
+<p><strong>1. PRD 编写</strong> - 使用模板，确保结构完整 - 详细描述功能和边缘情况 - 使用 Mermaid 绘制图表 - 明确”不做”清单</p>
+<p><strong>2. 产品验证</strong> - 灵魂三问明确方向 - MVP 快速验证假设 - 真实访谈获取反馈 - 避免虚假验证信号</p>
+<p><strong>3. 需求确认</strong> - 使用确认模板 - 让 AI 反问问题 - 使用确认清单 - 让 AI 列出风险</p>
+<p><strong>4. 方案先行</strong> - 先设计方案 - 人工审查方案 - 讨论和修改 - 确认后再实现</p>
+</section>
+<section id="常见问题" class="level3" data-number="8.5.9">
+<h3 data-number="8.5.9" class="anchored" data-anchor-id="常见问题"><span class="header-section-number">8.5.9</span> 常见问题</h3>
+<p><strong>Q: PRD 写多详细才算合适?</strong></p>
+<p>A: - MVP: 中等详细，包含核心功能和边缘情况 - 复杂项目: 非常详细，包含所有细节 - 原则: 越详细越好，AI 理解越准确</p>
+<p><strong>Q: 如何避免范围蔓延?</strong></p>
+<p>A: - 明确”不做”清单 - 使用 MoSCoW 方法 - 版本规划 - 拒绝不必要的需求</p>
+<p><strong>Q: AI 理解需求有偏差怎么办?</strong></p>
+<p>A: - 使用确认模板 - 让 AI 反问问题 - 使用确认清单 - 提供更多细节</p>
+<p><strong>Q: “方案先行”会不会浪费时间?</strong></p>
+<p>A: - 不会，反而节省时间 - 避免方向错误 - 提前发现问题 - 减少返工</p>
+<p><strong>Q: 如何提高 PRD 的 AI 友好性?</strong></p>
+<p>A: - 使用 Markdown 格式 - 使用 Mermaid 绘制图表 - 详细描述功能和边缘情况 - 使用清晰的标题和列表</p>
+</section>
+<section id="section" class="level3" data-number="8.5.10">
+<h3 data-number="8.5.10" class="anchored" data-anchor-id="section"><span class="header-section-number">8.5.10</span> </h3>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter6.html" class="pagination-link" aria-label="开发工具和 AI 调教指南">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">开发工具和 AI 调教指南</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter8.html" class="pagination-link" aria-label="项目开发基础">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">项目开发基础</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

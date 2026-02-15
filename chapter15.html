@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>16&nbsp; Git 版本控制与跨平台协作 – VibeCoding</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter16.html" rel="next">
+<link href="./chapter14.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter15.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">VibeCoding</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">前言</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">从搬一块砖到造一栋房</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">从需求到 Prompt：让 AI 听懂你的话</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">从代码到产品：迭代与优化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">实战：从 0 到 1 开发个人工具</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">环境搭建和代码运行基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">开发工具和 AI 调教指南</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">产品思维与文档驱动</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">项目开发基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">界面(UI)和交互(UX)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">数据持久化和数据库</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">后端API开发</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">安全与用户认证</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">测试框架</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Localhost 和公网访问</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">云服务器运维和项目部署</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Seo, 分享 和数据统计</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">用户反馈和产品迭代</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">实践</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#为什么需要版本控制" id="toc-为什么需要版本控制" class="nav-link active" data-scroll-target="#为什么需要版本控制"><span class="header-section-number">16.1</span> 为什么需要版本控制？</a>
+  <ul class="collapse">
+  <li><a href="#版本控制解决的问题" id="toc-版本控制解决的问题" class="nav-link" data-scroll-target="#版本控制解决的问题"><span class="header-section-number">16.1.1</span> 版本控制解决的问题</a></li>
+  </ul></li>
+  <li><a href="#git-基础和数据流向" id="toc-git-基础和数据流向" class="nav-link" data-scroll-target="#git-基础和数据流向"><span class="header-section-number">16.2</span> Git 基础和数据流向</a>
+  <ul class="collapse">
+  <li><a href="#核心概念" id="toc-核心概念" class="nav-link" data-scroll-target="#核心概念"><span class="header-section-number">16.2.1</span> 核心概念</a></li>
+  <li><a href="#git-数据流向" id="toc-git-数据流向" class="nav-link" data-scroll-target="#git-数据流向"><span class="header-section-number">16.2.2</span> Git 数据流向</a></li>
+  <li><a href="#让-ai-帮你操作" id="toc-让-ai-帮你操作" class="nav-link" data-scroll-target="#让-ai-帮你操作"><span class="header-section-number">16.2.3</span> 让 AI 帮你操作</a></li>
+  </ul></li>
+  <li><a href="#云端仓库和认证配置" id="toc-云端仓库和认证配置" class="nav-link" data-scroll-target="#云端仓库和认证配置"><span class="header-section-number">16.3</span> 云端仓库和认证配置</a>
+  <ul class="collapse">
+  <li><a href="#选择代码托管平台" id="toc-选择代码托管平台" class="nav-link" data-scroll-target="#选择代码托管平台"><span class="header-section-number">16.3.1</span> 选择代码托管平台</a></li>
+  <li><a href="#配置-git" id="toc-配置-git" class="nav-link" data-scroll-target="#配置-git"><span class="header-section-number">16.3.2</span> 配置 Git</a></li>
+  <li><a href="#创建远程仓库" id="toc-创建远程仓库" class="nav-link" data-scroll-target="#创建远程仓库"><span class="header-section-number">16.3.3</span> 创建远程仓库</a></li>
+  <li><a href="#告诉-ai-配置" id="toc-告诉-ai-配置" class="nav-link" data-scroll-target="#告诉-ai-配置"><span class="header-section-number">16.3.4</span> 告诉 AI 配置</a></li>
+  </ul></li>
+  <li><a href="#协作问题诊断和解决" id="toc-协作问题诊断和解决" class="nav-link" data-scroll-target="#协作问题诊断和解决"><span class="header-section-number">16.4</span> 协作问题诊断和解决</a>
+  <ul class="collapse">
+  <li><a href="#常见问题速查表" id="toc-常见问题速查表" class="nav-link" data-scroll-target="#常见问题速查表"><span class="header-section-number">16.4.1</span> 常见问题速查表</a></li>
+  <li><a href="#详细问题分析" id="toc-详细问题分析" class="nav-link" data-scroll-target="#详细问题分析"><span class="header-section-number">16.4.2</span> 详细问题分析</a></li>
+  <li><a href="#让-ai-诊断问题" id="toc-让-ai-诊断问题" class="nav-link" data-scroll-target="#让-ai-诊断问题"><span class="header-section-number">16.4.3</span> 让 AI 诊断问题</a></li>
+  </ul></li>
+  <li><a href="#团队工作流最佳实践" id="toc-团队工作流最佳实践" class="nav-link" data-scroll-target="#团队工作流最佳实践"><span class="header-section-number">16.5</span> 团队工作流最佳实践</a>
+  <ul class="collapse">
+  <li><a href="#分支策略" id="toc-分支策略" class="nav-link" data-scroll-target="#分支策略"><span class="header-section-number">16.5.1</span> 分支策略</a></li>
+  <li><a href="#工作流程" id="toc-工作流程" class="nav-link" data-scroll-target="#工作流程"><span class="header-section-number">16.5.2</span> 工作流程</a></li>
+  <li><a href="#回滚场景" id="toc-回滚场景" class="nav-link" data-scroll-target="#回滚场景"><span class="header-section-number">16.5.3</span> 回滚场景</a></li>
+  <li><a href="#让-ai-帮你回滚" id="toc-让-ai-帮你回滚" class="nav-link" data-scroll-target="#让-ai-帮你回滚"><span class="header-section-number">16.5.4</span> 让 AI 帮你回滚</a></li>
+  </ul></li>
+  <li><a href="#pull-request-工作流" id="toc-pull-request-工作流" class="nav-link" data-scroll-target="#pull-request-工作流"><span class="header-section-number">16.6</span> Pull Request 工作流</a>
+  <ul class="collapse">
+  <li><a href="#什么是-pr" id="toc-什么是-pr" class="nav-link" data-scroll-target="#什么是-pr"><span class="header-section-number">16.6.1</span> 什么是 PR？</a></li>
+  <li><a href="#为什么用-pr" id="toc-为什么用-pr" class="nav-link" data-scroll-target="#为什么用-pr"><span class="header-section-number">16.6.2</span> 为什么用 PR？</a></li>
+  <li><a href="#pr-流程" id="toc-pr-流程" class="nav-link" data-scroll-target="#pr-流程"><span class="header-section-number">16.6.3</span> PR 流程</a></li>
+  <li><a href="#编写好的-pr-描述" id="toc-编写好的-pr-描述" class="nav-link" data-scroll-target="#编写好的-pr-描述"><span class="header-section-number">16.6.4</span> 编写好的 PR 描述</a></li>
+  <li><a href="#让-ai-帮你写-pr-描述" id="toc-让-ai-帮你写-pr-描述" class="nav-link" data-scroll-target="#让-ai-帮你写-pr-描述"><span class="header-section-number">16.6.5</span> 让 AI 帮你写 PR 描述</a></li>
+  </ul></li>
+  <li><a href="#提交信息规范" id="toc-提交信息规范" class="nav-link" data-scroll-target="#提交信息规范"><span class="header-section-number">16.7</span> 提交信息规范</a>
+  <ul class="collapse">
+  <li><a href="#为什么需要规范" id="toc-为什么需要规范" class="nav-link" data-scroll-target="#为什么需要规范"><span class="header-section-number">16.7.1</span> 为什么需要规范？</a></li>
+  <li><a href="#conventional-commits-规范" id="toc-conventional-commits-规范" class="nav-link" data-scroll-target="#conventional-commits-规范"><span class="header-section-number">16.7.2</span> Conventional Commits 规范</a></li>
+  <li><a href="#示例" id="toc-示例" class="nav-link" data-scroll-target="#示例"><span class="header-section-number">16.7.3</span> 示例</a></li>
+  <li><a href="#让-ai-生成提交信息" id="toc-让-ai-生成提交信息" class="nav-link" data-scroll-target="#让-ai-生成提交信息"><span class="header-section-number">16.7.4</span> 让 AI 生成提交信息</a></li>
+  </ul></li>
+  <li><a href="#日常开发节奏" id="toc-日常开发节奏" class="nav-link" data-scroll-target="#日常开发节奏"><span class="header-section-number">16.8</span> 日常开发节奏</a>
+  <ul class="collapse">
+  <li><a href="#标准工作流" id="toc-标准工作流" class="nav-link" data-scroll-target="#标准工作流"><span class="header-section-number">16.8.1</span> 标准工作流</a></li>
+  <li><a href="#每日开发检查清单" id="toc-每日开发检查清单" class="nav-link" data-scroll-target="#每日开发检查清单"><span class="header-section-number">16.8.2</span> 每日开发检查清单</a></li>
+  <li><a href="#告诉-ai-你的工作流程" id="toc-告诉-ai-你的工作流程" class="nav-link" data-scroll-target="#告诉-ai-你的工作流程"><span class="header-section-number">16.8.3</span> 告诉 AI 你的工作流程</a></li>
+  </ul></li>
+  <li><a href="#让-ai-成为你的-git-助手" id="toc-让-ai-成为你的-git-助手" class="nav-link" data-scroll-target="#让-ai-成为你的-git-助手"><span class="header-section-number">16.9</span> 让 AI 成为你的 Git 助手</a>
+  <ul class="collapse">
+  <li><a href="#理解核心概念" id="toc-理解核心概念" class="nav-link" data-scroll-target="#理解核心概念"><span class="header-section-number">16.9.1</span> 1. 理解核心概念</a></li>
+  <li><a href="#描述你的意图" id="toc-描述你的意图" class="nav-link" data-scroll-target="#描述你的意图"><span class="header-section-number">16.9.2</span> 2. 描述你的意图</a></li>
+  <li><a href="#让-ai-选择最佳方案" id="toc-让-ai-选择最佳方案" class="nav-link" data-scroll-target="#让-ai-选择最佳方案"><span class="header-section-number">16.9.3</span> 3. 让 AI 选择最佳方案</a></li>
+  <li><a href="#让-ai-解释命令" id="toc-让-ai-解释命令" class="nav-link" data-scroll-target="#让-ai-解释命令"><span class="header-section-number">16.9.4</span> 4. 让 AI 解释命令</a></li>
+  </ul></li>
+  <li><a href="#总结" id="toc-总结" class="nav-link" data-scroll-target="#总结"><span class="header-section-number">16.10</span> 总结</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作<img src="images/clipboard-3653818563.png" class="img-fluid" width="350"></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>你的项目越来越大了，代码文件越来越多。某天你改了一个功能，结果把之前好好的功能搞坏了。你想回到昨天那个能跑的版本，却发现已经记不清改了什么。</p>
+<p>更糟糕的是，你的朋友想和你一起开发这个项目。你把代码文件发给他，他也改了些东西，但你们两个人的代码怎么合并？谁改了什么？什么时候改的？</p>
+<p>这时候，你需要 Git。</p>
+<section id="为什么需要版本控制" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="为什么需要版本控制"><span class="header-section-number">16.1</span> 为什么需要版本控制？</h2>
+<p>在 AI 编程时代，你不需要记住每一个 Git 命令。但理解 Git 的<strong>核心概念</strong>和<strong>数据流向</strong>很重要——这能让你知道代码在哪里、发生了什么，以及在出问题时有正确的直觉。</p>
+<section id="版本控制解决的问题" class="level3" data-number="16.1.1">
+<h3 data-number="16.1.1" class="anchored" data-anchor-id="版本控制解决的问题"><span class="header-section-number">16.1.1</span> 版本控制解决的问题</h3>
+<p><strong>问题 1：代码回退</strong> - 没有 Git：你只能手动恢复文件，容易出错 - 有 Git：一条命令就能回到任何历史版本</p>
+<p><strong>问题 2：多人协作</strong> - 没有 Git：手动合并文件，冲突时手忙脚乱 - 有 Git：自动处理大部分冲突，清晰记录每个人的修改</p>
+<p><strong>问题 3：分支开发</strong> - 没有 Git：为了尝试新功能，只能复制整个项目 - 有 Git：创建独立分支，随时切换，互不影响</p>
+<p><strong>问题 4：代码审查</strong> - 没有 Git：不知道改了什么，为什么改 - 有 Git：详细的提交历史，清晰的变更记录</p>
+</section>
+</section>
+<section id="git-基础和数据流向" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="git-基础和数据流向"><span class="header-section-number">16.2</span> Git 基础和数据流向</h2>
+<section id="核心概念" class="level3" data-number="16.2.1">
+<h3 data-number="16.2.1" class="anchored" data-anchor-id="核心概念"><span class="header-section-number">16.2.1</span> 核心概念</h3>
+<p>理解这些概念后，具体的命令交给 AI 即可。</p>
+<section id="commit提交" class="level4" data-number="16.2.1.1">
+<h4 data-number="16.2.1.1" class="anchored" data-anchor-id="commit提交"><span class="header-section-number">16.2.1.1</span> Commit（提交）</h4>
+<p>一个快照，包含： - 作者信息 - 提交时间 - 修改内容 - 提交说明</p>
+<p><strong>类比</strong>：给项目拍了一张照片，记录了那一刻的所有文件。</p>
+</section>
+<section id="branch分支" class="level4" data-number="16.2.1.2">
+<h4 data-number="16.2.1.2" class="anchored" data-anchor-id="branch分支"><span class="header-section-number">16.2.1.2</span> Branch（分支）</h4>
+<p>独立的开发线，互不影响。</p>
+<p><strong>类比</strong>：你在写论文时，想尝试一个新的思路。你可以复制一份，在新文件上实验。如果不行，随时回到原来的版本。Git 的分支就是这个复制品，但更高效。</p>
+</section>
+<section id="merge合并" class="level4" data-number="16.2.1.3">
+<h4 data-number="16.2.1.3" class="anchored" data-anchor-id="merge合并"><span class="header-section-number">16.2.1.3</span> Merge（合并）</h4>
+<p>把分支的修改整合到一起。</p>
+<p><strong>类比</strong>：你和朋友各自修改了同一个文件的不同部分，现在要把两个人的修改合并成一个完整版本。</p>
+</section>
+<section id="remote远程仓库" class="level4" data-number="16.2.1.4">
+<h4 data-number="16.2.1.4" class="anchored" data-anchor-id="remote远程仓库"><span class="header-section-number">16.2.1.4</span> Remote（远程仓库）</h4>
+<p>存储在云端的代码仓库。</p>
+<p><strong>类比</strong>：把你的项目备份到云端，朋友可以下载，你也可以在其他电脑上访问。</p>
+</section>
+</section>
+<section id="git-数据流向" class="level3" data-number="16.2.2">
+<h3 data-number="16.2.2" class="anchored" data-anchor-id="git-数据流向"><span class="header-section-number">16.2.2</span> Git 数据流向</h3>
+<p>理解 Git 的数据流向，能让你知道代码在哪里、发生了什么。</p>
+<pre class="mermaid"><code>graph LR
+    A[工作区 Working Directory] --&gt;|git add| B[暂存区 Staging Area]
+    B --&gt;|git commit| C[本地仓库 Local Repository]
+    C --&gt;|git push| D[远程仓库 Remote Repository]
+    D --&gt;|git pull/fetch| C
+    C --&gt;|git checkout/merge| A</code></pre>
+<p><strong>工作区</strong>：你实际看到的文件，可以直接编辑</p>
+<p><strong>暂存区</strong>：准备提交的文件，就像购物车</p>
+<p><strong>本地仓库</strong>：提交后的历史记录，存在你的电脑上</p>
+<p><strong>远程仓库</strong>：云端的仓库，用于团队协作</p>
+</section>
+<section id="让-ai-帮你操作" class="level3" data-number="16.2.3">
+<h3 data-number="16.2.3" class="anchored" data-anchor-id="让-ai-帮你操作"><span class="header-section-number">16.2.3</span> 让 AI 帮你操作</h3>
+<p>你不需要记住命令，只需要告诉 AI 你的意图：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>你的需求</th>
+<th>告诉 AI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>撤销对某个文件的修改</td>
+<td>“撤销对 index.js 的所有修改”</td>
+</tr>
+<tr class="even">
+<td>提交当前修改</td>
+<td>“提交当前修改，说明：添加了登录功能”</td>
+</tr>
+<tr class="odd">
+<td>创建新分支</td>
+<td>“创建一个新分支用于开发用户管理功能”</td>
+</tr>
+<tr class="even">
+<td>合并分支</td>
+<td>“把 feature-login 分支合并到 main”</td>
+</tr>
+<tr class="odd">
+<td>回退版本</td>
+<td>“回退到上一个能跑的版本”</td>
+</tr>
+</tbody>
+</table>
+<p>AI 会自动选择合适的命令（reset、revert、checkout 等）。</p>
+</section>
+</section>
+<section id="云端仓库和认证配置" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="云端仓库和认证配置"><span class="header-section-number">16.3</span> 云端仓库和认证配置</h2>
+<section id="选择代码托管平台" class="level3" data-number="16.3.1">
+<h3 data-number="16.3.1" class="anchored" data-anchor-id="选择代码托管平台"><span class="header-section-number">16.3.1</span> 选择代码托管平台</h3>
+<section id="github" class="level4" data-number="16.3.1.1">
+<h4 data-number="16.3.1.1" class="anchored" data-anchor-id="github"><span class="header-section-number">16.3.1.1</span> GitHub</h4>
+<p><strong>优点</strong>： - 全球最大的开源社区 - 功能完善，生态丰富 - 支持免费的私有仓库</p>
+<p><strong>缺点</strong>： - 国内访问速度较慢 - 需要科学上网才能顺畅使用</p>
+<p><strong>适合</strong>：开源项目、国际化团队</p>
+</section>
+<section id="gitee" class="level4" data-number="16.3.1.2">
+<h4 data-number="16.3.1.2" class="anchored" data-anchor-id="gitee"><span class="header-section-number">16.3.1.2</span> Gitee</h4>
+<p><strong>优点</strong>： - 国内访问速度快 - 支持免费的私有仓库 - 中文界面友好</p>
+<p><strong>缺点</strong>： - 生态不如 GitHub 丰富 - 国际化程度较低</p>
+<p><strong>适合</strong>：国内团队、私有项目</p>
+</section>
+<section id="gitlab" class="level4" data-number="16.3.1.3">
+<h4 data-number="16.3.1.3" class="anchored" data-anchor-id="gitlab"><span class="header-section-number">16.3.1.3</span> GitLab</h4>
+<p><strong>优点</strong>： - 功能强大，支持 CI/CD - 可以自建 - 免费版功能完整</p>
+<p><strong>缺点</strong>： - 学习曲线较陡 - 配置相对复杂</p>
+<p><strong>适合</strong>：企业级项目、需要自建</p>
+</section>
+</section>
+<section id="配置-git" class="level3" data-number="16.3.2">
+<h3 data-number="16.3.2" class="anchored" data-anchor-id="配置-git"><span class="header-section-number">16.3.2</span> 配置 Git</h3>
+<p><strong>首次使用需要配置用户信息</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 配置用户名</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.name <span class="st">"你的名字"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 配置邮箱</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.email <span class="st">"your-email@example.com"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看配置</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--list</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>配置 SSH 密钥</strong>（推荐）：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 生成 SSH 密钥</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-t</span> ed25519 <span class="at">-C</span> <span class="st">"your-email@example.com"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 复制公钥</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ~/.ssh/id_ed25519.pub</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 在 GitHub/Gitee 中添加 SSH 密钥</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Settings → SSH and GPG keys → New SSH key</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>配置 HTTPS 认证</strong>（备选）：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 配置凭证存储</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> credential.helper store</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 使用个人访问令牌</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 在 GitHub/Gitee 中生成 Token</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 推送时使用 Token 代替密码</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="创建远程仓库" class="level3" data-number="16.3.3">
+<h3 data-number="16.3.3" class="anchored" data-anchor-id="创建远程仓库"><span class="header-section-number">16.3.3</span> 创建远程仓库</h3>
+<p><strong>方法 1：先创建本地仓库，再关联远程</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 初始化本地仓库</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 添加文件</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 提交</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Initial commit"</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 关联远程仓库</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin git@github.com:username/repo.git</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 推送到远程</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>方法 2：先创建远程仓库，再克隆</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 克隆远程仓库</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone git@github.com:username/repo.git</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 进入项目目录</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> repo</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 开始开发</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="告诉-ai-配置" class="level3" data-number="16.3.4">
+<h3 data-number="16.3.4" class="anchored" data-anchor-id="告诉-ai-配置"><span class="header-section-number">16.3.4</span> 告诉 AI 配置</h3>
+<p><strong>提示词模板</strong>：</p>
+<pre><code>请帮我配置 Git 和远程仓库。
+
+我的信息：
+- 用户名：张三
+- 邮箱：zhangsan@example.com
+- 代码托管平台：GitHub
+- 远程仓库地址：git@github.com:zhangsan/myproject.git
+
+要求：
+1. 配置 Git 用户信息
+2. 生成 SSH 密钥
+3. 关联远程仓库
+4. 推送代码到远程
+5. 提供后续常用命令</code></pre>
+</section>
+</section>
+<section id="协作问题诊断和解决" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="协作问题诊断和解决"><span class="header-section-number">16.4</span> 协作问题诊断和解决</h2>
+<p>在团队协作中，你可能会遇到各种问题。理解问题原因，告诉 AI，AI 会帮你解决。</p>
+<section id="常见问题速查表" class="level3" data-number="16.4.1">
+<h3 data-number="16.4.1" class="anchored" data-anchor-id="常见问题速查表"><span class="header-section-number">16.4.1</span> 常见问题速查表</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 29%">
+<col style="width: 41%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>问题</th>
+<th>原因</th>
+<th>告诉 AI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>推送失败</td>
+<td>远程有新提交</td>
+<td>“先拉取最新代码，解决冲突后再推送”</td>
+</tr>
+<tr class="even">
+<td>文件找不到</td>
+<td>大小写问题</td>
+<td>“统一文件名使用小写”</td>
+</tr>
+<tr class="odd">
+<td>整文件显示修改</td>
+<td>换行符问题</td>
+<td>“配置 Git 处理换行符”</td>
+</tr>
+<tr class="even">
+<td>node_modules 被提交</td>
+<td>未配置 .gitignore</td>
+<td>“从仓库删除并忽略 node_modules”</td>
+</tr>
+<tr class="odd">
+<td>合并冲突</td>
+<td>同一行被修改</td>
+<td>“解决合并冲突，保留双方修改”</td>
+</tr>
+<tr class="even">
+<td>分支丢失</td>
+<td>误删除分支</td>
+<td>“恢复已删除的分支”</td>
+</tr>
+<tr class="odd">
+<td>提交历史混乱</td>
+<td>频繁修改历史</td>
+<td>“整理提交历史，合并重复提交”</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="详细问题分析" class="level3" data-number="16.4.2">
+<h3 data-number="16.4.2" class="anchored" data-anchor-id="详细问题分析"><span class="header-section-number">16.4.2</span> 详细问题分析</h3>
+<section id="问题-1推送失败" class="level4" data-number="16.4.2.1">
+<h4 data-number="16.4.2.1" class="anchored" data-anchor-id="问题-1推送失败"><span class="header-section-number">16.4.2.1</span> 问题 1：推送失败</h4>
+<p><strong>错误信息</strong>：</p>
+<pre><code>Updates were rejected because the tip of your current branch is behind</code></pre>
+<p><strong>原因</strong>：远程仓库有新的提交，你本地没有</p>
+<p><strong>解决方案</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："先拉取最新代码，解决冲突后再推送"</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 方法 1：拉取并合并</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull origin main</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 方法 2：变基（推荐，保持提交历史干净）</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--rebase</span> origin main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="问题-2文件找不到" class="level4" data-number="16.4.2.2">
+<h4 data-number="16.4.2.2" class="anchored" data-anchor-id="问题-2文件找不到"><span class="header-section-number">16.4.2.2</span> 问题 2：文件找不到</h4>
+<p><strong>现象</strong>：Windows 上文件正常，Linux 上找不到</p>
+<p><strong>原因</strong>：文件名大小写不一致（<code>App.js</code> vs <code>app.js</code>）</p>
+<p><strong>解决方案</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："统一文件名使用小写"</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 配置 Git 对大小写敏感</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config core.ignorecase false</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 重命名文件</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> mv App.js app.js</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"rename: 统一文件名为小写"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="问题-3整文件显示修改" class="level4" data-number="16.4.2.3">
+<h4 data-number="16.4.2.3" class="anchored" data-anchor-id="问题-3整文件显示修改"><span class="header-section-number">16.4.2.3</span> 问题 3：整文件显示修改</h4>
+<p><strong>现象</strong>：打开文件，所有行都显示为修改</p>
+<p><strong>原因</strong>：换行符不一致（Windows 使用 CRLF，Linux 使用 LF）</p>
+<p><strong>解决方案</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："配置 Git 处理换行符"</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 配置 Git 自动转换换行符</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> core.autocrlf input  <span class="co"># macOS/Linux</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> core.autocrlf true   <span class="co"># Windows</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 创建 .gitattributes 文件</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"* text=auto"</span> <span class="op">&gt;</span> .gitattributes</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .gitattributes</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"chore: 配置换行符处理"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="问题-4node_modules-被提交" class="level4" data-number="16.4.2.4">
+<h4 data-number="16.4.2.4" class="anchored" data-anchor-id="问题-4node_modules-被提交"><span class="header-section-number">16.4.2.4</span> 问题 4：node_modules 被提交</h4>
+<p><strong>现象</strong>：仓库体积很大，包含 node_modules 目录</p>
+<p><strong>原因</strong>：未配置 .gitignore</p>
+<p><strong>解决方案</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："从仓库删除并忽略 node_modules"</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 创建 .gitignore 文件</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> .gitignore <span class="op">&lt;&lt; EOF</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="st">node_modules/</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="st">.DS_Store</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="st">.env</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="st">*.log</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 从 Git 中删除已提交的 node_modules</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rm <span class="at">-r</span> <span class="at">--cached</span> node_modules</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 提交更改</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .gitignore</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"chore: 添加 .gitignore，忽略 node_modules"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="问题-5合并冲突" class="level4" data-number="16.4.2.5">
+<h4 data-number="16.4.2.5" class="anchored" data-anchor-id="问题-5合并冲突"><span class="header-section-number">16.4.2.5</span> 问题 5：合并冲突</h4>
+<p><strong>错误信息</strong>：</p>
+<pre><code>CONFLICT (content): Merge conflict in src/App.js</code></pre>
+<p><strong>原因</strong>：两个人修改了同一文件的同一行</p>
+<p><strong>解决方案</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："解决合并冲突，保留双方修改"</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看冲突文件</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 打开文件，手动解决冲突</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 冲突标记：</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co"># &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 你的修改</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co"># =======</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 别人的修改</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co"># &gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-xxx</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 解决后，标记为已解决</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add src/App.js</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="co"># 完成合并</span></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="问题-6分支丢失" class="level4" data-number="16.4.2.6">
+<h4 data-number="16.4.2.6" class="anchored" data-anchor-id="问题-6分支丢失"><span class="header-section-number">16.4.2.6</span> 问题 6：分支丢失</h4>
+<p><strong>现象</strong>：不小心删除了分支，想恢复</p>
+<p><strong>解决方案</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："恢复已删除的分支"</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看最近的操作记录</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reflog</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 找到分支删除前的提交 ID（假设是 abc123）</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch recover-branch abc123</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 切换到恢复的分支</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout recover-branch</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="让-ai-诊断问题" class="level3" data-number="16.4.3">
+<h3 data-number="16.4.3" class="anchored" data-anchor-id="让-ai-诊断问题"><span class="header-section-number">16.4.3</span> 让 AI 诊断问题</h3>
+<p><strong>提示词模板</strong>：</p>
+<pre><code>请帮我诊断 Git 问题。
+
+问题描述：
+[描述你遇到的问题，包括错误信息]
+
+当前状态：
+[git status 的输出]
+
+最近操作：
+[你最近执行的 Git 命令]
+
+请提供：
+1. 问题原因分析
+2. 详细的解决方案
+3. 如何避免类似问题</code></pre>
+</section>
+</section>
+<section id="团队工作流最佳实践" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="团队工作流最佳实践"><span class="header-section-number">16.5</span> 团队工作流最佳实践</h2>
+<section id="分支策略" class="level3" data-number="16.5.1">
+<h3 data-number="16.5.1" class="anchored" data-anchor-id="分支策略"><span class="header-section-number">16.5.1</span> 分支策略</h3>
+<section id="主分支mainmaster" class="level4" data-number="16.5.1.1">
+<h4 data-number="16.5.1.1" class="anchored" data-anchor-id="主分支mainmaster"><span class="header-section-number">16.5.1.1</span> 主分支（main/master）</h4>
+<p><strong>用途</strong>：始终可运行的稳定代码</p>
+<p><strong>规则</strong>： - 不允许直接提交到 main - 所有修改必须通过 PR 合并 - main 分支必须随时可以部署</p>
+</section>
+<section id="功能分支feature-xxx" class="level4" data-number="16.5.1.2">
+<h4 data-number="16.5.1.2" class="anchored" data-anchor-id="功能分支feature-xxx"><span class="header-section-number">16.5.1.2</span> 功能分支（feature-xxx）</h4>
+<p><strong>用途</strong>：开发新功能时使用</p>
+<p><strong>命名规范</strong>： - <code>feature/login</code>：登录功能 - <code>feature/user-profile</code>：用户资料 - <code>feature/payment</code>：支付功能</p>
+</section>
+<section id="修复分支fix-xxx-或-hotfix-xxx" class="level4" data-number="16.5.1.3">
+<h4 data-number="16.5.1.3" class="anchored" data-anchor-id="修复分支fix-xxx-或-hotfix-xxx"><span class="header-section-number">16.5.1.3</span> 修复分支（fix-xxx 或 hotfix-xxx）</h4>
+<p><strong>用途</strong>：修复 bug</p>
+<p><strong>命名规范</strong>： - <code>fix/login-timeout</code>：修复登录超时 - <code>hotfix/security-patch</code>：安全补丁</p>
+</section>
+<section id="发布分支release-xxx" class="level4" data-number="16.5.1.4">
+<h4 data-number="16.5.1.4" class="anchored" data-anchor-id="发布分支release-xxx"><span class="header-section-number">16.5.1.4</span> 发布分支（release-xxx）</h4>
+<p><strong>用途</strong>：准备发布版本</p>
+<p><strong>命名规范</strong>： - <code>release/v1.0.0</code>：发布 1.0.0 版本</p>
+</section>
+</section>
+<section id="工作流程" class="level3" data-number="16.5.2">
+<h3 data-number="16.5.2" class="anchored" data-anchor-id="工作流程"><span class="header-section-number">16.5.2</span> 工作流程</h3>
+<section id="标准-git-flow" class="level4" data-number="16.5.2.1">
+<h4 data-number="16.5.2.1" class="anchored" data-anchor-id="标准-git-flow"><span class="header-section-number">16.5.2.1</span> 标准 Git Flow</h4>
+<pre class="mermaid"><code>graph TD
+    A[开始工作] --&gt; B[拉取最新代码]
+    B --&gt; C[创建功能分支]
+    C --&gt; D[开发功能]
+    D --&gt; E[提交修改]
+    E --&gt; F[推送到远程]
+    F --&gt; G[发起 PR]
+    G --&gt; H[代码审查]
+    H --&gt; I{审查通过?}
+    I --&gt;|否| D
+    I --&gt;|是| J[合并到主分支]
+    J --&gt; K[删除功能分支]</code></pre>
+</section>
+<section id="详细步骤" class="level4" data-number="16.5.2.2">
+<h4 data-number="16.5.2.2" class="anchored" data-anchor-id="详细步骤"><span class="header-section-number">16.5.2.2</span> 详细步骤</h4>
+<p><strong>步骤 1：拉取最新代码</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："拉取 main 分支的最新代码"</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout main</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull origin main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 2：创建功能分支</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："创建一个新分支用于开发用户管理功能"</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">-b</span> feature/user-management</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 3：开发功能</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 修改代码...</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："提交当前修改"</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"feat: 添加用户列表功能"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 4：推送到远程</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："推送当前分支到远程"</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin feature/user-management</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 5：发起 PR</strong></p>
+<p>在 GitHub/Gitee 网页上发起 Pull Request，描述你的修改。</p>
+<p><strong>步骤 6：代码审查</strong></p>
+<p>队友（或 AI）审查你的代码，提出修改意见。</p>
+<p><strong>步骤 7：合并到主分支</strong></p>
+<p>审查通过后，合并到 main 分支。</p>
+<p><strong>步骤 8：删除功能分支</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："删除已合并的功能分支"</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 删除远程分支</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="at">--delete</span> feature/user-management</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 删除本地分支</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-d</span> feature/user-management</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="回滚场景" class="level3" data-number="16.5.3">
+<h3 data-number="16.5.3" class="anchored" data-anchor-id="回滚场景"><span class="header-section-number">16.5.3</span> 回滚场景</h3>
+<p>不同的回滚场景，需要不同的命令。告诉 AI 你的情况，AI 会选择合适的方法。</p>
+<section id="场景一改错了还没提交" class="level4" data-number="16.5.3.1">
+<h4 data-number="16.5.3.1" class="anchored" data-anchor-id="场景一改错了还没提交"><span class="header-section-number">16.5.3.1</span> 场景一：改错了，还没提交</h4>
+<p><strong>情况</strong>：你修改了文件，但还没 <code>git add</code></p>
+<p><strong>解决方案</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："撤销对 index.js 的所有修改"</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">--</span> index.js</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 或者（推荐）</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore index.js</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="场景二已提交想回到上一个版本" class="level4" data-number="16.5.3.2">
+<h4 data-number="16.5.3.2" class="anchored" data-anchor-id="场景二已提交想回到上一个版本"><span class="header-section-number">16.5.3.2</span> 场景二：已提交，想回到上一个版本</h4>
+<p><strong>情况</strong>：你已经提交了，但发现有问题</p>
+<p><strong>解决方案</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："回退到上一个能跑的版本"</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 方法 1：软回退（保留修改在暂存区）</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--soft</span> HEAD~1</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 方法 2：混合回退（保留修改在工作区）</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--mixed</span> HEAD~1</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 或</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset HEAD~1</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 方法 3：硬回退（完全删除修改）</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--hard</span> HEAD~1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>注意</strong>：如果已经推送到远程，不要用 <code>reset</code>，要用 <code>revert</code>。</p>
+</section>
+<section id="场景三已推送到远程" class="level4" data-number="16.5.3.3">
+<h4 data-number="16.5.3.3" class="anchored" data-anchor-id="场景三已推送到远程"><span class="header-section-number">16.5.3.3</span> 场景三：已推送到远程</h4>
+<p><strong>情况</strong>：错误的提交已经推送到远程仓库</p>
+<p><strong>解决方案</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 告诉 AI："撤销最近一次提交，但不要删除历史记录"</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 创建一个新提交，撤销之前的修改</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> revert HEAD</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 推送到远程</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>为什么用 revert 而不是 reset</strong>： - <code>reset</code> 会删除历史记录，会影响其他人 - <code>revert</code> 创建新的提交，保持历史记录完整</p>
+</section>
+</section>
+<section id="让-ai-帮你回滚" class="level3" data-number="16.5.4">
+<h3 data-number="16.5.4" class="anchored" data-anchor-id="让-ai-帮你回滚"><span class="header-section-number">16.5.4</span> 让 AI 帮你回滚</h3>
+<p><strong>提示词模板</strong>：</p>
+<pre><code>请帮我回滚代码。
+
+当前情况：
+- 我 [修改了/提交了/推送了] 错误的代码
+- 错误提交的 ID：[提交 ID]
+- 错误提交的说明：[提交信息]
+- 当前分支：[分支名]
+
+我的需求：
+- [保留/不保留] 我的修改
+- [已推送/未推送] 到远程
+
+请提供：
+1. 安全的回滚方案
+2. 详细的命令步骤
+3. 如何避免类似问题</code></pre>
+</section>
+</section>
+<section id="pull-request-工作流" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="pull-request-工作流"><span class="header-section-number">16.6</span> Pull Request 工作流</h2>
+<section id="什么是-pr" class="level3" data-number="16.6.1">
+<h3 data-number="16.6.1" class="anchored" data-anchor-id="什么是-pr"><span class="header-section-number">16.6.1</span> 什么是 PR？</h3>
+<p><strong>PR（Pull Request）</strong> = 请求将分支合并到主分支，并经过代码审查。</p>
+<p><strong>其他称呼</strong>： - GitHub：Pull Request（PR） - GitLab：Merge Request（MR） - Bitbucket：Pull Request（PR）</p>
+</section>
+<section id="为什么用-pr" class="level3" data-number="16.6.2">
+<h3 data-number="16.6.2" class="anchored" data-anchor-id="为什么用-pr"><span class="header-section-number">16.6.2</span> 为什么用 PR？</h3>
+<section id="代码审查" class="level4" data-number="16.6.2.1">
+<h4 data-number="16.6.2.1" class="anchored" data-anchor-id="代码审查"><span class="header-section-number">16.6.2.1</span> 代码审查</h4>
+<ul>
+<li>发现潜在问题（bug、安全漏洞）</li>
+<li>提供改进建议</li>
+<li>确保代码质量</li>
+</ul>
+</section>
+<section id="自动化测试" class="level4" data-number="16.6.2.2">
+<h4 data-number="16.6.2.2" class="anchored" data-anchor-id="自动化测试"><span class="header-section-number">16.6.2.2</span> 自动化测试</h4>
+<ul>
+<li>CI/CD 自动运行测试</li>
+<li>确保所有测试通过</li>
+<li>防止有问题的代码合并</li>
+</ul>
+</section>
+<section id="讨论记录" class="level4" data-number="16.6.2.3">
+<h4 data-number="16.6.2.3" class="anchored" data-anchor-id="讨论记录"><span class="header-section-number">16.6.2.3</span> 讨论记录</h4>
+<ul>
+<li>记录设计决策</li>
+<li>便于后续查阅</li>
+<li>团队知识共享</li>
+</ul>
+</section>
+</section>
+<section id="pr-流程" class="level3" data-number="16.6.3">
+<h3 data-number="16.6.3" class="anchored" data-anchor-id="pr-流程"><span class="header-section-number">16.6.3</span> PR 流程</h3>
+<pre class="mermaid"><code>graph TD
+    A[完成功能开发] --&gt; B[推送分支到远程]
+    B --&gt; C[在平台发起 PR]
+    C --&gt; D[编写 PR 描述]
+    D --&gt; E[自动化测试运行]
+    E --&gt; F{测试通过?}
+    F --&gt;|否| G[修复问题]
+    G --&gt; A
+    F --&gt;|是| H[邀请队友审查]
+    H --&gt; I[讨论和修改]
+    I --&gt; J{审查通过?}
+    J --&gt;|否| I
+    J --&gt;|是| K[合并到主分支]
+    K --&gt; L[删除功能分支]</code></pre>
+</section>
+<section id="编写好的-pr-描述" class="level3" data-number="16.6.4">
+<h3 data-number="16.6.4" class="anchored" data-anchor-id="编写好的-pr-描述"><span class="header-section-number">16.6.4</span> 编写好的 PR 描述</h3>
+<p><strong>模板</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 变更类型</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 新功能 (feat)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> Bug 修复 (fix)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 代码重构 (refactor)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 文档更新 (docs)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 样式调整 (style)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 性能优化 (perf)</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 测试相关 (test)</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## 变更说明</span></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">简要描述你做了什么</span><span class="co">]</span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## 相关 Issue</span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>Closes #<span class="co">[</span><span class="ot">issue编号</span><span class="co">]</span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## 变更内容</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 添加了什么</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 修改了什么</span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 删除了什么</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## 测试情况</span></span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 手动测试</span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 单元测试</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 集成测试</span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> E2E 测试</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## 截图/录屏</span></span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">如果有 UI 变更，提供截图或录屏</span><span class="co">]</span></span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## 检查清单</span></span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 代码遵循项目规范</span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 添加了必要的注释</span>
+<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 更新了相关文档</span>
+<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 没有引入新的警告</span>
+<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 所有测试通过</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="让-ai-帮你写-pr-描述" class="level3" data-number="16.6.5">
+<h3 data-number="16.6.5" class="anchored" data-anchor-id="让-ai-帮你写-pr-描述"><span class="header-section-number">16.6.5</span> 让 AI 帮你写 PR 描述</h3>
+<p><strong>提示词模板</strong>：</p>
+<pre><code>请帮我为这个 Pull Request 写描述。
+
+我的修改：
+- 修改了文件：[文件列表]
+- 主要变更：[简要描述]
+- 相关 Issue：#[issue 编号]
+
+请按照以下格式生成 PR 描述：
+1. 变更类型
+2. 变更说明
+3. 变更内容
+4. 测试情况
+5. 检查清单
+
+注意：描述要简洁明了，便于审查者理解。</code></pre>
+</section>
+</section>
+<section id="提交信息规范" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="提交信息规范"><span class="header-section-number">16.7</span> 提交信息规范</h2>
+<section id="为什么需要规范" class="level3" data-number="16.7.1">
+<h3 data-number="16.7.1" class="anchored" data-anchor-id="为什么需要规范"><span class="header-section-number">16.7.1</span> 为什么需要规范？</h3>
+<p><strong>便于查阅</strong>： - 快速了解每个提交的目的 - 便于搜索历史记录 - 方便生成 CHANGELOG</p>
+<p><strong>自动化</strong>： - 自动生成发布说明 - 自动化版本号管理 - CI/CD 触发特定流程</p>
+</section>
+<section id="conventional-commits-规范" class="level3" data-number="16.7.2">
+<h3 data-number="16.7.2" class="anchored" data-anchor-id="conventional-commits-规范"><span class="header-section-number">16.7.2</span> Conventional Commits 规范</h3>
+<p><strong>格式</strong>：</p>
+<pre><code>&lt;类型&gt;(&lt;范围&gt;): &lt;主题&gt;
+
+&lt;详细描述&gt;
+
+&lt;脚注&gt;</code></pre>
+<section id="类型type" class="level4" data-number="16.7.2.1">
+<h4 data-number="16.7.2.1" class="anchored" data-anchor-id="类型type"><span class="header-section-number">16.7.2.1</span> 类型（Type）</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>feat</code></td>
+<td>新功能</td>
+<td><code>feat: 添加用户登录功能</code></td>
+</tr>
+<tr class="even">
+<td><code>fix</code></td>
+<td>Bug 修复</td>
+<td><code>fix: 修复登录接口超时问题</code></td>
+</tr>
+<tr class="odd">
+<td><code>docs</code></td>
+<td>文档更新</td>
+<td><code>docs: 更新 API 文档</code></td>
+</tr>
+<tr class="even">
+<td><code>style</code></td>
+<td>代码格式调整</td>
+<td><code>style: 统一代码缩进</code></td>
+</tr>
+<tr class="odd">
+<td><code>refactor</code></td>
+<td>代码重构</td>
+<td><code>refactor: 重构用户模块</code></td>
+</tr>
+<tr class="even">
+<td><code>perf</code></td>
+<td>性能优化</td>
+<td><code>perf: 优化数据库查询</code></td>
+</tr>
+<tr class="odd">
+<td><code>test</code></td>
+<td>测试相关</td>
+<td><code>test: 添加单元测试</code></td>
+</tr>
+<tr class="even">
+<td><code>chore</code></td>
+<td>构建过程或辅助工具的变动</td>
+<td><code>chore: 更新依赖版本</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="范围scope" class="level4" data-number="16.7.2.2">
+<h4 data-number="16.7.2.2" class="anchored" data-anchor-id="范围scope"><span class="header-section-number">16.7.2.2</span> 范围（Scope）</h4>
+<p>说明影响的模块或组件。</p>
+<p><strong>示例</strong>： - <code>feat(auth): 添加 JWT 认证</code> - <code>fix(ui): 修复按钮样式问题</code> - <code>perf(api): 优化响应时间</code></p>
+</section>
+<section id="主题subject" class="level4" data-number="16.7.2.3">
+<h4 data-number="16.7.2.3" class="anchored" data-anchor-id="主题subject"><span class="header-section-number">16.7.2.3</span> 主题（Subject）</h4>
+<p>简短描述，不超过 50 个字符，使用祈使句。</p>
+<p><strong>示例</strong>： - ✅ <code>feat: 添加用户登录功能</code> - ✅ <code>fix: 修复登录接口超时问题</code> - ❌ <code>feat: 添加了用户登录功能</code>（多了”了”） - ❌ <code>feat: 新增用户登录功能</code>（用”新增”而不是”添加”）</p>
+</section>
+<section id="详细描述body" class="level4" data-number="16.7.2.4">
+<h4 data-number="16.7.2.4" class="anchored" data-anchor-id="详细描述body"><span class="header-section-number">16.7.2.4</span> 详细描述（Body）</h4>
+<p>多行文本，详细描述变更内容。</p>
+<p><strong>示例</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>feat(auth): 添加 JWT 认证</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>实现了基于 JWT 的用户认证功能：</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>添加登录接口</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>生成和验证 JWT token</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>添加 token 刷新机制</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>实现 token 过期处理</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="脚注footer" class="level4" data-number="16.7.2.5">
+<h4 data-number="16.7.2.5" class="anchored" data-anchor-id="脚注footer"><span class="header-section-number">16.7.2.5</span> 脚注（Footer）</h4>
+<p>关联 Issue、 breaking changes 等。</p>
+<p><strong>示例</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>Closes #123</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>BREAKING CHANGE: 重命名了登录接口参数，需要更新客户端代码</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="示例" class="level3" data-number="16.7.3">
+<h3 data-number="16.7.3" class="anchored" data-anchor-id="示例"><span class="header-section-number">16.7.3</span> 示例</h3>
+<p><strong>好的提交信息</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>feat(auth): 添加 JWT 认证功能</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>实现了基于 JWT 的用户认证：</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>登录接口返回 JWT token</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>验证中间件保护受控路由</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Token 刷新机制</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Token 过期自动登出</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>Closes #42</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>差的提交信息</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>update</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>或者</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>fix bug</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="让-ai-生成提交信息" class="level3" data-number="16.7.4">
+<h3 data-number="16.7.4" class="anchored" data-anchor-id="让-ai-生成提交信息"><span class="header-section-number">16.7.4</span> 让 AI 生成提交信息</h3>
+<p><strong>提示词模板</strong>：</p>
+<pre><code>请帮我生成符合 Conventional Commits 规范的提交信息。
+
+我的修改：
+- 修改的文件：[文件列表]
+- 主要变更：[简要描述]
+- 相关 Issue：#[issue 编号]
+
+请生成规范的提交信息，包括：
+1. 类型
+2. 范围（如果适用）
+3. 主题
+4. 详细描述
+5. 脚注（如果适用）</code></pre>
+</section>
+</section>
+<section id="日常开发节奏" class="level2" data-number="16.8">
+<h2 data-number="16.8" class="anchored" data-anchor-id="日常开发节奏"><span class="header-section-number">16.8</span> 日常开发节奏</h2>
+<section id="标准工作流" class="level3" data-number="16.8.1">
+<h3 data-number="16.8.1" class="anchored" data-anchor-id="标准工作流"><span class="header-section-number">16.8.1</span> 标准工作流</h3>
+<pre class="mermaid"><code>graph TD
+    A[开始工作] --&gt; B[拉取最新代码]
+    B --&gt; C[创建功能分支]
+    C --&gt; D[开发功能]
+    D --&gt; E[提交修改]
+    E --&gt; F[推送到远程]
+    F --&gt; G[发起 PR]
+    G --&gt; H[代码审查]
+    H --&gt; I{审查通过?}
+    I --&gt;|否| D
+    I --&gt;|是| J[合并到主分支]
+    J --&gt; K[删除功能分支]
+    K --&gt; A</code></pre>
+</section>
+<section id="每日开发检查清单" class="level3" data-number="16.8.2">
+<h3 data-number="16.8.2" class="anchored" data-anchor-id="每日开发检查清单"><span class="header-section-number">16.8.2</span> 每日开发检查清单</h3>
+<p><strong>开始工作前</strong>： - [ ] 拉取 main 分支最新代码 - [ ] 切换到 main 分支 - [ ] 创建新的功能分支</p>
+<p><strong>开发过程中</strong>： - [ ] 小步提交，频繁提交 - [ ] 使用规范的提交信息 - [ ] 及时推送到远程</p>
+<p><strong>完成功能后</strong>： - [ ] 推送分支到远程 - [ ] 发起 Pull Request - [ ] 填写 PR 描述 - [ ] 邀请队友审查</p>
+<p><strong>合并后</strong>： - [ ] 删除已合并的分支 - [ ] 更新本地 main 分支 - [ ] 开始下一个任务</p>
+</section>
+<section id="告诉-ai-你的工作流程" class="level3" data-number="16.8.3">
+<h3 data-number="16.8.3" class="anchored" data-anchor-id="告诉-ai-你的工作流程"><span class="header-section-number">16.8.3</span> 告诉 AI 你的工作流程</h3>
+<p><strong>提示词模板</strong>：</p>
+<pre><code>请帮我设置标准的工作流程。
+
+我的信息：
+- 主分支：main
+- 功能分支命名：feature-xxx
+- 代码托管平台：GitHub
+
+请提供：
+1. 标准的工作流程步骤
+2. 每个步骤对应的 Git 命令
+3. 常用快捷命令
+4. 遇到问题时的解决方法</code></pre>
+</section>
+</section>
+<section id="让-ai-成为你的-git-助手" class="level2" data-number="16.9">
+<h2 data-number="16.9" class="anchored" data-anchor-id="让-ai-成为你的-git-助手"><span class="header-section-number">16.9</span> 让 AI 成为你的 Git 助手</h2>
+<p>在 AI 编程时代，你不需要记住每一个 Git 命令。你需要做的是：</p>
+<section id="理解核心概念" class="level3" data-number="16.9.1">
+<h3 data-number="16.9.1" class="anchored" data-anchor-id="理解核心概念"><span class="header-section-number">16.9.1</span> 1. 理解核心概念</h3>
+<p>理解这些概念，能让你在出问题时有正确的直觉： - Commit：提交是什么 - Branch：分支怎么用 - Merge：合并的原理 - Remote：远程仓库的作用</p>
+</section>
+<section id="描述你的意图" class="level3" data-number="16.9.2">
+<h3 data-number="16.9.2" class="anchored" data-anchor-id="描述你的意图"><span class="header-section-number">16.9.2</span> 2. 描述你的意图</h3>
+<p>告诉 AI 你想做什么，而不是怎么做：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>❌ 错误的说法</th>
+<th>✅ 正确的说法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“用 git reset –hard HEAD~1 回退”</td>
+<td>“回退到上一个能跑的版本”</td>
+</tr>
+<tr class="even">
+<td>“执行 git pull –rebase”</td>
+<td>“拉取最新代码并解决冲突”</td>
+</tr>
+<tr class="odd">
+<td>“删除本地分支 feature-xxx”</td>
+<td>“删除已合并的功能分支”</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="让-ai-选择最佳方案" class="level3" data-number="16.9.3">
+<h3 data-number="16.9.3" class="anchored" data-anchor-id="让-ai-选择最佳方案"><span class="header-section-number">16.9.3</span> 3. 让 AI 选择最佳方案</h3>
+<p>Git 有很多命令可以达到同样的目的，让 AI 选择最适合你的场景：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>你的情况</th>
+<th>AI 可能的命令</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>改错了，没提交</td>
+<td><code>git restore</code></td>
+</tr>
+<tr class="even">
+<td>改错了，已提交</td>
+<td><code>git reset --soft</code></td>
+</tr>
+<tr class="odd">
+<td>改错了，已推送</td>
+<td><code>git revert</code></td>
+</tr>
+<tr class="even">
+<td>想看历史记录</td>
+<td><code>git log</code></td>
+</tr>
+<tr class="odd">
+<td>想看分支图</td>
+<td><code>git log --graph</code></td>
+</tr>
+<tr class="even">
+<td>想看某个文件的变更</td>
+<td><code>git log --follow filename</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="让-ai-解释命令" class="level3" data-number="16.9.4">
+<h3 data-number="16.9.4" class="anchored" data-anchor-id="让-ai-解释命令"><span class="header-section-number">16.9.4</span> 4. 让 AI 解释命令</h3>
+<p>如果 AI 给了你不熟悉的命令，可以问它：</p>
+<pre><code>请解释 git reset --hard 的作用和风险</code></pre>
+<p>AI 会告诉你： - 这个命令做什么 - 有什么风险 - 是否适合你的情况</p>
+</section>
+</section>
+<section id="总结" class="level2" data-number="16.10">
+<h2 data-number="16.10" class="anchored" data-anchor-id="总结"><span class="header-section-number">16.10</span> 总结</h2>
+<p>在 AI 编程时代：</p>
+<p>✅ <strong>你需要理解</strong>： - Git 的核心概念 - 代码在哪里、发生了什么 - 不同操作的影响</p>
+<p>❌ <strong>你不需要记住</strong>： - 每一个 Git 命令 - 所有命令的参数 - 复杂的操作流程</p>
+<p>✅ <strong>让 AI 帮你</strong>： - 选择合适的命令 - 执行复杂的操作 - 解决遇到的问题 - 解释不熟悉的命令</p>
+<p><strong>记住</strong>： &gt; “告诉 AI 你的意图，它会执行相应的 Git 操作。你只需要理解概念，不需要死记命令。”</p>
+<p>Git 是团队协作的基础，但不要被命令吓倒。理解核心概念，让 AI 帮你处理细节，你就能专注于更重要的事情：写出好的代码。</p>
+<hr>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter14.html" class="pagination-link" aria-label="Localhost 和公网访问">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Localhost 和公网访问</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter16.html" class="pagination-link" aria-label="无服务器部署和CI/CD自动化">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

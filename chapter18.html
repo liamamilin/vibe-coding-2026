@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>19&nbsp; 云服务器运维和项目部署 – VibeCoding</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter19.html" rel="next">
+<link href="./chapter17.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter18.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">云服务器运维和项目部署</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">VibeCoding</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">前言</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">从搬一块砖到造一栋房</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">从需求到 Prompt：让 AI 听懂你的话</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">从代码到产品：迭代与优化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">实战：从 0 到 1 开发个人工具</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">环境搭建和代码运行基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">开发工具和 AI 调教指南</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">产品思维与文档驱动</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">项目开发基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">界面(UI)和交互(UX)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">数据持久化和数据库</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">后端API开发</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">安全与用户认证</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">测试框架</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Localhost 和公网访问</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作<img src="images/clipboard-3653818563.png" class="img-fluid" width="350"></span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">云服务器运维和项目部署</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Seo, 分享 和数据统计</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">用户反馈和产品迭代</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">实践</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#序言" id="toc-序言" class="nav-link active" data-scroll-target="#序言"><span class="header-section-number">19.1</span> 序言</a></li>
+  <li><a href="#vps-选购指南" id="toc-vps-选购指南" class="nav-link" data-scroll-target="#vps-选购指南"><span class="header-section-number">19.2</span> VPS 选购指南</a>
+  <ul class="collapse">
+  <li><a href="#主流云厂商对比" id="toc-主流云厂商对比" class="nav-link" data-scroll-target="#主流云厂商对比"><span class="header-section-number">19.2.1</span> 主流云厂商对比</a></li>
+  <li><a href="#配置选择建议" id="toc-配置选择建议" class="nav-link" data-scroll-target="#配置选择建议"><span class="header-section-number">19.2.2</span> 配置选择建议</a></li>
+  <li><a href="#机房位置选择" id="toc-机房位置选择" class="nav-link" data-scroll-target="#机房位置选择"><span class="header-section-number">19.2.3</span> 机房位置选择</a></li>
+  <li><a href="#操作系统选择" id="toc-操作系统选择" class="nav-link" data-scroll-target="#操作系统选择"><span class="header-section-number">19.2.4</span> 操作系统选择</a></li>
+  <li><a href="#购买注意事项" id="toc-购买注意事项" class="nav-link" data-scroll-target="#购买注意事项"><span class="header-section-number">19.2.5</span> 购买注意事项</a></li>
+  </ul></li>
+  <li><a href="#vps-初始化和安全配置" id="toc-vps-初始化和安全配置" class="nav-link" data-scroll-target="#vps-初始化和安全配置"><span class="header-section-number">19.3</span> VPS 初始化和安全配置</a>
+  <ul class="collapse">
+  <li><a href="#ssh-连接与密钥配置" id="toc-ssh-连接与密钥配置" class="nav-link" data-scroll-target="#ssh-连接与密钥配置"><span class="header-section-number">19.3.1</span> SSH 连接与密钥配置</a></li>
+  <li><a href="#安全组防火墙设置" id="toc-安全组防火墙设置" class="nav-link" data-scroll-target="#安全组防火墙设置"><span class="header-section-number">19.3.2</span> 安全组/防火墙设置</a></li>
+  <li><a href="#panel-面板安装与初始化" id="toc-panel-面板安装与初始化" class="nav-link" data-scroll-target="#panel-面板安装与初始化"><span class="header-section-number">19.3.3</span> 1Panel 面板安装与初始化</a></li>
+  <li><a href="#服务器安全加固" id="toc-服务器安全加固" class="nav-link" data-scroll-target="#服务器安全加固"><span class="header-section-number">19.3.4</span> 服务器安全加固</a></li>
+  <li><a href="#日常维护与安全常识" id="toc-日常维护与安全常识" class="nav-link" data-scroll-target="#日常维护与安全常识"><span class="header-section-number">19.3.5</span> 日常维护与安全常识</a></li>
+  </ul></li>
+  <li><a href="#应用商店和-docker-基础" id="toc-应用商店和-docker-基础" class="nav-link" data-scroll-target="#应用商店和-docker-基础"><span class="header-section-number">19.4</span> 应用商店和 Docker 基础</a>
+  <ul class="collapse">
+  <li><a href="#docker-核心概念" id="toc-docker-核心概念" class="nav-link" data-scroll-target="#docker-核心概念"><span class="header-section-number">19.4.1</span> Docker 核心概念</a></li>
+  <li><a href="#panel-应用商店" id="toc-panel-应用商店" class="nav-link" data-scroll-target="#panel-应用商店"><span class="header-section-number">19.4.2</span> 1Panel 应用商店</a></li>
+  <li><a href="#容器管理" id="toc-容器管理" class="nav-link" data-scroll-target="#容器管理"><span class="header-section-number">19.4.3</span> 容器管理</a></li>
+  <li><a href="#数据持久化" id="toc-数据持久化" class="nav-link" data-scroll-target="#数据持久化"><span class="header-section-number">19.4.4</span> 数据持久化</a></li>
+  <li><a href="#网络基础" id="toc-网络基础" class="nav-link" data-scroll-target="#网络基础"><span class="header-section-number">19.4.5</span> 网络基础</a></li>
+  </ul></li>
+  <li><a href="#部署-next.js-应用" id="toc-部署-next.js-应用" class="nav-link" data-scroll-target="#部署-next.js-应用"><span class="header-section-number">19.5</span> 部署 Next.js 应用</a>
+  <ul class="collapse">
+  <li><a href="#创建-node.js-运行环境" id="toc-创建-node.js-运行环境" class="nav-link" data-scroll-target="#创建-node.js-运行环境"><span class="header-section-number">19.5.1</span> 创建 Node.js 运行环境</a></li>
+  <li><a href="#配置环境变量" id="toc-配置环境变量" class="nav-link" data-scroll-target="#配置环境变量"><span class="header-section-number">19.5.2</span> 配置环境变量</a></li>
+  <li><a href="#连接数据库" id="toc-连接数据库" class="nav-link" data-scroll-target="#连接数据库"><span class="header-section-number">19.5.3</span> 连接数据库</a></li>
+  <li><a href="#构建与启动配置" id="toc-构建与启动配置" class="nav-link" data-scroll-target="#构建与启动配置"><span class="header-section-number">19.5.4</span> 构建与启动配置</a></li>
+  <li><a href="#端口映射与反向代理" id="toc-端口映射与反向代理" class="nav-link" data-scroll-target="#端口映射与反向代理"><span class="header-section-number">19.5.5</span> 端口映射与反向代理</a></li>
+  </ul></li>
+  <li><a href="#部署静态网站" id="toc-部署静态网站" class="nav-link" data-scroll-target="#部署静态网站"><span class="header-section-number">19.6</span> 部署静态网站</a>
+  <ul class="collapse">
+  <li><a href="#nginx-静态站点配置" id="toc-nginx-静态站点配置" class="nav-link" data-scroll-target="#nginx-静态站点配置"><span class="header-section-number">19.6.1</span> Nginx 静态站点配置</a></li>
+  <li><a href="#上传静态文件" id="toc-上传静态文件" class="nav-link" data-scroll-target="#上传静态文件"><span class="header-section-number">19.6.2</span> 上传静态文件</a></li>
+  <li><a href="#缓存策略设置" id="toc-缓存策略设置" class="nav-link" data-scroll-target="#缓存策略设置"><span class="header-section-number">19.6.3</span> 缓存策略设置</a></li>
+  <li><a href="#页面与路由配置" id="toc-页面与路由配置" class="nav-link" data-scroll-target="#页面与路由配置"><span class="header-section-number">19.6.4</span> 404 页面与路由配置</a></li>
+  <li><a href="#性能优化建议" id="toc-性能优化建议" class="nav-link" data-scroll-target="#性能优化建议"><span class="header-section-number">19.6.5</span> 性能优化建议</a></li>
+  </ul></li>
+  <li><a href="#部署前后端分离应用" id="toc-部署前后端分离应用" class="nav-link" data-scroll-target="#部署前后端分离应用"><span class="header-section-number">19.7</span> 部署前后端分离应用</a>
+  <ul class="collapse">
+  <li><a href="#多容器编排" id="toc-多容器编排" class="nav-link" data-scroll-target="#多容器编排"><span class="header-section-number">19.7.1</span> 多容器编排</a></li>
+  <li><a href="#服务间通信与网络配置" id="toc-服务间通信与网络配置" class="nav-link" data-scroll-target="#服务间通信与网络配置"><span class="header-section-number">19.7.2</span> 服务间通信与网络配置</a></li>
+  <li><a href="#反向代理与路由转发" id="toc-反向代理与路由转发" class="nav-link" data-scroll-target="#反向代理与路由转发"><span class="header-section-number">19.7.3</span> 反向代理与路由转发</a></li>
+  <li><a href="#环境变量与配置管理" id="toc-环境变量与配置管理" class="nav-link" data-scroll-target="#环境变量与配置管理"><span class="header-section-number">19.7.4</span> 环境变量与配置管理</a></li>
+  <li><a href="#数据备份与迁移" id="toc-数据备份与迁移" class="nav-link" data-scroll-target="#数据备份与迁移"><span class="header-section-number">19.7.5</span> 数据备份与迁移</a></li>
+  </ul></li>
+  <li><a href="#配置域名和证书" id="toc-配置域名和证书" class="nav-link" data-scroll-target="#配置域名和证书"><span class="header-section-number">19.8</span> 配置域名和证书</a>
+  <ul class="collapse">
+  <li><a href="#dns-解析配置" id="toc-dns-解析配置" class="nav-link" data-scroll-target="#dns-解析配置"><span class="header-section-number">19.8.1</span> DNS 解析配置</a></li>
+  <li><a href="#panel-申请-ssl-证书" id="toc-panel-申请-ssl-证书" class="nav-link" data-scroll-target="#panel-申请-ssl-证书"><span class="header-section-number">19.8.2</span> 1Panel 申请 SSL 证书</a></li>
+  <li><a href="#https-强制跳转配置" id="toc-https-强制跳转配置" class="nav-link" data-scroll-target="#https-强制跳转配置"><span class="header-section-number">19.8.3</span> HTTPS 强制跳转配置</a></li>
+  <li><a href="#证书自动续期" id="toc-证书自动续期" class="nav-link" data-scroll-target="#证书自动续期"><span class="header-section-number">19.8.4</span> 证书自动续期</a></li>
+  <li><a href="#多域名泛域名证书" id="toc-多域名泛域名证书" class="nav-link" data-scroll-target="#多域名泛域名证书"><span class="header-section-number">19.8.5</span> 多域名/泛域名证书</a></li>
+  </ul></li>
+  <li><a href="#其他应用工具" id="toc-其他应用工具" class="nav-link" data-scroll-target="#其他应用工具"><span class="header-section-number">19.9</span> 其他应用工具</a>
+  <ul class="collapse">
+  <li><a href="#网站分析umami-统计" id="toc-网站分析umami-统计" class="nav-link" data-scroll-target="#网站分析umami-统计"><span class="header-section-number">19.9.1</span> 网站分析：Umami 统计</a></li>
+  <li><a href="#自动化工作流n8n" id="toc-自动化工作流n8n" class="nav-link" data-scroll-target="#自动化工作流n8n"><span class="header-section-number">19.9.2</span> 自动化工作流：n8n</a></li>
+  <li><a href="#个人知识库outlinenotion-替代" id="toc-个人知识库outlinenotion-替代" class="nav-link" data-scroll-target="#个人知识库outlinenotion-替代"><span class="header-section-number">19.9.3</span> 个人知识库：Outline、Notion 替代</a></li>
+  <li><a href="#文件存储nextcloudalist" id="toc-文件存储nextcloudalist" class="nav-link" data-scroll-target="#文件存储nextcloudalist"><span class="header-section-number">19.9.4</span> 文件存储：Nextcloud、Alist</a></li>
+  <li><a href="#监控告警uptime-kuma" id="toc-监控告警uptime-kuma" class="nav-link" data-scroll-target="#监控告警uptime-kuma"><span class="header-section-number">19.9.5</span> 监控告警：Uptime Kuma</a></li>
+  <li><a href="#总结" id="toc-总结" class="nav-link" data-scroll-target="#总结"><span class="header-section-number">19.9.6</span> 总结</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">云服务器运维和项目部署</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="images/clipboard-1159109238.png" class="img-fluid" width="350"></p>
+<section id="序言" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="序言"><span class="header-section-number">19.1</span> 序言</h2>
+<p>假如你囊中不羞涩，真的去买了一台服务器；或者你发现某云厂商的福利活动，可以领取试用机。</p>
+<p>在选择服务器地区时，老师傅建议最好选择 <strong>中国香港</strong> 或海外节点。 原因很简单：国内大陆节点的服务器绑域名必须备案，而香港节点<strong>免备案</strong>，能让你省去数周的等待时间，即买即用。</p>
+<p>总之，你获得了一个公网 IP、用户名（通常是 <code>root</code>）和密码。 你发现服务器不像 Windows 那样有远程桌面，只能通过<strong>终端 (Terminal)</strong> 操作。你学会了使用 SSH 命令连接服务器： <code>ssh root@1.2.3.4</code></p>
+<hr>
+</section>
+<section id="vps-选购指南" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="vps-选购指南"><span class="header-section-number">19.2</span> VPS 选购指南</h2>
+<p>老师傅说：“工欲善其事，必先利其器。选对了服务器，后面就省心很多。”</p>
+<section id="主流云厂商对比" class="level3" data-number="19.2.1">
+<h3 data-number="19.2.1" class="anchored" data-anchor-id="主流云厂商对比"><span class="header-section-number">19.2.1</span> 主流云厂商对比</h3>
+<p>老师傅给你列了几个主流的云厂商，帮你快速了解：</p>
+<p><strong>国内厂商：</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>厂商</th>
+<th>优点</th>
+<th>缺点</th>
+<th>适合场景</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>阿里云</strong></td>
+<td>国内最大，服务稳定，文档完善</td>
+<td>价格较高，海外节点少</td>
+<td>面向国内用户</td>
+</tr>
+<tr class="even">
+<td><strong>腾讯云</strong></td>
+<td>腾讯生态集成好，微信开发方便</td>
+<td>价格较高</td>
+<td>面向国内用户</td>
+</tr>
+<tr class="odd">
+<td><strong>华为云</strong></td>
+<td>企业级服务，安全性高</td>
+<td>学习成本高</td>
+<td>企业级应用</td>
+</tr>
+<tr class="even">
+<td><strong>百度云</strong></td>
+<td>AI 服务集成好</td>
+<td>市场份额小</td>
+<td>AI 相关项目</td>
+</tr>
+</tbody>
+</table>
+<p><strong>海外厂商：</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>厂商</th>
+<th>优点</th>
+<th>缺点</th>
+<th>适合场景</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>AWS</strong></td>
+<td>全球最大，服务最全</td>
+<td>学习曲线陡峭</td>
+<td>大型企业</td>
+</tr>
+<tr class="even">
+<td><strong>DigitalOcean</strong></td>
+<td>价格便宜，界面友好</td>
+<td>国内访问慢</td>
+<td>个人项目</td>
+</tr>
+<tr class="odd">
+<td><strong>Vultr</strong></td>
+<td>价格便宜，按小时计费</td>
+<td>国内访问慢</td>
+<td>个人项目</td>
+</tr>
+<tr class="even">
+<td><strong>Linode</strong></td>
+<td>性价比高，文档好</td>
+<td>国内访问慢</td>
+<td>中小项目</td>
+</tr>
+<tr class="odd">
+<td><strong>BandwagonHost</strong></td>
+<td>价格极便宜，速度快</td>
+<td>节点少</td>
+<td>个人项目</td>
+</tr>
+</tbody>
+</table>
+<p>老师傅说：“如果你是个人项目，推荐 DigitalOcean 或 Vultr，价格便宜，操作简单。”</p>
+</section>
+<section id="配置选择建议" class="level3" data-number="19.2.2">
+<h3 data-number="19.2.2" class="anchored" data-anchor-id="配置选择建议"><span class="header-section-number">19.2.2</span> 配置选择建议</h3>
+<p>老师傅给你整理了配置选择的参考指南：</p>
+<p><strong>CPU（处理器）</strong></p>
+<ul>
+<li><strong>1 核</strong>：适合静态网站、小工具</li>
+<li><strong>2 核</strong>：适合中小型应用、博客</li>
+<li><strong>4 核及以上</strong>：适合高并发应用、大数据处理</li>
+</ul>
+<p><strong>内存（RAM）</strong></p>
+<ul>
+<li><strong>512MB - 1GB</strong>：适合静态网站、简单应用</li>
+<li><strong>2GB</strong>：适合 Next.js 应用、小型数据库</li>
+<li><strong>4GB</strong>：适合中型应用、数据库</li>
+<li><strong>8GB+</strong>：适合大型应用、高并发</li>
+</ul>
+<p><strong>硬盘（存储）</strong></p>
+<ul>
+<li><strong>25GB</strong>：适合静态网站、小应用</li>
+<li><strong>50GB</strong>：适合一般应用</li>
+<li><strong>100GB+</strong>：适合需要大量存储的应用（如文件存储）</li>
+</ul>
+<p><strong>带宽（流量）</strong></p>
+<ul>
+<li><strong>1TB 流量</strong>：适合个人项目、小流量网站</li>
+<li><strong>2TB 流量</strong>：适合中型网站</li>
+<li><strong>5TB+</strong>：适合高流量网站</li>
+</ul>
+<p>老师傅说：“个人项目推荐 1 核 2GB，25GB 硬盘，1TB 流量，够用了。”</p>
+</section>
+<section id="机房位置选择" class="level3" data-number="19.2.3">
+<h3 data-number="19.2.3" class="anchored" data-anchor-id="机房位置选择"><span class="header-section-number">19.2.3</span> 机房位置选择</h3>
+<p>老师傅说：“机房位置决定了访问速度，很重要。”</p>
+<p><strong>选择原则：</strong></p>
+<ul>
+<li><strong>面向国内用户</strong>：选择中国香港、新加坡、日本</li>
+<li><strong>面向海外用户</strong>：选择美国、欧洲</li>
+<li><strong>面向全球用户</strong>：选择多个机房，使用 CDN</li>
+</ul>
+<p><strong>常见机房对比：</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>机房位置</th>
+<th>国内访问速度</th>
+<th>海外访问速度</th>
+<th>价格</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>中国香港</td>
+<td>很快</td>
+<td>快</td>
+<td>较高</td>
+</tr>
+<tr class="even">
+<td>新加坡</td>
+<td>快</td>
+<td>快</td>
+<td>中等</td>
+</tr>
+<tr class="odd">
+<td>日本</td>
+<td>快</td>
+<td>快</td>
+<td>中等</td>
+</tr>
+<tr class="even">
+<td>美国西海岸</td>
+<td>慢</td>
+<td>很快</td>
+<td>便宜</td>
+</tr>
+<tr class="odd">
+<td>美国东海岸</td>
+<td>很慢</td>
+<td>快</td>
+<td>便宜</td>
+</tr>
+<tr class="even">
+<td>欧洲</td>
+<td>很慢</td>
+<td>很快</td>
+<td>便宜</td>
+</tr>
+</tbody>
+</table>
+<p>老师傅说：“如果你主要面向国内用户，选中国香港或新加坡最合适。”</p>
+</section>
+<section id="操作系统选择" class="level3" data-number="19.2.4">
+<h3 data-number="19.2.4" class="anchored" data-anchor-id="操作系统选择"><span class="header-section-number">19.2.4</span> 操作系统选择</h3>
+<p>老师傅给你分析了三个主流的 Linux 发行版：</p>
+<p><strong>Ubuntu</strong></p>
+<ul>
+<li><strong>优点</strong>：社区活跃，文档丰富，软件包多</li>
+<li><strong>缺点</strong>：更新频繁，可能不太稳定</li>
+<li><strong>适合</strong>：新手、个人项目</li>
+<li><strong>推荐版本</strong>：Ubuntu 22.04 LTS</li>
+</ul>
+<p><strong>Debian</strong></p>
+<ul>
+<li><strong>优点</strong>：稳定、安全、轻量</li>
+<li><strong>缺点</strong>：软件包相对旧</li>
+<li><strong>适合</strong>：生产环境、服务器</li>
+<li><strong>推荐版本</strong>：Debian 12</li>
+</ul>
+<p><strong>CentOS</strong></p>
+<ul>
+<li><strong>优点</strong>：企业级稳定性，国内常用</li>
+<li><strong>缺点</strong>：社区支持一般，软件包旧</li>
+<li><strong>适合</strong>：企业级应用</li>
+<li><strong>注意</strong>：CentOS 7 已停止维护，推荐使用 Rocky Linux 或 AlmaLinux</li>
+</ul>
+<p>老师傅说：“新手推荐 Ubuntu 22.04 LTS，友好且稳定。”</p>
+</section>
+<section id="购买注意事项" class="level3" data-number="19.2.5">
+<h3 data-number="19.2.5" class="anchored" data-anchor-id="购买注意事项"><span class="header-section-number">19.2.5</span> 购买注意事项</h3>
+<p>老师傅提醒你几个购买时要注意的点：</p>
+<p><strong>1. 新用户优惠</strong></p>
+<p>很多云厂商都有新用户优惠：</p>
+<ul>
+<li><strong>DigitalOcean</strong>：新用户赠送 $100 信用额度</li>
+<li><strong>Vultr</strong>：新用户赠送 $100 信用额度</li>
+<li><strong>阿里云</strong>：新用户享受 3 个月免费试用</li>
+<li><strong>腾讯云</strong>：新用户享受 3 个月免费试用</li>
+</ul>
+<p>老师傅说：“善用新用户优惠，可以省不少钱。”</p>
+<p><strong>2. 计费方式</strong></p>
+<ul>
+<li><strong>按月计费</strong>：灵活，随时可以取消</li>
+<li><strong>按年计费</strong>：通常有折扣（10-20%）</li>
+<li><strong>按小时计费</strong>：适合临时测试</li>
+</ul>
+<p>老师傅说：“个人项目推荐按月计费，灵活。”</p>
+<p><strong>3. 流量限制</strong></p>
+<ul>
+<li><strong>流量限制</strong>：大部分 VPS 都有流量限制（如 1TB/月）</li>
+<li><strong>超出费用</strong>：超出后按流量计费（通常 $0.01/GB）</li>
+<li><strong>流量监控</strong>：定期查看流量使用情况</li>
+</ul>
+<p>老师傅说：“选一个流量够用的套餐，避免超出费用。”</p>
+<p><strong>4. 备份策略</strong></p>
+<ul>
+<li><strong>自动备份</strong>：很多厂商提供自动备份服务（额外收费）</li>
+<li><strong>手动备份</strong>：定期手动备份重要数据</li>
+<li><strong>快照</strong>：可以创建服务器快照，方便恢复</li>
+</ul>
+<p>老师傅说：“备份很重要，不要等到数据丢失了才想起来。”</p>
+<hr>
+</section>
+</section>
+<section id="vps-初始化和安全配置" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="vps-初始化和安全配置"><span class="header-section-number">19.3</span> VPS 初始化和安全配置</h2>
+<p>老师说：“服务器买好了，第一件事就是安全配置。”</p>
+<section id="ssh-连接与密钥配置" class="level3" data-number="19.3.1">
+<h3 data-number="19.3.1" class="anchored" data-anchor-id="ssh-连接与密钥配置"><span class="header-section-number">19.3.1</span> SSH 连接与密钥配置</h3>
+<section id="ssh-基本连接" class="level4" data-number="19.3.1.1">
+<h4 data-number="19.3.1.1" class="anchored" data-anchor-id="ssh-基本连接"><span class="header-section-number">19.3.1.1</span> SSH 基本连接</h4>
+<p>老师傅给你演示了如何连接服务器：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> root@1.2.3.4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>系统会提示你输入密码，输入后就能登录了。</p>
+</section>
+<section id="配置-ssh-密钥" class="level4" data-number="19.3.1.2">
+<h4 data-number="19.3.1.2" class="anchored" data-anchor-id="配置-ssh-密钥"><span class="header-section-number">19.3.1.2</span> 配置 SSH 密钥</h4>
+<p>老师傅说：“使用密码登录不安全，推荐使用 SSH 密钥。”</p>
+<p><strong>步骤 1：生成 SSH 密钥对</strong></p>
+<p>在你的本地电脑上运行：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-t</span> rsa <span class="at">-b</span> 4096 <span class="at">-C</span> <span class="st">"your_email@example.com"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>按提示操作，可以设置密码（也可以不设置）。</p>
+<p><strong>步骤 2：复制公钥到服务器</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ssh-copy-id</span> root@1.2.3.4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>或者手动复制：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看公钥</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ~/.ssh/id_rsa.pub</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 登录服务器</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> root@1.2.3.4</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 添加公钥到服务器</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/.ssh</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"你的公钥内容"</span> <span class="op">&gt;&gt;</span> ~/.ssh/authorized_keys</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 700 ~/.ssh</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 600 ~/.ssh/authorized_keys</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 3：禁用密码登录</strong></p>
+<p>编辑 SSH 配置文件：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> /etc/ssh/sshd_config</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>修改以下配置：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">PasswordAuthentication</span> no</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">PubkeyAuthentication</span> yes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>重启 SSH 服务：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> restart sshd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“现在你只能用密钥登录，更安全了。”</p>
+</section>
+<section id="配置-ssh-端口" class="level4" data-number="19.3.1.3">
+<h4 data-number="19.3.1.3" class="anchored" data-anchor-id="配置-ssh-端口"><span class="header-section-number">19.3.1.3</span> 配置 SSH 端口</h4>
+<p>老师傅说：“默认的 22 端口容易被攻击，建议修改。”</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> /etc/ssh/sshd_config</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>修改端口：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Port</span> 22222</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>重启 SSH 服务：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> restart sshd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>以后连接时指定端口：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-p</span> 22222 root@1.2.3.4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="安全组防火墙设置" class="level3" data-number="19.3.2">
+<h3 data-number="19.3.2" class="anchored" data-anchor-id="安全组防火墙设置"><span class="header-section-number">19.3.2</span> 安全组/防火墙设置</h3>
+<section id="云平台安全组" class="level4" data-number="19.3.2.1">
+<h4 data-number="19.3.2.1" class="anchored" data-anchor-id="云平台安全组"><span class="header-section-number">19.3.2.1</span> 云平台安全组</h4>
+<p>大部分云厂商都提供安全组功能，可以配置防火墙规则。</p>
+<p>老师傅以 DigitalOcean 为例：</p>
+<p><strong>步骤 1：进入安全组设置</strong></p>
+<p>登录 DigitalOcean 控制台，进入 Networking → Firewalls。</p>
+<p><strong>步骤 2：创建防火墙规则</strong></p>
+<p>添加规则：</p>
+<ul>
+<li><p><strong>Inbound Rules</strong>（入站规则）：</p></li>
+<li><p>TCP: 22222（你的 SSH 端口）→ 你的 IP 地址</p></li>
+<li><p>TCP: 80（HTTP）→ All IPv4</p></li>
+<li><p>TCP: 443（HTTPS）→ All IPv4</p></li>
+<li><p><strong>Outbound Rules</strong>（出站规则）：</p></li>
+<li><p>All traffic → All IPv4</p></li>
+</ul>
+<p><strong>步骤 3：应用到服务器</strong></p>
+<p>选择你的服务器，应用防火墙规则。</p>
+</section>
+<section id="ufw-防火墙" class="level4" data-number="19.3.2.2">
+<h4 data-number="19.3.2.2" class="anchored" data-anchor-id="ufw-防火墙"><span class="header-section-number">19.3.2.2</span> UFW 防火墙</h4>
+<p>老师傅说：“除了云平台的安全组，还可以在服务器上配置 UFW 防火墙。”</p>
+<p><strong>步骤 1：安装 UFW</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> update</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> install ufw <span class="at">-y</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 2：配置 UFW</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 允许 SSH（使用你的端口）</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ufw</span> allow 22222/tcp</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 允许 HTTP</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ufw</span> allow 80/tcp</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 允许 HTTPS</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="ex">ufw</span> allow 443/tcp</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 启用 UFW</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="ex">ufw</span> enable</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 3：查看 UFW 状态</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ufw</span> status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“云平台安全组和服务器防火墙双重保护，更安全。”</p>
+</section>
+</section>
+<section id="panel-面板安装与初始化" class="level3" data-number="19.3.3">
+<h3 data-number="19.3.3" class="anchored" data-anchor-id="panel-面板安装与初始化"><span class="header-section-number">19.3.3</span> 1Panel 面板安装与初始化</h3>
+<p>老师说：“1Panel 是一个现代化的服务器管理面板，可以图形化管理服务器。”</p>
+<section id="安装-1panel" class="level4" data-number="19.3.3.1">
+<h4 data-number="19.3.3.1" class="anchored" data-anchor-id="安装-1panel"><span class="header-section-number">19.3.3.1</span> 安装 1Panel</h4>
+<p><strong>步骤 1：下载安装脚本</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sSL</span> https://resource.fit2cloud.com/1panel/package/quick_start.sh <span class="at">-o</span> quick_start.sh <span class="kw">&amp;&amp;</span> <span class="fu">sh</span> quick_start.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 2：等待安装完成</strong></p>
+<p>安装过程可能需要几分钟，完成后会显示：</p>
+<pre><code>1Panel 安装成功！
+访问地址：http://1.2.3.4:8888/1panel
+用户名：xxx
+密码：xxx</code></pre>
+<p><strong>步骤 3：访问 1Panel</strong></p>
+<p>在浏览器中访问 <code>http://1.2.3.4:8888/1panel</code>，使用显示的用户名和密码登录。</p>
+</section>
+<section id="初始化-1panel" class="level4" data-number="19.3.3.2">
+<h4 data-number="19.3.3.2" class="anchored" data-anchor-id="初始化-1panel"><span class="header-section-number">19.3.3.2</span> 初始化 1Panel</h4>
+<p>首次登录后，1Panel 会提示你：</p>
+<ol type="1">
+<li><strong>修改默认密码</strong>：设置一个强密码</li>
+<li><strong>绑定服务器</strong>：绑定你的服务器</li>
+<li><strong>更新面板</strong>：检查并更新到最新版本</li>
+</ol>
+<p>老师傅说：“1Panel 安装完成后，你就可以在浏览器中管理服务器了。”</p>
+</section>
+</section>
+<section id="服务器安全加固" class="level3" data-number="19.3.4">
+<h3 data-number="19.3.4" class="anchored" data-anchor-id="服务器安全加固"><span class="header-section-number">19.3.4</span> 服务器安全加固</h3>
+<p>老师说：“安全没有终点，需要持续加固。”</p>
+<section id="创建普通用户" class="level4" data-number="19.3.4.1">
+<h4 data-number="19.3.4.1" class="anchored" data-anchor-id="创建普通用户"><span class="header-section-number">19.3.4.1</span> 创建普通用户</h4>
+<p>老师傅说：“不要一直用 root 用户，创建一个普通用户。”</p>
+<p><strong>步骤 1：创建用户</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">adduser</span> yourname</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>按提示设置密码和用户信息。</p>
+<p><strong>步骤 2：添加 sudo 权限</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">usermod</span> <span class="at">-aG</span> sudo yourname</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 3：配置 SSH 密钥</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 复制你的公钥到新用户</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /home/yourname/.ssh</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> ~/.ssh/authorized_keys /home/yourname/.ssh/</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">chown</span> <span class="at">-R</span> yourname:yourname /home/yourname/.ssh</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 700 /home/yourname/.ssh</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 600 /home/yourname/.ssh/authorized_keys</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 4：禁用 root 登录</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> /etc/ssh/sshd_config</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>修改：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">PermitRootLogin</span> no</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>重启 SSH 服务：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> restart sshd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“现在用普通用户登录，需要 root 权限时用 sudo。”</p>
+</section>
+<section id="安装-fail2ban" class="level4" data-number="19.3.4.2">
+<h4 data-number="19.3.4.2" class="anchored" data-anchor-id="安装-fail2ban"><span class="header-section-number">19.3.4.2</span> 安装 Fail2Ban</h4>
+<p>老师说：“Fail2Ban 可以防止暴力破解。”</p>
+<p><strong>步骤 1：安装 Fail2Ban</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> install fail2ban <span class="at">-y</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 2：配置 Fail2Ban</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> /etc/fail2ban/jail.local</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>添加配置：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">[DEFAULT]</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">bantime</span> = 3600</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="ex">findtime</span> = 600</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="ex">maxretry</span> = 5</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="ex">[sshd]</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="ex">enabled</span> = true</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="ex">port</span> = 22222</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="ex">logpath</span> = /var/log/auth.log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 3：启动 Fail2Ban</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> enable fail2ban</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> start fail2ban</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 4：查看 Fail2Ban 状态</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fail2ban-client</span> status sshd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“现在如果有 5 次登录失败，IP 会被封禁 1 小时。”</p>
+</section>
+<section id="配置自动更新" class="level4" data-number="19.3.4.3">
+<h4 data-number="19.3.4.3" class="anchored" data-anchor-id="配置自动更新"><span class="header-section-number">19.3.4.3</span> 配置自动更新</h4>
+<p>老师说：“定期更新系统可以修复安全漏洞。”</p>
+<p><strong>步骤 1：安装 unattended-upgrades</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> install unattended-upgrades <span class="at">-y</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 2：配置自动更新</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> /etc/apt/apt.conf.d/50unattended-upgrades</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>确认以下配置：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Unattended-Upgrade::Allowed-Origins</span> {</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">${distro_id}</span><span class="st">:</span><span class="va">${distro_codename}</span><span class="st">"</span><span class="kw">;</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">${distro_id}</span><span class="st">:</span><span class="va">${distro_codename}</span><span class="st">-security"</span><span class="kw">;</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="er">}</span><span class="kw">;</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="ex">Unattended-Upgrade::AutoFixInterruptedDpkg</span> <span class="st">"true"</span><span class="kw">;</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="ex">Unattended-Upgrade::Remove-Unused-Kernel-Packages</span> <span class="st">"true"</span><span class="kw">;</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="ex">Unattended-Upgrade::Remove-Unused-Dependencies</span> <span class="st">"true"</span><span class="kw">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 3：启用自动更新</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">dpkg-reconfigure</span> <span class="at">-plow</span> unattended-upgrades</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>选择”Yes”启用自动更新。</p>
+<p>老师傅说：“现在系统会自动安装安全更新。”</p>
+</section>
+</section>
+<section id="日常维护与安全常识" class="level3" data-number="19.3.5">
+<h3 data-number="19.3.5" class="anchored" data-anchor-id="日常维护与安全常识"><span class="header-section-number">19.3.5</span> 日常维护与安全常识</h3>
+<p>老师傅给你总结了一些日常维护要点：</p>
+<p><strong>定期检查日志</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看 SSH 登录日志</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-f</span> /var/log/auth.log</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看 Fail2Ban 日志</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-f</span> /var/log/fail2ban.log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>定期备份数据</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 创建备份脚本</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> /root/backup.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>添加内容：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="va">BACKUP_DIR</span><span class="op">=</span><span class="st">"/backup"</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="va">DATE</span><span class="op">=</span><span class="va">$(</span><span class="fu">date</span> +%Y%m%d<span class="va">)</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="va">$BACKUP_DIR</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 备份网站数据</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-czf</span> <span class="va">$BACKUP_DIR</span>/website_<span class="va">$DATE</span>.tar.gz /var/www</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 备份数据库</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="ex">mysqldump</span> <span class="at">-u</span> root <span class="at">-p</span> database_name <span class="op">&gt;</span> <span class="va">$BACKUP_DIR</span>/database_<span class="va">$DATE</span>.sql</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 删除 7 天前的备份</span></span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> <span class="va">$BACKUP_DIR</span> <span class="at">-name</span> <span class="st">"*.tar.gz"</span> <span class="at">-mtime</span> +7 <span class="at">-delete</span></span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> <span class="va">$BACKUP_DIR</span> <span class="at">-name</span> <span class="st">"*.sql"</span> <span class="at">-mtime</span> +7 <span class="at">-delete</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>设置定时任务：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">crontab</span> <span class="at">-e</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>添加：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="ex">0</span> 2 <span class="pp">*</span> <span class="pp">*</span> <span class="pp">*</span> /root/backup.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>监控系统资源</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 安装 htop</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> install htop <span class="at">-y</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看系统资源</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="ex">htop</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>定期清理</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 清理旧日志</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> /var/log <span class="at">-name</span> <span class="st">"*.log"</span> <span class="at">-mtime</span> +30 <span class="at">-delete</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 清理缓存</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> clean</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> autoclean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“日常维护做好了，服务器就能稳定运行。”</p>
+<hr>
+</section>
+</section>
+<section id="应用商店和-docker-基础" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="应用商店和-docker-基础"><span class="header-section-number">19.4</span> 应用商店和 Docker 基础</h2>
+<p>老师说：“1Panel 内置了应用商店，可以一键安装很多常用服务。”</p>
+<section id="docker-核心概念" class="level3" data-number="19.4.1">
+<h3 data-number="19.4.1" class="anchored" data-anchor-id="docker-核心概念"><span class="header-section-number">19.4.1</span> Docker 核心概念</h3>
+<p>老师说：“Docker 是容器化技术，可以让应用在任何环境运行。”</p>
+<section id="什么是-docker" class="level4" data-number="19.4.1.1">
+<h4 data-number="19.4.1.1" class="anchored" data-anchor-id="什么是-docker"><span class="header-section-number">19.4.1.1</span> 什么是 Docker？</h4>
+<p>老师傅给你打了个比方：</p>
+<pre><code>传统部署：
+你的应用 → 安装依赖 → 配置环境 → 运行
+         ↓
+     换个服务器 → 重新安装依赖 → 重新配置 → 运行
+
+Docker 部署：
+你的应用 → 打包成 Docker 镜像 → 任何服务器都能运行
+         ↓
+     换个服务器 → 直接运行 Docker 容器</code></pre>
+<p>老师傅说：“Docker 就像一个便携的虚拟环境，包含了应用和所有依赖。”</p>
+</section>
+<section id="docker-核心概念-1" class="level4" data-number="19.4.1.2">
+<h4 data-number="19.4.1.2" class="anchored" data-anchor-id="docker-核心概念-1"><span class="header-section-number">19.4.1.2</span> Docker 核心概念</h4>
+<p><strong>1. 镜像（Image）</strong></p>
+<p>镜像是应用的”模板”，包含了应用和所有依赖。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 搜索镜像</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> search nginx</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 拉取镜像</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> pull nginx:latest</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看本地镜像</span></span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> images</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>2. 容器（Container）</strong></p>
+<p>容器是镜像的”运行实例”。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 运行容器</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">-p</span> 80:80 <span class="at">--name</span> my-nginx nginx</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看运行中的容器</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> ps</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看所有容器</span></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> ps <span class="at">-a</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 停止容器</span></span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> stop my-nginx</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 启动容器</span></span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> start my-nginx</span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 删除容器</span></span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> rm my-nginx</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>3. 仓库（Repository）</strong></p>
+<p>仓库是存放镜像的地方。</p>
+<ul>
+<li><strong>Docker Hub</strong>：官方镜像仓库（https://hub.docker.com）</li>
+<li><strong>私有仓库</strong>：企业内部使用的仓库</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 登录 Docker Hub</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> login</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 推送镜像</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> push yourname/yourimage:tag</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“镜像、容器、仓库，这三个概念理解了，Docker 就入门了。”</p>
+</section>
+</section>
+<section id="panel-应用商店" class="level3" data-number="19.4.2">
+<h3 data-number="19.4.2" class="anchored" data-anchor-id="panel-应用商店"><span class="header-section-number">19.4.2</span> 1Panel 应用商店</h3>
+<p>老师说：“1Panel 的应用商店可以一键安装很多常用服务。”</p>
+<section id="常用应用" class="level4" data-number="19.4.2.1">
+<h4 data-number="19.4.2.1" class="anchored" data-anchor-id="常用应用"><span class="header-section-number">19.4.2.1</span> 常用应用</h4>
+<p>1Panel 应用商店包含了很多常用服务：</p>
+<ul>
+<li><strong>Web 服务器</strong>：Nginx、Apache、Caddy</li>
+<li><strong>数据库</strong>：MySQL、PostgreSQL、MongoDB、Redis</li>
+<li><strong>开发工具</strong>：Node.js、Python、PHP</li>
+<li><strong>监控工具</strong>：Prometheus、Grafana</li>
+<li><strong>其他</strong>：WordPress、Nextcloud 等</li>
+</ul>
+</section>
+<section id="一键安装" class="level4" data-number="19.4.2.2">
+<h4 data-number="19.4.2.2" class="anchored" data-anchor-id="一键安装"><span class="header-section-number">19.4.2.2</span> 一键安装</h4>
+<p>老师说：“安装服务非常简单，点击按钮就行。”</p>
+<p><strong>步骤 1：打开应用商店</strong></p>
+<p>登录 1Panel，点击”应用商店”。</p>
+<p><strong>步骤 2：选择应用</strong></p>
+<p>找到你想安装的应用（如 Nginx）。</p>
+<p><strong>步骤 3：配置应用</strong></p>
+<p>配置应用参数：</p>
+<ul>
+<li><strong>端口</strong>：默认 80，可以修改</li>
+<li><strong>数据卷</strong>：数据持久化目录</li>
+<li><strong>环境变量</strong>：应用配置</li>
+</ul>
+<p><strong>步骤 4：安装</strong></p>
+<p>点击”安装”，等待安装完成。</p>
+<p>老师傅说：“不需要手动配置 Docker，1Panel 都帮你搞定了。”</p>
+</section>
+</section>
+<section id="容器管理" class="level3" data-number="19.4.3">
+<h3 data-number="19.4.3" class="anchored" data-anchor-id="容器管理"><span class="header-section-number">19.4.3</span> 容器管理</h3>
+<p>老师说：“安装完应用后，你可以管理这些容器。”</p>
+<section id="启动停止重启" class="level4" data-number="19.4.3.1">
+<h4 data-number="19.4.3.1" class="anchored" data-anchor-id="启动停止重启"><span class="header-section-number">19.4.3.1</span> 启动、停止、重启</h4>
+<p>在 1Panel 中，你可以：</p>
+<ul>
+<li><strong>启动容器</strong>：点击”启动”按钮</li>
+<li><strong>停止容器</strong>：点击”停止”按钮</li>
+<li><strong>重启容器</strong>：点击”重启”按钮</li>
+</ul>
+</section>
+<section id="查看日志" class="level4" data-number="19.4.3.2">
+<h4 data-number="19.4.3.2" class="anchored" data-anchor-id="查看日志"><span class="header-section-number">19.4.3.2</span> 查看日志</h4>
+<p>老师说：“查看日志是调试的重要手段。”</p>
+<p><strong>方法 1：1Panel 查看</strong></p>
+<p>在容器详情页，点击”日志”标签，可以实时查看日志。</p>
+<p><strong>方法 2：命令行查看</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看容器日志</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> logs my-nginx</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 实时查看日志</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> logs <span class="at">-f</span> my-nginx</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看最近 100 行日志</span></span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> logs <span class="at">--tail</span> 100 my-nginx</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="进入容器" class="level4" data-number="19.4.3.3">
+<h4 data-number="19.4.3.3" class="anchored" data-anchor-id="进入容器"><span class="header-section-number">19.4.3.3</span> 进入容器</h4>
+<p>老师说：“有时候需要进入容器内部调试。”</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 进入容器</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> exec <span class="at">-it</span> my-nginx /bin/bash</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 或者</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> exec <span class="at">-it</span> my-nginx /bin/sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="数据持久化" class="level3" data-number="19.4.4">
+<h3 data-number="19.4.4" class="anchored" data-anchor-id="数据持久化"><span class="header-section-number">19.4.4</span> 数据持久化</h3>
+<p>老师说：“容器是临时的，删除容器数据就没了。需要数据持久化。”</p>
+<section id="volume-挂载" class="level4" data-number="19.4.4.1">
+<h4 data-number="19.4.4.1" class="anchored" data-anchor-id="volume-挂载"><span class="header-section-number">19.4.4.1</span> Volume 挂载</h4>
+<p><strong>方法 1：在 1Panel 中配置</strong></p>
+<p>安装应用时，在”数据卷”部分配置挂载目录。</p>
+<p><strong>方法 2：命令行配置</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="dt">\</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> 80:80 <span class="dt">\</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-v</span> /host/path:/container/path <span class="dt">\</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--name</span> my-nginx <span class="dt">\</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  nginx</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“把容器内的重要目录挂载到主机，即使删除容器，数据还在。”</p>
+</section>
+</section>
+<section id="网络基础" class="level3" data-number="19.4.5">
+<h3 data-number="19.4.5" class="anchored" data-anchor-id="网络基础"><span class="header-section-number">19.4.5</span> 网络基础</h3>
+<p>老师说：“Docker 有自己的网络，容器之间可以通信。”</p>
+<section id="docker-网络模式" class="level4" data-number="19.4.5.1">
+<h4 data-number="19.4.5.1" class="anchored" data-anchor-id="docker-网络模式"><span class="header-section-number">19.4.5.1</span> Docker 网络模式</h4>
+<p><strong>1. bridge 模式（默认）</strong></p>
+<p>容器有独立的 IP，通过 NAT 访问外部网络。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看默认网络</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> network ls</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 创建自定义网络</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> network create my-network</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 运行容器并加入网络</span></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">--network</span> my-network <span class="at">--name</span> my-app nginx</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>2. host 模式</strong></p>
+<p>容器使用主机的网络栈，性能更好但隔离性差。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">--network</span> host <span class="at">--name</span> my-app nginx</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>3. none 模式</strong></p>
+<p>容器没有网络配置，完全隔离。</p>
+</section>
+<section id="容器间通信" class="level4" data-number="19.4.5.2">
+<h4 data-number="19.4.5.2" class="anchored" data-anchor-id="容器间通信"><span class="header-section-number">19.4.5.2</span> 容器间通信</h4>
+<p>老师说：“多个容器需要通信时，使用自定义网络。”</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 创建网络</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> network create my-app-network</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 运行前端容器</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="dt">\</span></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--network</span> my-app-network <span class="dt">\</span></span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--name</span> frontend <span class="dt">\</span></span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>  my-frontend-image</span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 运行后端容器</span></span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="dt">\</span></span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">--network</span> my-app-network <span class="dt">\</span></span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">--name</span> backend <span class="dt">\</span></span>
+<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a>  my-backend-image</span>
+<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 前端容器可以通过名称访问后端</span></span>
+<span id="cb48-17"><a href="#cb48-17" aria-hidden="true" tabindex="-1"></a><span class="co"># http://backend:3000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“容器在同一网络中，可以通过容器名称互相访问。”</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="部署-next.js-应用" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="部署-next.js-应用"><span class="header-section-number">19.5</span> 部署 Next.js 应用</h2>
+<p>老师说：“现在我们学习如何部署一个 Next.js 应用。”</p>
+<section id="创建-node.js-运行环境" class="level3" data-number="19.5.1">
+<h3 data-number="19.5.1" class="anchored" data-anchor-id="创建-node.js-运行环境"><span class="header-section-number">19.5.1</span> 创建 Node.js 运行环境</h3>
+<p>老师说：“Next.js 需要 Node.js 环境。”</p>
+<p><strong>方法 1：使用 1Panel 安装</strong></p>
+<ol type="1">
+<li>打开 1Panel 应用商店</li>
+<li>搜索 “Node.js”</li>
+<li>点击安装，选择版本（推荐 18 或 20）</li>
+<li>等待安装完成</li>
+</ol>
+<p><strong>方法 2：使用 Docker</strong></p>
+<p>创建 <code>Dockerfile</code>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> node:18-alpine</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WORKDIR</span> /app</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> package*.json ./</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">npm</span> install</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> . .</span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">npm</span> run build</span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a><span class="kw">EXPOSE</span> 3000</span>
+<span id="cb49-14"><a href="#cb49-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-15"><a href="#cb49-15" aria-hidden="true" tabindex="-1"></a><span class="kw">CMD</span> [<span class="st">"npm"</span>, <span class="st">"start"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>构建镜像：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> my-nextjs-app .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>运行容器：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">-p</span> 3000:3000 <span class="at">--name</span> my-app my-nextjs-app</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="配置环境变量" class="level3" data-number="19.5.2">
+<h3 data-number="19.5.2" class="anchored" data-anchor-id="配置环境变量"><span class="header-section-number">19.5.2</span> 配置环境变量</h3>
+<p>老师说：“Next.js 应用通常需要环境变量。”</p>
+<p><strong>方法 1：在 1Panel 中配置</strong></p>
+<ol type="1">
+<li>进入应用详情页</li>
+<li>点击”环境变量”</li>
+<li>添加环境变量：
+<ul>
+<li><code>DATABASE_URL</code>：数据库连接字符串</li>
+<li><code>NEXT_PUBLIC_API_KEY</code>：API Key</li>
+<li>其他自定义变量</li>
+</ul></li>
+</ol>
+<p><strong>方法 2：使用 .env 文件</strong></p>
+<p>创建 <code>.env</code> 文件：</p>
+<pre class="env"><code>DATABASE_URL=postgresql://user:password@localhost:5432/mydb
+NEXT_PUBLIC_API_KEY=your_api_key</code></pre>
+<p>在 Docker 中挂载：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="dt">\</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> 3000:3000 <span class="dt">\</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-v</span> <span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span>/.env:/app/.env <span class="dt">\</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--name</span> my-app <span class="dt">\</span></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>  my-nextjs-app</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“敏感信息不要提交到 Git，使用环境变量。”</p>
+</section>
+<section id="连接数据库" class="level3" data-number="19.5.3">
+<h3 data-number="19.5.3" class="anchored" data-anchor-id="连接数据库"><span class="header-section-number">19.5.3</span> 连接数据库</h3>
+<p>老师说：“Next.js 应用通常需要数据库。”</p>
+<p><strong>步骤 1：安装数据库</strong></p>
+<p>在 1Panel 应用商店中安装 PostgreSQL 或 MySQL。</p>
+<p><strong>步骤 2：创建数据库</strong></p>
+<ol type="1">
+<li>进入数据库详情页</li>
+<li>点击”数据库管理”</li>
+<li>创建新数据库</li>
+</ol>
+<p><strong>步骤 3：配置连接</strong></p>
+<p>在环境变量中添加：</p>
+<pre class="env"><code>DATABASE_URL=postgresql://username:password@localhost:5432/database_name</code></pre>
+<p><strong>步骤 4：测试连接</strong></p>
+<p>在 Next.js 应用中测试数据库连接：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { Pool } <span class="im">from</span> <span class="st">'pg'</span><span class="op">;</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> pool <span class="op">=</span> <span class="kw">new</span> <span class="fu">Pool</span>({</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">connectionString</span><span class="op">:</span> <span class="bu">process</span><span class="op">.</span><span class="at">env</span><span class="op">.</span><span class="at">DATABASE_URL</span><span class="op">,</span></span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">testConnection</span>() {</span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> result <span class="op">=</span> <span class="cf">await</span> pool<span class="op">.</span><span class="fu">query</span>(<span class="st">'SELECT NOW()'</span>)<span class="op">;</span></span>
+<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">'Database connected:'</span><span class="op">,</span> result<span class="op">.</span><span class="at">rows</span>[<span class="dv">0</span>])<span class="op">;</span></span>
+<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (err) {</span>
+<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">error</span>(<span class="st">'Database connection error:'</span><span class="op">,</span> err)<span class="op">;</span></span>
+<span id="cb55-13"><a href="#cb55-13" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb55-14"><a href="#cb55-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb55-15"><a href="#cb55-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-16"><a href="#cb55-16" aria-hidden="true" tabindex="-1"></a><span class="fu">testConnection</span>()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="构建与启动配置" class="level3" data-number="19.5.4">
+<h3 data-number="19.5.4" class="anchored" data-anchor-id="构建与启动配置"><span class="header-section-number">19.5.4</span> 构建与启动配置</h3>
+<p>老师说：“Next.js 应用需要先构建再启动。”</p>
+<section id="构建应用" class="level4" data-number="19.5.4.1">
+<h4 data-number="19.5.4.1" class="anchored" data-anchor-id="构建应用"><span class="header-section-number">19.5.4.1</span> 构建应用</h4>
+<p><strong>方法 1：手动构建</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 安装依赖</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 构建应用</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 启动应用</span></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> start</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>方法 2：使用 Docker</strong></p>
+<p>创建 <code>Dockerfile</code>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode dockerfile code-with-copy"><code class="sourceCode dockerfile"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> node:18-alpine <span class="kw">AS</span> builder</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WORKDIR</span> /app</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> package*.json ./</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">npm</span> ci</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> . .</span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">npm</span> run build</span>
+<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> node:18-alpine <span class="kw">AS</span> runner</span>
+<span id="cb57-14"><a href="#cb57-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-15"><a href="#cb57-15" aria-hidden="true" tabindex="-1"></a><span class="kw">WORKDIR</span> /app</span>
+<span id="cb57-16"><a href="#cb57-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-17"><a href="#cb57-17" aria-hidden="true" tabindex="-1"></a><span class="kw">ENV</span> NODE_ENV production</span>
+<span id="cb57-18"><a href="#cb57-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-19"><a href="#cb57-19" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> <span class="op">--from=builder</span> /app/public ./public</span>
+<span id="cb57-20"><a href="#cb57-20" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> <span class="op">--from=builder</span> /app/.next/standalone ./</span>
+<span id="cb57-21"><a href="#cb57-21" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> <span class="op">--from=builder</span> /app/.next/static ./.next/static</span>
+<span id="cb57-22"><a href="#cb57-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-23"><a href="#cb57-23" aria-hidden="true" tabindex="-1"></a><span class="kw">EXPOSE</span> 3000</span>
+<span id="cb57-24"><a href="#cb57-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-25"><a href="#cb57-25" aria-hidden="true" tabindex="-1"></a><span class="kw">CMD</span> [<span class="st">"node"</span>, <span class="st">"server.js"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>修改 <code>next.config.js</code>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>module<span class="op">.</span><span class="at">exports</span> <span class="op">=</span> {</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">output</span><span class="op">:</span> <span class="st">'standalone'</span><span class="op">,</span></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>构建并运行：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> my-nextjs-app .</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">-p</span> 3000:3000 <span class="at">--name</span> my-app my-nextjs-app</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="端口映射与反向代理" class="level3" data-number="19.5.5">
+<h3 data-number="19.5.5" class="anchored" data-anchor-id="端口映射与反向代理"><span class="header-section-number">19.5.5</span> 端口映射与反向代理</h3>
+<p>老师说：“Next.js 默认运行在 3000 端口，需要配置反向代理。”</p>
+<section id="使用-1panel-配置-nginx" class="level4" data-number="19.5.5.1">
+<h4 data-number="19.5.5.1" class="anchored" data-anchor-id="使用-1panel-配置-nginx"><span class="header-section-number">19.5.5.1</span> 使用 1Panel 配置 Nginx</h4>
+<p><strong>步骤 1：安装 Nginx</strong></p>
+<p>在 1Panel 应用商店中安装 Nginx。</p>
+<p><strong>步骤 2：配置反向代理</strong></p>
+<ol type="1">
+<li>进入 Nginx 详情页</li>
+<li>点击”配置文件”</li>
+<li>添加反向代理配置：</li>
+</ol>
+<pre class="nginx"><code>server {
+    listen 80;
+    server_name yourdomain.com;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}</code></pre>
+<p><strong>步骤 3：重启 Nginx</strong></p>
+<p>点击”重启”按钮，配置生效。</p>
+<p>老师傅说：“现在通过 80 端口就能访问你的 Next.js 应用了。”</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="部署静态网站" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="部署静态网站"><span class="header-section-number">19.6</span> 部署静态网站</h2>
+<p>老师说：“有时候你只需要部署一个静态网站。”</p>
+<section id="nginx-静态站点配置" class="level3" data-number="19.6.1">
+<h3 data-number="19.6.1" class="anchored" data-anchor-id="nginx-静态站点配置"><span class="header-section-number">19.6.1</span> Nginx 静态站点配置</h3>
+<p>老师说：“Nginx 是部署静态网站的最佳选择。”</p>
+<section id="基本配置" class="level4" data-number="19.6.1.1">
+<h4 data-number="19.6.1.1" class="anchored" data-anchor-id="基本配置"><span class="header-section-number">19.6.1.1</span> 基本配置</h4>
+<p><strong>步骤 1：创建网站目录</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /var/www/mywebsite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 2：上传静态文件</strong></p>
+<p>将你的 HTML、CSS、JS 文件上传到 <code>/var/www/mywebsite</code>。</p>
+<p><strong>步骤 3：配置 Nginx</strong></p>
+<p>创建配置文件：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> /etc/nginx/sites-available/mywebsite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>添加配置：</p>
+<pre class="nginx"><code>server {
+    listen 80;
+    server_name yourdomain.com;
+
+    root /var/www/mywebsite;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}</code></pre>
+<p><strong>步骤 4：启用配置</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> /etc/nginx/sites-available/mywebsite /etc/nginx/sites-enabled/</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nginx</span> <span class="at">-t</span></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> restart nginx</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="上传静态文件" class="level3" data-number="19.6.2">
+<h3 data-number="19.6.2" class="anchored" data-anchor-id="上传静态文件"><span class="header-section-number">19.6.2</span> 上传静态文件</h3>
+<p>老师说：“有多种方式上传文件。”</p>
+<p><strong>方法 1：使用 SCP</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> /local/path/<span class="pp">*</span> root@1.2.3.4:/var/www/mywebsite/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>方法 2：使用 SFTP</strong></p>
+<p>使用 FileZilla 或其他 SFTP 客户端上传文件。</p>
+<p><strong>方法 3：使用 Git</strong></p>
+<p>在服务器上克隆仓库：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/yourname/yourrepo.git mywebsite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="缓存策略设置" class="level3" data-number="19.6.3">
+<h3 data-number="19.6.3" class="anchored" data-anchor-id="缓存策略设置"><span class="header-section-number">19.6.3</span> 缓存策略设置</h3>
+<p>老师说：“合理设置缓存可以提高性能。”</p>
+<pre class="nginx"><code>server {
+    listen 80;
+    server_name yourdomain.com;
+
+    root /var/www/mywebsite;
+    index index.html;
+
+    # 静态资源缓存 30 天
+    location ~* \.(jpg|jpeg|png|gif|ico|css|js)$ {
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # HTML 文件不缓存
+    location ~* \.html$ {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}</code></pre>
+</section>
+<section id="页面与路由配置" class="level3" data-number="19.6.4">
+<h3 data-number="19.6.4" class="anchored" data-anchor-id="页面与路由配置"><span class="header-section-number">19.6.4</span> 404 页面与路由配置</h3>
+<p>老师说：“单页应用需要配置 404 页面。”</p>
+<pre class="nginx"><code>server {
+    listen 80;
+    server_name yourdomain.com;
+
+    root /var/www/mywebsite;
+    index index.html;
+
+    # 自定义 404 页面
+    error_page 404 /404.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}</code></pre>
+</section>
+<section id="性能优化建议" class="level3" data-number="19.6.5">
+<h3 data-number="19.6.5" class="anchored" data-anchor-id="性能优化建议"><span class="header-section-number">19.6.5</span> 性能优化建议</h3>
+<p>老师说：“几个优化技巧可以让你的网站更快。”</p>
+<p><strong>1. 启用 Gzip 压缩</strong></p>
+<pre class="nginx"><code>gzip on;
+gzip_vary on;
+gzip_min_length 1024;
+gzip_types text/plain text/css text/xml text/javascript application/x-javascript application/xml+rss application/json application/javascript;</code></pre>
+<p><strong>2. 启用 Brotli 压缩</strong></p>
+<pre class="nginx"><code>brotli on;
+brotli_comp_level 6;
+brotli_types text/plain text/css text/xml text/javascript application/x-javascript application/xml+rss application/json application/javascript;</code></pre>
+<p><strong>3. 配置 HTTP/2</strong></p>
+<pre class="nginx"><code>listen 443 ssl http2;</code></pre>
+<p><strong>4. 优化静态资源</strong></p>
+<ul>
+<li>压缩图片（WebP、AVIF）</li>
+<li>合并 CSS/JS 文件</li>
+<li>使用 CDN</li>
+</ul>
+<p>老师傅说：“性能优化是持续的过程，逐步改善。”</p>
+<hr>
+</section>
+</section>
+<section id="部署前后端分离应用" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="部署前后端分离应用"><span class="header-section-number">19.7</span> 部署前后端分离应用</h2>
+<p>老师说：“现代应用通常是前后端分离的。”</p>
+<section id="多容器编排" class="level3" data-number="19.7.1">
+<h3 data-number="19.7.1" class="anchored" data-anchor-id="多容器编排"><span class="header-section-number">19.7.1</span> 多容器编排</h3>
+<p>老师说：“使用 Docker Compose 可以管理多个容器。”</p>
+<section id="创建-docker-compose.yml" class="level4" data-number="19.7.1.1">
+<h4 data-number="19.7.1.1" class="anchored" data-anchor-id="创建-docker-compose.yml"><span class="header-section-number">19.7.1.1</span> 创建 docker-compose.yml</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">'3.8'</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a><span class="co">  # 前端容器</span></span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">frontend</span><span class="kw">:</span></span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">build</span><span class="kw">:</span><span class="at"> ./frontend</span></span>
+<span id="cb72-7"><a href="#cb72-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb72-8"><a href="#cb72-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"80:80"</span></span>
+<span id="cb72-9"><a href="#cb72-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">depends_on</span><span class="kw">:</span></span>
+<span id="cb72-10"><a href="#cb72-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> backend</span></span>
+<span id="cb72-11"><a href="#cb72-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb72-12"><a href="#cb72-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> app-network</span></span>
+<span id="cb72-13"><a href="#cb72-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-14"><a href="#cb72-14" aria-hidden="true" tabindex="-1"></a><span class="co">  # 后端容器</span></span>
+<span id="cb72-15"><a href="#cb72-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">backend</span><span class="kw">:</span></span>
+<span id="cb72-16"><a href="#cb72-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">build</span><span class="kw">:</span><span class="at"> ./backend</span></span>
+<span id="cb72-17"><a href="#cb72-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb72-18"><a href="#cb72-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"3000:3000"</span></span>
+<span id="cb72-19"><a href="#cb72-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb72-20"><a href="#cb72-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> DATABASE_URL=postgresql://user:password@db:5432/mydb</span></span>
+<span id="cb72-21"><a href="#cb72-21" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> REDIS_URL=redis://redis:6379</span></span>
+<span id="cb72-22"><a href="#cb72-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">depends_on</span><span class="kw">:</span></span>
+<span id="cb72-23"><a href="#cb72-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> db</span></span>
+<span id="cb72-24"><a href="#cb72-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> redis</span></span>
+<span id="cb72-25"><a href="#cb72-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb72-26"><a href="#cb72-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> app-network</span></span>
+<span id="cb72-27"><a href="#cb72-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-28"><a href="#cb72-28" aria-hidden="true" tabindex="-1"></a><span class="co">  # 数据库容器</span></span>
+<span id="cb72-29"><a href="#cb72-29" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">db</span><span class="kw">:</span></span>
+<span id="cb72-30"><a href="#cb72-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> postgres:15</span></span>
+<span id="cb72-31"><a href="#cb72-31" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb72-32"><a href="#cb72-32" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> POSTGRES_USER=user</span></span>
+<span id="cb72-33"><a href="#cb72-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> POSTGRES_PASSWORD=password</span></span>
+<span id="cb72-34"><a href="#cb72-34" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> POSTGRES_DB=mydb</span></span>
+<span id="cb72-35"><a href="#cb72-35" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb72-36"><a href="#cb72-36" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> db-data:/var/lib/postgresql/data</span></span>
+<span id="cb72-37"><a href="#cb72-37" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb72-38"><a href="#cb72-38" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> app-network</span></span>
+<span id="cb72-39"><a href="#cb72-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-40"><a href="#cb72-40" aria-hidden="true" tabindex="-1"></a><span class="co">  # Redis 容器</span></span>
+<span id="cb72-41"><a href="#cb72-41" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">redis</span><span class="kw">:</span></span>
+<span id="cb72-42"><a href="#cb72-42" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> redis:7</span></span>
+<span id="cb72-43"><a href="#cb72-43" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb72-44"><a href="#cb72-44" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> app-network</span></span>
+<span id="cb72-45"><a href="#cb72-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-46"><a href="#cb72-46" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb72-47"><a href="#cb72-47" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">app-network</span><span class="kw">:</span></span>
+<span id="cb72-48"><a href="#cb72-48" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">driver</span><span class="kw">:</span><span class="at"> bridge</span></span>
+<span id="cb72-49"><a href="#cb72-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-50"><a href="#cb72-50" aria-hidden="true" tabindex="-1"></a><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb72-51"><a href="#cb72-51" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">db-data</span><span class="kw">:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="启动应用" class="level4" data-number="19.7.1.2">
+<h4 data-number="19.7.1.2" class="anchored" data-anchor-id="启动应用"><span class="header-section-number">19.7.1.2</span> 启动应用</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 启动所有服务</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker-compose</span> up <span class="at">-d</span></span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看服务状态</span></span>
+<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a><span class="ex">docker-compose</span> ps</span>
+<span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-7"><a href="#cb73-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 查看日志</span></span>
+<span id="cb73-8"><a href="#cb73-8" aria-hidden="true" tabindex="-1"></a><span class="ex">docker-compose</span> logs <span class="at">-f</span></span>
+<span id="cb73-9"><a href="#cb73-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-10"><a href="#cb73-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 停止服务</span></span>
+<span id="cb73-11"><a href="#cb73-11" aria-hidden="true" tabindex="-1"></a><span class="ex">docker-compose</span> down</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="服务间通信与网络配置" class="level3" data-number="19.7.2">
+<h3 data-number="19.7.2" class="anchored" data-anchor-id="服务间通信与网络配置"><span class="header-section-number">19.7.2</span> 服务间通信与网络配置</h3>
+<p>老师说：“容器之间通过容器名称通信。”</p>
+<section id="前端配置" class="level4" data-number="19.7.2.1">
+<h4 data-number="19.7.2.1" class="anchored" data-anchor-id="前端配置"><span class="header-section-number">19.7.2.1</span> 前端配置</h4>
+<p>在前端应用中，API 请求指向后端容器：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 开发环境</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> API_URL <span class="op">=</span> <span class="bu">process</span><span class="op">.</span><span class="at">env</span><span class="op">.</span><span class="at">NODE_ENV</span> <span class="op">===</span> <span class="st">'production'</span> </span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">?</span> <span class="st">'http://backend:3000'</span> </span>
+<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="st">'http://localhost:3000'</span><span class="op">;</span></span>
+<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a><span class="co">// 发送请求</span></span>
+<span id="cb74-7"><a href="#cb74-7" aria-hidden="true" tabindex="-1"></a><span class="fu">fetch</span>(<span class="vs">`</span><span class="sc">${</span>API_URL<span class="sc">}</span><span class="vs">/api/data`</span>)</span>
+<span id="cb74-8"><a href="#cb74-8" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">then</span>(response <span class="kw">=&gt;</span> response<span class="op">.</span><span class="fu">json</span>())</span>
+<span id="cb74-9"><a href="#cb74-9" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">then</span>(data <span class="kw">=&gt;</span> <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(data))<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="后端配置" class="level4" data-number="19.7.2.2">
+<h4 data-number="19.7.2.2" class="anchored" data-anchor-id="后端配置"><span class="header-section-number">19.7.2.2</span> 后端配置</h4>
+<p>在后端应用中，数据库连接指向数据库容器：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 数据库配置</span></span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> dbConfig <span class="op">=</span> {</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">connectionString</span><span class="op">:</span> <span class="bu">process</span><span class="op">.</span><span class="at">env</span><span class="op">.</span><span class="at">DATABASE_URL</span><span class="op">,</span></span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">// process.env.DATABASE_URL = 'postgresql://user:password@db:5432/mydb'</span></span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“容器之间通过容器名称互相访问，不需要知道 IP 地址。”</p>
+</section>
+</section>
+<section id="反向代理与路由转发" class="level3" data-number="19.7.3">
+<h3 data-number="19.7.3" class="anchored" data-anchor-id="反向代理与路由转发"><span class="header-section-number">19.7.3</span> 反向代理与路由转发</h3>
+<p>老师说：“使用 Nginx 作为反向代理，统一入口。”</p>
+<section id="配置-nginx" class="level4" data-number="19.7.3.1">
+<h4 data-number="19.7.3.1" class="anchored" data-anchor-id="配置-nginx"><span class="header-section-number">19.7.3.1</span> 配置 Nginx</h4>
+<pre class="nginx"><code>server {
+    listen 80;
+    server_name yourdomain.com;
+
+    # 前端路由
+    location / {
+        proxy_pass http://frontend:80;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    # 后端 API 路由
+    location /api/ {
+        proxy_pass http://backend:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}</code></pre>
+<p>老师傅说：“所有请求都通过 Nginx，前端和后端统一入口。”</p>
+</section>
+</section>
+<section id="环境变量与配置管理" class="level3" data-number="19.7.4">
+<h3 data-number="19.7.4" class="anchored" data-anchor-id="环境变量与配置管理"><span class="header-section-number">19.7.4</span> 环境变量与配置管理</h3>
+<p>老师说：“使用环境变量管理配置。”</p>
+<section id="创建-.env-文件" class="level4" data-number="19.7.4.1">
+<h4 data-number="19.7.4.1" class="anchored" data-anchor-id="创建-.env-文件"><span class="header-section-number">19.7.4.1</span> 创建 .env 文件</h4>
+<pre class="env"><code># 前端环境变量
+NEXT_PUBLIC_API_URL=http://backend:3000
+
+# 后端环境变量
+DATABASE_URL=postgresql://user:password@db:5432/mydb
+REDIS_URL=redis://redis:6379
+JWT_SECRET=your_jwt_secret</code></pre>
+</section>
+<section id="在-docker-compose.yml-中使用" class="level4" data-number="19.7.4.2">
+<h4 data-number="19.7.4.2" class="anchored" data-anchor-id="在-docker-compose.yml-中使用"><span class="header-section-number">19.7.4.2</span> 在 docker-compose.yml 中使用</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">'3.8'</span></span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">frontend</span><span class="kw">:</span></span>
+<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">build</span><span class="kw">:</span><span class="at"> ./frontend</span></span>
+<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">env_file</span><span class="kw">:</span></span>
+<span id="cb78-7"><a href="#cb78-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> .env</span></span>
+<span id="cb78-8"><a href="#cb78-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb78-9"><a href="#cb78-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> app-network</span></span>
+<span id="cb78-10"><a href="#cb78-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-11"><a href="#cb78-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">backend</span><span class="kw">:</span></span>
+<span id="cb78-12"><a href="#cb78-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">build</span><span class="kw">:</span><span class="at"> ./backend</span></span>
+<span id="cb78-13"><a href="#cb78-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">env_file</span><span class="kw">:</span></span>
+<span id="cb78-14"><a href="#cb78-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> .env</span></span>
+<span id="cb78-15"><a href="#cb78-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb78-16"><a href="#cb78-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> app-network</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“环境变量集中管理，方便配置不同环境。”</p>
+</section>
+</section>
+<section id="数据备份与迁移" class="level3" data-number="19.7.5">
+<h3 data-number="19.7.5" class="anchored" data-anchor-id="数据备份与迁移"><span class="header-section-number">19.7.5</span> 数据备份与迁移</h3>
+<p>老师说：“数据备份非常重要。”</p>
+<section id="数据库备份" class="level4" data-number="19.7.5.1">
+<h4 data-number="19.7.5.1" class="anchored" data-anchor-id="数据库备份"><span class="header-section-number">19.7.5.1</span> 数据库备份</h4>
+<p>创建备份脚本：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 备份数据库</span></span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> exec db pg_dump <span class="at">-U</span> user mydb <span class="op">&gt;</span> backup_<span class="va">$(</span><span class="fu">date</span> +%Y%m%d<span class="va">)</span>.sql</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 备份到远程服务器</span></span>
+<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> backup_<span class="va">$(</span><span class="fu">date</span> +%Y%m%d<span class="va">)</span>.sql user@remote:/backup/</span>
+<span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-9"><a href="#cb79-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 删除 7 天前的备份</span></span>
+<span id="cb79-10"><a href="#cb79-10" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> /backup <span class="at">-name</span> <span class="st">"backup_*.sql"</span> <span class="at">-mtime</span> +7 <span class="at">-delete</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>设置定时任务：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="fu">crontab</span> <span class="at">-e</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>添加：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="ex">0</span> 2 <span class="pp">*</span> <span class="pp">*</span> <span class="pp">*</span> /root/backup.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="数据迁移" class="level4" data-number="19.7.5.2">
+<h4 data-number="19.7.5.2" class="anchored" data-anchor-id="数据迁移"><span class="header-section-number">19.7.5.2</span> 数据迁移</h4>
+<p><strong>步骤 1：导出数据</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> exec db pg_dump <span class="at">-U</span> user mydb <span class="op">&gt;</span> backup.sql</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>步骤 2：导入数据</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb83"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> exec <span class="at">-i</span> new-db psql <span class="at">-U</span> user mydb <span class="op">&lt;</span> backup.sql</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“定期备份数据，以防万一。”</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="配置域名和证书" class="level2" data-number="19.8">
+<h2 data-number="19.8" class="anchored" data-anchor-id="配置域名和证书"><span class="header-section-number">19.8</span> 配置域名和证书</h2>
+<p>老师说：“现在我们来配置域名和 HTTPS 证书。”</p>
+<section id="dns-解析配置" class="level3" data-number="19.8.1">
+<h3 data-number="19.8.1" class="anchored" data-anchor-id="dns-解析配置"><span class="header-section-number">19.8.1</span> DNS 解析配置</h3>
+<p>老师说：“需要把域名指向你的服务器。”</p>
+<section id="a-记录配置" class="level4" data-number="19.8.1.1">
+<h4 data-number="19.8.1.1" class="anchored" data-anchor-id="a-记录配置"><span class="header-section-number">19.8.1.1</span> A 记录配置</h4>
+<p>如果你的服务器有固定 IP，使用 A 记录：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>主机记录</th>
+<th>记录类型</th>
+<th>记录值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>@</code></td>
+<td>A</td>
+<td>1.2.3.4</td>
+</tr>
+<tr class="even">
+<td><code>www</code></td>
+<td>A</td>
+<td>1.2.3.4</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cname-记录配置" class="level4" data-number="19.8.1.2">
+<h4 data-number="19.8.1.2" class="anchored" data-anchor-id="cname-记录配置"><span class="header-section-number">19.8.1.2</span> CNAME 记录配置</h4>
+<p>如果你使用 CDN 或代理服务，使用 CNAME 记录：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>主机记录</th>
+<th>记录类型</th>
+<th>记录值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>www</code></td>
+<td>CNAME</td>
+<td>your-cdn.com</td>
+</tr>
+</tbody>
+</table>
+<p>老师傅说：“A 记录指向 IP，CNAME 记录指向域名。”</p>
+</section>
+</section>
+<section id="panel-申请-ssl-证书" class="level3" data-number="19.8.2">
+<h3 data-number="19.8.2" class="anchored" data-anchor-id="panel-申请-ssl-证书"><span class="header-section-number">19.8.2</span> 1Panel 申请 SSL 证书</h3>
+<p>老师说：“1Panel 可以自动申请 Let’s Encrypt 证书。”</p>
+<section id="申请证书" class="level4" data-number="19.8.2.1">
+<h4 data-number="19.8.2.1" class="anchored" data-anchor-id="申请证书"><span class="header-section-number">19.8.2.1</span> 申请证书</h4>
+<p><strong>步骤 1：进入证书管理</strong></p>
+<p>登录 1Panel，点击”网站” → “证书”。</p>
+<p><strong>步骤 2：申请证书</strong></p>
+<ol type="1">
+<li>点击”申请证书”</li>
+<li>输入域名（如 <code>yourdomain.com</code>）</li>
+<li>选择验证方式（DNS 验证或 HTTP 验证）</li>
+<li>点击”申请”</li>
+</ol>
+<p><strong>步骤 3：等待验证</strong></p>
+<p>1Panel 会自动验证域名所有权，通常几分钟完成。</p>
+<p><strong>步骤 4：证书申请成功</strong></p>
+<p>证书申请成功后，可以在证书列表中看到。</p>
+</section>
+</section>
+<section id="https-强制跳转配置" class="level3" data-number="19.8.3">
+<h3 data-number="19.8.3" class="anchored" data-anchor-id="https-强制跳转配置"><span class="header-section-number">19.8.3</span> HTTPS 强制跳转配置</h3>
+<p>老师说：“配置 HTTPS 强制跳转，更安全。”</p>
+<section id="配置-nginx-1" class="level4" data-number="19.8.3.1">
+<h4 data-number="19.8.3.1" class="anchored" data-anchor-id="配置-nginx-1"><span class="header-section-number">19.8.3.1</span> 配置 Nginx</h4>
+<pre class="nginx"><code>server {
+    listen 80;
+    server_name yourdomain.com;
+
+    # 强制跳转到 HTTPS
+    return 301 https://$server_name$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name yourdomain.com;
+
+    # SSL 证书配置
+    ssl_certificate /etc/letsencrypt/live/yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/yourdomain.com/privkey.pem;
+
+    # SSL 配置
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers on;
+
+    # 网站配置
+    root /var/www/mywebsite;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}</code></pre>
+<p>老师傅说：“现在访问 HTTP 会自动跳转到 HTTPS。”</p>
+</section>
+</section>
+<section id="证书自动续期" class="level3" data-number="19.8.4">
+<h3 data-number="19.8.4" class="anchored" data-anchor-id="证书自动续期"><span class="header-section-number">19.8.4</span> 证书自动续期</h3>
+<p>老师说：“Let’s Encrypt 证书有效期 90 天，需要自动续期。”</p>
+<section id="配置自动续期" class="level4" data-number="19.8.4.1">
+<h4 data-number="19.8.4.1" class="anchored" data-anchor-id="配置自动续期"><span class="header-section-number">19.8.4.1</span> 配置自动续期</h4>
+<p>1Panel 会自动配置证书续期，通常在证书过期前 30 天自动续期。</p>
+<p>你也可以手动配置：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb85"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 安装 certbot</span></span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> install certbot <span class="at">-y</span></span>
+<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 配置自动续期</span></span>
+<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a><span class="ex">certbot</span> renew <span class="at">--dry-run</span></span>
+<span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-7"><a href="#cb85-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 设置定时任务</span></span>
+<span id="cb85-8"><a href="#cb85-8" aria-hidden="true" tabindex="-1"></a><span class="fu">crontab</span> <span class="at">-e</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>添加：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb86"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="ex">0</span> 0 <span class="pp">*</span> <span class="pp">*</span> 0 certbot renew <span class="at">--quiet</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>老师傅说：“证书自动续期，不用手动管理。”</p>
+</section>
+</section>
+<section id="多域名泛域名证书" class="level3" data-number="19.8.5">
+<h3 data-number="19.8.5" class="anchored" data-anchor-id="多域名泛域名证书"><span class="header-section-number">19.8.5</span> 多域名/泛域名证书</h3>
+<p>老师说：“如果你有多个域名或子域名，可以申请多域名证书。”</p>
+<section id="多域名证书" class="level4" data-number="19.8.5.1">
+<h4 data-number="19.8.5.1" class="anchored" data-anchor-id="多域名证书"><span class="header-section-number">19.8.5.1</span> 多域名证书</h4>
+<p>申请时输入多个域名：</p>
+<pre><code>yourdomain.com
+www.yourdomain.com
+api.yourdomain.com</code></pre>
+</section>
+<section id="泛域名证书" class="level4" data-number="19.8.5.2">
+<h4 data-number="19.8.5.2" class="anchored" data-anchor-id="泛域名证书"><span class="header-section-number">19.8.5.2</span> 泛域名证书</h4>
+<p>申请泛域名证书：</p>
+<pre><code>*.yourdomain.com</code></pre>
+<p>老师傅说：“泛域名证书可以覆盖所有子域名。”</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="其他应用工具" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="其他应用工具"><span class="header-section-number">19.9</span> 其他应用工具</h2>
+<p>老师说：“除了部署网站，你还可以部署很多其他有用的工具。”</p>
+<section id="网站分析umami-统计" class="level3" data-number="19.9.1">
+<h3 data-number="19.9.1" class="anchored" data-anchor-id="网站分析umami-统计"><span class="header-section-number">19.9.1</span> 网站分析：Umami 统计</h3>
+<p>老师说：“Umami 是一个开源的网站分析工具。”</p>
+<section id="安装-umami" class="level4" data-number="19.9.1.1">
+<h4 data-number="19.9.1.1" class="anchored" data-anchor-id="安装-umami"><span class="header-section-number">19.9.1.1</span> 安装 Umami</h4>
+<p>在 1Panel 应用商店中搜索 “Umami”，点击安装。</p>
+<p>配置数据库：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb89"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">'3.8'</span></span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb89-4"><a href="#cb89-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">umami</span><span class="kw">:</span></span>
+<span id="cb89-5"><a href="#cb89-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> ghcr.io/umami-software/umami:postgresql-latest</span></span>
+<span id="cb89-6"><a href="#cb89-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb89-7"><a href="#cb89-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"3000:3000"</span></span>
+<span id="cb89-8"><a href="#cb89-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb89-9"><a href="#cb89-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> DATABASE_URL=postgresql://umami:password@db:5432/umami</span></span>
+<span id="cb89-10"><a href="#cb89-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> APP_SECRET=your_app_secret</span></span>
+<span id="cb89-11"><a href="#cb89-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">depends_on</span><span class="kw">:</span></span>
+<span id="cb89-12"><a href="#cb89-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> db</span></span>
+<span id="cb89-13"><a href="#cb89-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb89-14"><a href="#cb89-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> umami-network</span></span>
+<span id="cb89-15"><a href="#cb89-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb89-16"><a href="#cb89-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">db</span><span class="kw">:</span></span>
+<span id="cb89-17"><a href="#cb89-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> postgres:15</span></span>
+<span id="cb89-18"><a href="#cb89-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb89-19"><a href="#cb89-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> POSTGRES_DB=umami</span></span>
+<span id="cb89-20"><a href="#cb89-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> POSTGRES_USER=umami</span></span>
+<span id="cb89-21"><a href="#cb89-21" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> POSTGRES_PASSWORD=password</span></span>
+<span id="cb89-22"><a href="#cb89-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb89-23"><a href="#cb89-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> umami-data:/var/lib/postgresql/data</span></span>
+<span id="cb89-24"><a href="#cb89-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb89-25"><a href="#cb89-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> umami-network</span></span>
+<span id="cb89-26"><a href="#cb89-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb89-27"><a href="#cb89-27" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb89-28"><a href="#cb89-28" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">umami-network</span><span class="kw">:</span></span>
+<span id="cb89-29"><a href="#cb89-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">driver</span><span class="kw">:</span><span class="at"> bridge</span></span>
+<span id="cb89-30"><a href="#cb89-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb89-31"><a href="#cb89-31" aria-hidden="true" tabindex="-1"></a><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb89-32"><a href="#cb89-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">umami-data</span><span class="kw">:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>访问 <code>http://yourdomain.com:3000</code>，使用默认账号密码登录（admin/umami）。</p>
+</section>
+</section>
+<section id="自动化工作流n8n" class="level3" data-number="19.9.2">
+<h3 data-number="19.9.2" class="anchored" data-anchor-id="自动化工作流n8n"><span class="header-section-number">19.9.2</span> 自动化工作流：n8n</h3>
+<p>老师说：“n8n 是一个开源的自动化工作流工具。”</p>
+<section id="安装-n8n" class="level4" data-number="19.9.2.1">
+<h4 data-number="19.9.2.1" class="anchored" data-anchor-id="安装-n8n"><span class="header-section-number">19.9.2.1</span> 安装 n8n</h4>
+<p>在 1Panel 应用商店中搜索 “n8n”，点击安装。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb90"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">'3.8'</span></span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n8n</span><span class="kw">:</span></span>
+<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> n8nio/n8n</span></span>
+<span id="cb90-6"><a href="#cb90-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb90-7"><a href="#cb90-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"5678:5678"</span></span>
+<span id="cb90-8"><a href="#cb90-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb90-9"><a href="#cb90-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> N8N_BASIC_AUTH_ACTIVE=true</span></span>
+<span id="cb90-10"><a href="#cb90-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> N8N_BASIC_AUTH_USER=admin</span></span>
+<span id="cb90-11"><a href="#cb90-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> N8N_BASIC_AUTH_PASSWORD=password</span></span>
+<span id="cb90-12"><a href="#cb90-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> WEBHOOK_URL=https://yourdomain.com</span></span>
+<span id="cb90-13"><a href="#cb90-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb90-14"><a href="#cb90-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> n8n-data:/home/node/.n8n</span></span>
+<span id="cb90-15"><a href="#cb90-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb90-16"><a href="#cb90-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> n8n-network</span></span>
+<span id="cb90-17"><a href="#cb90-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb90-18"><a href="#cb90-18" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb90-19"><a href="#cb90-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n8n-network</span><span class="kw">:</span></span>
+<span id="cb90-20"><a href="#cb90-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">driver</span><span class="kw">:</span><span class="at"> bridge</span></span>
+<span id="cb90-21"><a href="#cb90-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb90-22"><a href="#cb90-22" aria-hidden="true" tabindex="-1"></a><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb90-23"><a href="#cb90-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n8n-data</span><span class="kw">:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>访问 <code>http://yourdomain.com:5678</code>，创建自动化工作流。</p>
+</section>
+</section>
+<section id="个人知识库outlinenotion-替代" class="level3" data-number="19.9.3">
+<h3 data-number="19.9.3" class="anchored" data-anchor-id="个人知识库outlinenotion-替代"><span class="header-section-number">19.9.3</span> 个人知识库：Outline、Notion 替代</h3>
+<p>老师说：“Outline 是一个开源的知识库工具。”</p>
+<section id="安装-outline" class="level4" data-number="19.9.3.1">
+<h4 data-number="19.9.3.1" class="anchored" data-anchor-id="安装-outline"><span class="header-section-number">19.9.3.1</span> 安装 Outline</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb91"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">'3.8'</span></span>
+<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">outline</span><span class="kw">:</span></span>
+<span id="cb91-5"><a href="#cb91-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> outlinewiki/outline:latest</span></span>
+<span id="cb91-6"><a href="#cb91-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb91-7"><a href="#cb91-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"3000:3000"</span></span>
+<span id="cb91-8"><a href="#cb91-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb91-9"><a href="#cb91-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> DATABASE_URL=postgresql://user:password@db:5432/outline</span></span>
+<span id="cb91-10"><a href="#cb91-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> REDIS_URL=redis://redis:6379</span></span>
+<span id="cb91-11"><a href="#cb91-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> SECRET_KEY=your_secret_key</span></span>
+<span id="cb91-12"><a href="#cb91-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> URL=https://yourdomain.com</span></span>
+<span id="cb91-13"><a href="#cb91-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">depends_on</span><span class="kw">:</span></span>
+<span id="cb91-14"><a href="#cb91-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> db</span></span>
+<span id="cb91-15"><a href="#cb91-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> redis</span></span>
+<span id="cb91-16"><a href="#cb91-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb91-17"><a href="#cb91-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> outline-network</span></span>
+<span id="cb91-18"><a href="#cb91-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb91-19"><a href="#cb91-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">db</span><span class="kw">:</span></span>
+<span id="cb91-20"><a href="#cb91-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> postgres:15</span></span>
+<span id="cb91-21"><a href="#cb91-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb91-22"><a href="#cb91-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> POSTGRES_DB=outline</span></span>
+<span id="cb91-23"><a href="#cb91-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> POSTGRES_USER=user</span></span>
+<span id="cb91-24"><a href="#cb91-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> POSTGRES_PASSWORD=password</span></span>
+<span id="cb91-25"><a href="#cb91-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb91-26"><a href="#cb91-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> outline-db:/var/lib/postgresql/data</span></span>
+<span id="cb91-27"><a href="#cb91-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb91-28"><a href="#cb91-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> outline-network</span></span>
+<span id="cb91-29"><a href="#cb91-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb91-30"><a href="#cb91-30" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">redis</span><span class="kw">:</span></span>
+<span id="cb91-31"><a href="#cb91-31" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> redis:7</span></span>
+<span id="cb91-32"><a href="#cb91-32" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb91-33"><a href="#cb91-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> outline-network</span></span>
+<span id="cb91-34"><a href="#cb91-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb91-35"><a href="#cb91-35" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb91-36"><a href="#cb91-36" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">outline-network</span><span class="kw">:</span></span>
+<span id="cb91-37"><a href="#cb91-37" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">driver</span><span class="kw">:</span><span class="at"> bridge</span></span>
+<span id="cb91-38"><a href="#cb91-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb91-39"><a href="#cb91-39" aria-hidden="true" tabindex="-1"></a><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb91-40"><a href="#cb91-40" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">outline-db</span><span class="kw">:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>访问 <code>http://yourdomain.com:3000</code>，开始使用知识库。</p>
+</section>
+</section>
+<section id="文件存储nextcloudalist" class="level3" data-number="19.9.4">
+<h3 data-number="19.9.4" class="anchored" data-anchor-id="文件存储nextcloudalist"><span class="header-section-number">19.9.4</span> 文件存储：Nextcloud、Alist</h3>
+<p>老师说：“Nextcloud 和 Alist 都是开源的文件存储工具。”</p>
+<section id="安装-nextcloud" class="level4" data-number="19.9.4.1">
+<h4 data-number="19.9.4.1" class="anchored" data-anchor-id="安装-nextcloud"><span class="header-section-number">19.9.4.1</span> 安装 Nextcloud</h4>
+<p>在 1Panel 应用商店中搜索 “Nextcloud”，点击安装。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb92"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">'3.8'</span></span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">nextcloud</span><span class="kw">:</span></span>
+<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> nextcloud:latest</span></span>
+<span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb92-7"><a href="#cb92-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"80:80"</span></span>
+<span id="cb92-8"><a href="#cb92-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb92-9"><a href="#cb92-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> MYSQL_DATABASE=nextcloud</span></span>
+<span id="cb92-10"><a href="#cb92-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> MYSQL_USER=nextcloud</span></span>
+<span id="cb92-11"><a href="#cb92-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> MYSQL_PASSWORD=password</span></span>
+<span id="cb92-12"><a href="#cb92-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> MYSQL_HOST=db:3306</span></span>
+<span id="cb92-13"><a href="#cb92-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb92-14"><a href="#cb92-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> nextcloud-data:/var/www/html</span></span>
+<span id="cb92-15"><a href="#cb92-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">depends_on</span><span class="kw">:</span></span>
+<span id="cb92-16"><a href="#cb92-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> db</span></span>
+<span id="cb92-17"><a href="#cb92-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb92-18"><a href="#cb92-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> nextcloud-network</span></span>
+<span id="cb92-19"><a href="#cb92-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb92-20"><a href="#cb92-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">db</span><span class="kw">:</span></span>
+<span id="cb92-21"><a href="#cb92-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> mariadb:10</span></span>
+<span id="cb92-22"><a href="#cb92-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb92-23"><a href="#cb92-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> MYSQL_ROOT_PASSWORD=root_password</span></span>
+<span id="cb92-24"><a href="#cb92-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> MYSQL_DATABASE=nextcloud</span></span>
+<span id="cb92-25"><a href="#cb92-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> MYSQL_USER=nextcloud</span></span>
+<span id="cb92-26"><a href="#cb92-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> MYSQL_PASSWORD=password</span></span>
+<span id="cb92-27"><a href="#cb92-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb92-28"><a href="#cb92-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> nextcloud-db:/var/lib/mysql</span></span>
+<span id="cb92-29"><a href="#cb92-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb92-30"><a href="#cb92-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> nextcloud-network</span></span>
+<span id="cb92-31"><a href="#cb92-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb92-32"><a href="#cb92-32" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb92-33"><a href="#cb92-33" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">nextcloud-network</span><span class="kw">:</span></span>
+<span id="cb92-34"><a href="#cb92-34" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">driver</span><span class="kw">:</span><span class="at"> bridge</span></span>
+<span id="cb92-35"><a href="#cb92-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb92-36"><a href="#cb92-36" aria-hidden="true" tabindex="-1"></a><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb92-37"><a href="#cb92-37" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">nextcloud-data</span><span class="kw">:</span></span>
+<span id="cb92-38"><a href="#cb92-38" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">nextcloud-db</span><span class="kw">:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>访问 <code>http://yourdomain.com</code>，开始使用 Nextcloud。</p>
+</section>
+<section id="安装-alist" class="level4" data-number="19.9.4.2">
+<h4 data-number="19.9.4.2" class="anchored" data-anchor-id="安装-alist"><span class="header-section-number">19.9.4.2</span> 安装 Alist</h4>
+<p>在 1Panel 应用商店中搜索 “Alist”，点击安装。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb93"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">'3.8'</span></span>
+<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">alist</span><span class="kw">:</span></span>
+<span id="cb93-5"><a href="#cb93-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> xhofe/alist:latest</span></span>
+<span id="cb93-6"><a href="#cb93-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb93-7"><a href="#cb93-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"5244:5244"</span></span>
+<span id="cb93-8"><a href="#cb93-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb93-9"><a href="#cb93-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> alist-data:/opt/alist/data</span></span>
+<span id="cb93-10"><a href="#cb93-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb93-11"><a href="#cb93-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> alist-network</span></span>
+<span id="cb93-12"><a href="#cb93-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb93-13"><a href="#cb93-13" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb93-14"><a href="#cb93-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">alist-network</span><span class="kw">:</span></span>
+<span id="cb93-15"><a href="#cb93-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">driver</span><span class="kw">:</span><span class="at"> bridge</span></span>
+<span id="cb93-16"><a href="#cb93-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb93-17"><a href="#cb93-17" aria-hidden="true" tabindex="-1"></a><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb93-18"><a href="#cb93-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">alist-data</span><span class="kw">:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>访问 <code>http://yourdomain.com:5244</code>，开始使用 Alist。</p>
+</section>
+</section>
+<section id="监控告警uptime-kuma" class="level3" data-number="19.9.5">
+<h3 data-number="19.9.5" class="anchored" data-anchor-id="监控告警uptime-kuma"><span class="header-section-number">19.9.5</span> 监控告警：Uptime Kuma</h3>
+<p>老师说：“Uptime Kuma 是一个开源的监控工具。”</p>
+<section id="安装-uptime-kuma" class="level4" data-number="19.9.5.1">
+<h4 data-number="19.9.5.1" class="anchored" data-anchor-id="安装-uptime-kuma"><span class="header-section-number">19.9.5.1</span> 安装 Uptime Kuma</h4>
+<p>在 1Panel 应用商店中搜索 “Uptime Kuma”，点击安装。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb94"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="st">'3.8'</span></span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">uptime-kuma</span><span class="kw">:</span></span>
+<span id="cb94-5"><a href="#cb94-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> louislam/uptime-kuma:1</span></span>
+<span id="cb94-6"><a href="#cb94-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb94-7"><a href="#cb94-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"3001:3001"</span></span>
+<span id="cb94-8"><a href="#cb94-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb94-9"><a href="#cb94-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> uptime-kuma-data:/app/data</span></span>
+<span id="cb94-10"><a href="#cb94-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb94-11"><a href="#cb94-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> uptime-kuma-network</span></span>
+<span id="cb94-12"><a href="#cb94-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb94-13"><a href="#cb94-13" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="cb94-14"><a href="#cb94-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">uptime-kuma-network</span><span class="kw">:</span></span>
+<span id="cb94-15"><a href="#cb94-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">driver</span><span class="kw">:</span><span class="at"> bridge</span></span>
+<span id="cb94-16"><a href="#cb94-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb94-17"><a href="#cb94-17" aria-hidden="true" tabindex="-1"></a><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb94-18"><a href="#cb94-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">uptime-kuma-data</span><span class="kw">:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>访问 <code>http://yourdomain.com:3001</code>，设置管理员账号密码，开始添加监控。</p>
+<p>老师傅说：“这些工具可以让你更好地管理你的服务器和应用。”</p>
+</section>
+</section>
+<section id="总结" class="level3" data-number="19.9.6">
+<h3 data-number="19.9.6" class="anchored" data-anchor-id="总结"><span class="header-section-number">19.9.6</span> 总结</h3>
+<p>老师傅最后说：“云服务器运维是一个持续学习的过程，掌握了这些基础，你就能独立部署和管理各种应用了。”</p>
+<p><strong>关键要点：</strong></p>
+<ol type="1">
+<li><strong>选择合适的 VPS</strong>：根据需求选择配置和机房</li>
+<li><strong>安全第一</strong>：SSH 密钥、防火墙、Fail2Ban</li>
+<li><strong>使用 1Panel</strong>：图形化管理，简化操作</li>
+<li><strong>理解 Docker</strong>：镜像、容器、仓库</li>
+<li><strong>部署应用</strong>：Next.js、静态网站、前后端分离</li>
+<li><strong>配置域名和证书</strong>：HTTPS 必须有</li>
+<li><strong>探索更多工具</strong>：Umami、n8n、Outline、Nextcloud、Uptime Kuma</li>
+</ol>
+<p>““好了，云服务器运维的知识就讲到这里。现在你应该能独立管理服务器，部署各种应用了。祝你的项目运行顺利！”</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter17.html" class="pagination-link" aria-label="域名、DNS和HTTPS">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter19.html" class="pagination-link" aria-label="Seo, 分享 和数据统计">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Seo, 分享 和数据统计</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; Localhost 和公网访问 – VibeCoding</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter15.html" rel="next">
+<link href="./chapter13.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter14.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Localhost 和公网访问</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">VibeCoding</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">前言</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">从搬一块砖到造一栋房</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">从需求到 Prompt：让 AI 听懂你的话</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">从代码到产品：迭代与优化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">实战：从 0 到 1 开发个人工具</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">环境搭建和代码运行基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">开发工具和 AI 调教指南</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">产品思维与文档驱动</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">项目开发基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">界面(UI)和交互(UX)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">数据持久化和数据库</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">后端API开发</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">安全与用户认证</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">测试框架</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Localhost 和公网访问</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作<img src="images/clipboard-3653818563.png" class="img-fluid" width="350"></span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">云服务器运维和项目部署</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Seo, 分享 和数据统计</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">用户反馈和产品迭代</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">实践</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#序言" id="toc-序言" class="nav-link active" data-scroll-target="#序言"><span class="header-section-number">15.1</span> 序言</a></li>
+  <li><a href="#网络层级" id="toc-网络层级" class="nav-link" data-scroll-target="#网络层级"><span class="header-section-number">15.2</span> 网络层级</a>
+  <ul class="collapse">
+  <li><a href="#本地回环-localhost-127.0.0.1" id="toc-本地回环-localhost-127.0.0.1" class="nav-link" data-scroll-target="#本地回环-localhost-127.0.0.1"><span class="header-section-number">15.2.1</span> 本地回环 (Localhost / 127.0.0.1)</a></li>
+  <li><a href="#局域网-lan-intranet" id="toc-局域网-lan-intranet" class="nav-link" data-scroll-target="#局域网-lan-intranet"><span class="header-section-number">15.2.2</span> 局域网 (LAN / Intranet)</a></li>
+  <li><a href="#广域网-wan-internet" id="toc-广域网-wan-internet" class="nav-link" data-scroll-target="#广域网-wan-internet"><span class="header-section-number">15.2.3</span> 广域网 (WAN / Internet)</a></li>
+  </ul></li>
+  <li><a href="#分享场景" id="toc-分享场景" class="nav-link" data-scroll-target="#分享场景"><span class="header-section-number">15.3</span> 分享场景</a>
+  <ul class="collapse">
+  <li><a href="#场景一面向用户交付-deployment" id="toc-场景一面向用户交付-deployment" class="nav-link" data-scroll-target="#场景一面向用户交付-deployment"><span class="header-section-number">15.3.1</span> 场景一：面向用户交付 (Deployment)</a></li>
+  <li><a href="#场景二面向开发者协作-git" id="toc-场景二面向开发者协作-git" class="nav-link" data-scroll-target="#场景二面向开发者协作-git"><span class="header-section-number">15.3.2</span> 场景二：面向开发者协作 (Git)</a></li>
+  <li><a href="#场景三快速演示与测试" id="toc-场景三快速演示与测试" class="nav-link" data-scroll-target="#场景三快速演示与测试"><span class="header-section-number">15.3.3</span> 场景三：快速演示与测试</a></li>
+  </ul></li>
+  <li><a href="#局域网访问配置" id="toc-局域网访问配置" class="nav-link" data-scroll-target="#局域网访问配置"><span class="header-section-number">15.4</span> 局域网访问配置</a>
+  <ul class="collapse">
+  <li><a href="#查看本机-ip-地址" id="toc-查看本机-ip-地址" class="nav-link" data-scroll-target="#查看本机-ip-地址"><span class="header-section-number">15.4.1</span> 查看本机 IP 地址</a></li>
+  <li><a href="#配置-next.js-监听所有网络接口" id="toc-配置-next.js-监听所有网络接口" class="nav-link" data-scroll-target="#配置-next.js-监听所有网络接口"><span class="header-section-number">15.4.2</span> 配置 Next.js 监听所有网络接口</a></li>
+  <li><a href="#防火墙配置" id="toc-防火墙配置" class="nav-link" data-scroll-target="#防火墙配置"><span class="header-section-number">15.4.3</span> 防火墙配置</a></li>
+  <li><a href="#测试局域网访问" id="toc-测试局域网访问" class="nav-link" data-scroll-target="#测试局域网访问"><span class="header-section-number">15.4.4</span> 测试局域网访问</a></li>
+  <li><a href="#常见问题" id="toc-常见问题" class="nav-link" data-scroll-target="#常见问题"><span class="header-section-number">15.4.5</span> 常见问题</a></li>
+  </ul></li>
+  <li><a href="#内网穿透工具" id="toc-内网穿透工具" class="nav-link" data-scroll-target="#内网穿透工具"><span class="header-section-number">15.5</span> 内网穿透工具</a>
+  <ul class="collapse">
+  <li><a href="#工具对比" id="toc-工具对比" class="nav-link" data-scroll-target="#工具对比"><span class="header-section-number">15.5.1</span> 工具对比</a></li>
+  <li><a href="#ngrok" id="toc-ngrok" class="nav-link" data-scroll-target="#ngrok"><span class="header-section-number">15.5.2</span> ngrok</a></li>
+  <li><a href="#cloudflare-tunnel" id="toc-cloudflare-tunnel" class="nav-link" data-scroll-target="#cloudflare-tunnel"><span class="header-section-number">15.5.3</span> Cloudflare Tunnel</a></li>
+  <li><a href="#cpolar" id="toc-cpolar" class="nav-link" data-scroll-target="#cpolar"><span class="header-section-number">15.5.4</span> cpolar</a></li>
+  <li><a href="#frp自建服务器" id="toc-frp自建服务器" class="nav-link" data-scroll-target="#frp自建服务器"><span class="header-section-number">15.5.5</span> frp（自建服务器）</a></li>
+  </ul></li>
+  <li><a href="#一键启动脚本" id="toc-一键启动脚本" class="nav-link" data-scroll-target="#一键启动脚本"><span class="header-section-number">15.6</span> 一键启动脚本</a>
+  <ul class="collapse">
+  <li><a href="#ngrok-一键启动脚本" id="toc-ngrok-一键启动脚本" class="nav-link" data-scroll-target="#ngrok-一键启动脚本"><span class="header-section-number">15.6.1</span> ngrok 一键启动脚本</a></li>
+  <li><a href="#cloudflare-tunnel-一键启动脚本" id="toc-cloudflare-tunnel-一键启动脚本" class="nav-link" data-scroll-target="#cloudflare-tunnel-一键启动脚本"><span class="header-section-number">15.6.2</span> Cloudflare Tunnel 一键启动脚本</a></li>
+  <li><a href="#完整启动脚本开发服务器-隧道" id="toc-完整启动脚本开发服务器-隧道" class="nav-link" data-scroll-target="#完整启动脚本开发服务器-隧道"><span class="header-section-number">15.6.3</span> 完整启动脚本（开发服务器 + 隧道）</a></li>
+  </ul></li>
+  <li><a href="#域名与-dns-基础" id="toc-域名与-dns-基础" class="nav-link" data-scroll-target="#域名与-dns-基础"><span class="header-section-number">15.7</span> 域名与 DNS 基础</a>
+  <ul class="collapse">
+  <li><a href="#dns域名系统" id="toc-dns域名系统" class="nav-link" data-scroll-target="#dns域名系统"><span class="header-section-number">15.7.1</span> DNS（域名系统）</a></li>
+  <li><a href="#dns-记录类型" id="toc-dns-记录类型" class="nav-link" data-scroll-target="#dns-记录类型"><span class="header-section-number">15.7.2</span> DNS 记录类型</a></li>
+  </ul></li>
+  <li><a href="#https-加密基础" id="toc-https-加密基础" class="nav-link" data-scroll-target="#https-加密基础"><span class="header-section-number">15.8</span> HTTPS 加密基础</a>
+  <ul class="collapse">
+  <li><a href="#对比" id="toc-对比" class="nav-link" data-scroll-target="#对比"><span class="header-section-number">15.8.1</span> 对比</a></li>
+  <li><a href="#为什么需要-https" id="toc-为什么需要-https" class="nav-link" data-scroll-target="#为什么需要-https"><span class="header-section-number">15.8.2</span> 为什么需要 HTTPS？</a></li>
+  </ul></li>
+  <li><a href="#安全就像洋葱" id="toc-安全就像洋葱" class="nav-link" data-scroll-target="#安全就像洋葱"><span class="header-section-number">15.9</span> 安全就像洋葱</a>
+  <ul class="collapse">
+  <li><a href="#最里面那层是-localhost" id="toc-最里面那层是-localhost" class="nav-link" data-scroll-target="#最里面那层是-localhost"><span class="header-section-number">15.9.1</span> 最里面那层是 Localhost</a></li>
+  <li><a href="#中间那层是-局域网" id="toc-中间那层是-局域网" class="nav-link" data-scroll-target="#中间那层是-局域网"><span class="header-section-number">15.9.2</span> 中间那层是 局域网</a></li>
+  <li><a href="#最外面那层是-公网" id="toc-最外面那层是-公网" class="nav-link" data-scroll-target="#最外面那层是-公网"><span class="header-section-number">15.9.3</span> 最外面那层是 公网</a></li>
+  <li><a href="#内网穿透" id="toc-内网穿透" class="nav-link" data-scroll-target="#内网穿透"><span class="header-section-number">15.9.4</span> 内网穿透</a></li>
+  </ul></li>
+  <li><a href="#分享场景决策速查表" id="toc-分享场景决策速查表" class="nav-link" data-scroll-target="#分享场景决策速查表"><span class="header-section-number">15.10</span> 分享场景决策速查表</a></li>
+  <li><a href="#内网穿透安全警告" id="toc-内网穿透安全警告" class="nav-link" data-scroll-target="#内网穿透安全警告"><span class="header-section-number">15.11</span> 内网穿透安全警告</a></li>
+  <li><a href="#让-ai-帮你配置" id="toc-让-ai-帮你配置" class="nav-link" data-scroll-target="#让-ai-帮你配置"><span class="header-section-number">15.12</span> 让 AI 帮你配置</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Localhost 和公网访问</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="images/clipboard-1965953935.png" class="img-fluid" width="350"></p>
+<section id="序言" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="序言"><span class="header-section-number">15.1</span> 序言</h2>
+<p>你看着电脑上完美的网页，想让朋友惊叹一下。你自信地把浏览器地址栏里的 <code>http://localhost:3000</code> 复制发给了微信上的朋友。 一分钟后，朋友回了你一个问号：“打不开啊，什么情况？”</p>
+<p>那一刻，你脸红到了耳根。你终于明白了本地环境和互联网的区别。</p>
+</section>
+<section id="网络层级" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="网络层级"><span class="header-section-number">15.2</span> 网络层级</h2>
+<p>为了解决这个问题，老师傅从 <strong>IP 地址的可达性</strong> 角度，为你划分了三个网络层级：</p>
+<section id="本地回环-localhost-127.0.0.1" class="level3" data-number="15.2.1">
+<h3 data-number="15.2.1" class="anchored" data-anchor-id="本地回环-localhost-127.0.0.1"><span class="header-section-number">15.2.1</span> 本地回环 (Localhost / 127.0.0.1)</h3>
+<p><code>localhost</code> 在计算机网络中被称为<strong>回环地址</strong>，它永远指向<strong>发出请求的设备本身</strong>。 当你把这个链接发给朋友时，他的浏览器会尝试访问<strong>他自己的电脑</strong>。因为他的电脑上并没有运行你的 Next.js 服务，所以浏览器会直接报错”拒绝连接”。这是一个物理隔离的单机环境。</p>
+<p><strong>特点</strong>： - 只有本机能访问 - 无需网络连接 - 最安全的开发环境 - 速度最快</p>
+</section>
+<section id="局域网-lan-intranet" class="level3" data-number="15.2.2">
+<h3 data-number="15.2.2" class="anchored" data-anchor-id="局域网-lan-intranet"><span class="header-section-number">15.2.2</span> 局域网 (LAN / Intranet)</h3>
+<p>这是由你的路由器构建的内部网络。虽然外部互联网无法直接访问，但连接在同一个 WiFi/网线下的设备（如手机、平板）之间是互通的。 全栈开发的一个重要环节是真机调试。你不需要每次都部署到公网，只需要让手机访问你电脑的局域网 IP，就能立刻在真机上测试触摸手势和响应式布局。</p>
+<p><strong>查看 IP</strong>：</p>
+<ul>
+<li><strong>Windows</strong>: 在终端输入 <code>ipconfig</code></li>
+<li><strong>macOS</strong>: 在终端输入 <code>ifconfig</code> 或在系统设置中查看</li>
+<li><strong>Linux</strong>: 输入 <code>ip addr</code> 或 <code>ip a</code>（推荐），或 <code>ifconfig</code>（需安装 net-tools）</li>
+</ul>
+<p>找到 <code>192.168.x.x</code> 或 <code>10.x.x.x</code> 格式的地址。</p>
+<p><strong>访问测试</strong>：在手机浏览器输入 <code>http://192.168.x.x:3000</code>。</p>
+<p><strong>Troubleshooting</strong>：如果无法访问，90% 的情况是因为你的电脑防火墙拦截了入站连接。暂时关闭防火墙或允许 Node.js 通信通常能解决问题。</p>
+</section>
+<section id="广域网-wan-internet" class="level3" data-number="15.2.3">
+<h3 data-number="15.2.3" class="anchored" data-anchor-id="广域网-wan-internet"><span class="header-section-number">15.2.3</span> 广域网 (WAN / Internet)</h3>
+<p>这才是真正的互联网。想要让不同网络环境下的用户（比如住在隔壁城市的朋友）访问你的网页，你需要一个公网 IP。通常情况下，这需要你将代码部署到拥有公网 IP 的云服务器或托管平台上。</p>
+<p><strong>特点</strong>： - 全球可访问 - 需要公网 IP 或域名 - 需要安全配置（HTTPS） - 适合正式发布</p>
+</section>
+</section>
+<section id="分享场景" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="分享场景"><span class="header-section-number">15.3</span> 分享场景</h2>
+<p>你意识到，Localhost 只是开发的起点。想要打破物理隔离，让别人看到或参与你的项目，你需要根据目标受众建立不同的通道：</p>
+<section id="场景一面向用户交付-deployment" class="level3" data-number="15.3.1">
+<h3 data-number="15.3.1" class="anchored" data-anchor-id="场景一面向用户交付-deployment"><span class="header-section-number">15.3.1</span> 场景一：面向用户交付 (Deployment)</h3>
+<p>如果你希望朋友或用户直接<strong>使用</strong>你的产品，你需要进行<strong>应用部署</strong>。 通过将代码构建（Build）并发布到 Vercel、腾讯云 EdgeOne 或传统的云服务器上，你会获得一个公共域名。用户通过域名即可访问应用，无需关心底层代码。</p>
+<p><strong>部署详解</strong></p>
+<p>如何选择部署平台（国内 vs 海外）、配置自定义域名、处理备案问题、申请 HTTPS 证书等详细内容，将在第十三章《生产环境部署与域名配置》中讲解。</p>
+</section>
+<section id="场景二面向开发者协作-git" class="level3" data-number="15.3.2">
+<h3 data-number="15.3.2" class="anchored" data-anchor-id="场景二面向开发者协作-git"><span class="header-section-number">15.3.2</span> 场景二：面向开发者协作 (Git)</h3>
+<p>如果你希望朋友<strong>参与开发</strong>，或者请高手帮你 Review 代码，你需要进行<strong>代码同步</strong>。 通过将源代码推送到 GitHub、Gitee 等代码托管平台，协作者可以将代码拉取（Pull）到他们自己的电脑上。此时，他们在自己的 Localhost 环境运行项目，从而实现跨设备的协同开发。</p>
+</section>
+<section id="场景三快速演示与测试" class="level3" data-number="15.3.3">
+<h3 data-number="15.3.3" class="anchored" data-anchor-id="场景三快速演示与测试"><span class="header-section-number">15.3.3</span> 场景三：快速演示与测试</h3>
+<p>在开发阶段，你可能需要快速给外地朋友看看效果，但又不想正式部署，这时内网穿透工具就派上用场了。</p>
+<p>老师傅告诉你，内网穿透的本质是在你的本地电脑和公网之间打一条隧道。外部用户访问一个临时地址，流量会通过这条隧道转发到你本地电脑上。</p>
+<p>这种方式的优点是快速、无需部署。缺点也很明显：地址会变、速度不稳定、你的电脑必须一直开着。它适合开发阶段的快速演示，但不适合作为长期的访问方式。</p>
+<p>如果你希望产品稳定地被所有人访问，就需要正式的部署方案。</p>
+</section>
+</section>
+<section id="局域网访问配置" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="局域网访问配置"><span class="header-section-number">15.4</span> 局域网访问配置</h2>
+<section id="查看本机-ip-地址" class="level3" data-number="15.4.1">
+<h3 data-number="15.4.1" class="anchored" data-anchor-id="查看本机-ip-地址"><span class="header-section-number">15.4.1</span> 查看本机 IP 地址</h3>
+<p><strong>Windows</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cmd code-with-copy"><code class="sourceCode dosbat"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ipconfig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>找到 <code>IPv4 地址</code>，格式通常是 <code>192.168.x.x</code> 或 <code>10.x.x.x</code>。</p>
+<p><strong>macOS</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ifconfig</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 或</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ipconfig</span> getifaddr en0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Linux</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ip</span> addr show</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 或</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ip</span> a</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="配置-next.js-监听所有网络接口" class="level3" data-number="15.4.2">
+<h3 data-number="15.4.2" class="anchored" data-anchor-id="配置-next.js-监听所有网络接口"><span class="header-section-number">15.4.2</span> 配置 Next.js 监听所有网络接口</h3>
+<p>默认情况下，Next.js 只监听 localhost。要让局域网设备访问，需要配置监听所有网络接口。</p>
+<p><strong>方法 1：使用 –hostname 参数</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run dev <span class="at">--</span> <span class="at">--hostname</span> 0.0.0.0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>方法 2：修改 package.json</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"scripts"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"dev"</span><span class="fu">:</span> <span class="st">"next dev --hostname 0.0.0.0"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>方法 3：配置 next.config.mjs</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">/** </span><span class="an">@type</span><span class="co"> {import('next').NextConfig} */</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> nextConfig <span class="op">=</span> {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">devIndicators</span><span class="op">:</span> {</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">buildActivity</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">buildActivityPosition</span><span class="op">:</span> <span class="st">'bottom-right'</span><span class="op">,</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="im">default</span> nextConfig<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="防火墙配置" class="level3" data-number="15.4.3">
+<h3 data-number="15.4.3" class="anchored" data-anchor-id="防火墙配置"><span class="header-section-number">15.4.3</span> 防火墙配置</h3>
+<p><strong>Windows</strong>： 1. 打开”Windows Defender 防火墙” 2. 点击”允许应用或功能通过 Windows Defender 防火墙” 3. 找到 Node.js，勾选”专用”和”公用” 4. 或点击”允许其他应用”，添加 Node.js</p>
+<p><strong>macOS</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 系统偏好设置 → 安全性与隐私 → 防火墙</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 点击"防火墙选项"，添加 Node.js 并允许传入连接</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Linux (Ubuntu)</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 允许端口 3000</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> ufw allow 3000</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 或允许 Node.js</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> ufw allow from 192.168.0.0/16 to any app nodejs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="测试局域网访问" class="level3" data-number="15.4.4">
+<h3 data-number="15.4.4" class="anchored" data-anchor-id="测试局域网访问"><span class="header-section-number">15.4.4</span> 测试局域网访问</h3>
+<ol type="1">
+<li>启动开发服务器：</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run dev <span class="at">--</span> <span class="at">--hostname</span> 0.0.0.0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="2" type="1">
+<li><p>查看本机 IP 地址（假设是 <code>192.168.1.100</code>）</p></li>
+<li><p>在同一 WiFi 下的手机浏览器中访问：</p></li>
+</ol>
+<pre><code>http://192.168.1.100:3000</code></pre>
+<ol start="4" type="1">
+<li>如果能正常访问，说明配置成功</li>
+</ol>
+</section>
+<section id="常见问题" class="level3" data-number="15.4.5">
+<h3 data-number="15.4.5" class="anchored" data-anchor-id="常见问题"><span class="header-section-number">15.4.5</span> 常见问题</h3>
+<p><strong>问题 1：手机无法访问</strong> - 检查手机和电脑是否在同一 WiFi - 检查防火墙是否允许 Node.js - 检查 IP 地址是否正确 - 尝试关闭防火墙测试</p>
+<p><strong>问题 2：访问很慢</strong> - 检查网络连接 - 检查路由器性能 - 尝试使用网线连接</p>
+<p><strong>问题 3：只能看到首页</strong> - 检查路由配置 - 检查静态资源路径 - 检查 API 路由配置</p>
+</section>
+</section>
+<section id="内网穿透工具" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="内网穿透工具"><span class="header-section-number">15.5</span> 内网穿透工具</h2>
+<section id="工具对比" class="level3" data-number="15.5.1">
+<h3 data-number="15.5.1" class="anchored" data-anchor-id="工具对比"><span class="header-section-number">15.5.1</span> 工具对比</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 14%">
+<col style="width: 20%">
+<col style="width: 14%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>工具</th>
+<th>优点</th>
+<th>缺点</th>
+<th>免费方案</th>
+<th>速度</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ngrok</td>
+<td>简单易用</td>
+<td>免费版限制多</td>
+<td>随机域名</td>
+<td>中等</td>
+</tr>
+<tr class="even">
+<td>Cloudflare Tunnel</td>
+<td>稳定</td>
+<td>配置复杂</td>
+<td>免费</td>
+<td>快</td>
+</tr>
+<tr class="odd">
+<td>cpolar</td>
+<td>国内友好</td>
+<td>限速</td>
+<td>随机域名</td>
+<td>较慢</td>
+</tr>
+<tr class="even">
+<td>frp</td>
+<td>开源</td>
+<td>需要服务器</td>
+<td>需要自建</td>
+<td>取决于服务器</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ngrok" class="level3" data-number="15.5.2">
+<h3 data-number="15.5.2" class="anchored" data-anchor-id="ngrok"><span class="header-section-number">15.5.2</span> ngrok</h3>
+<p><strong>安装</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS (Homebrew)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install ngrok</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Linux</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> https://ngrok-agent.s3.amazonaws.com/ngrok.asc <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/trusted.gpg.d/ngrok.asc <span class="op">&gt;</span>/dev/null</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"deb https://ngrok-agent.s3.amazonaws.com buster main"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/ngrok.list</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> apt install ngrok</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 下载：https://ngrok.com/download</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>配置</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 登录（首次使用）</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> config add-authtoken YOUR_AUTH_TOKEN</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>使用</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 基本使用</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> http 3000</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 自定义子域名（付费）</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> http 3000 <span class="at">--domain</span><span class="op">=</span>myapp.ngrok.io</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 添加密码保护</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> http 3000 <span class="at">--auth</span><span class="op">=</span><span class="st">"username:password"</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 限制访问 IP</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> http 3000 <span class="at">--cidr</span><span class="op">=</span>1.2.3.4/32</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>输出示例</strong>：</p>
+<pre><code>ngrok by @inconshreveable                                                                 (Ctrl+C to quit)
+
+Session Status                online
+Account                       your-email@example.com (Plan: Free)
+Version                       3.x.x
+Region                        United States (us)
+Forwarding                    https://random-name.ngrok-free.app -&gt; http://localhost:3000
+Forwarding                    https://random-name.ngrok-free.app:443 -&gt; http://localhost:3000
+
+Connections                   ttl     opn     rt1     rt5     p50     p90
+                              0       0       0.00    0.00    0.00    0.00</code></pre>
+<p><strong>安全提示</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 添加密码保护</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> http 3000 <span class="at">--auth</span><span class="op">=</span><span class="st">"demo:password123"</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 限制访问 IP（只允许特定 IP 访问）</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> http 3000 <span class="at">--cidr</span><span class="op">=</span>1.2.3.4/32</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="cloudflare-tunnel" class="level3" data-number="15.5.3">
+<h3 data-number="15.5.3" class="anchored" data-anchor-id="cloudflare-tunnel"><span class="header-section-number">15.5.3</span> Cloudflare Tunnel</h3>
+<p><strong>安装</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS (Homebrew)</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install cloudflare/cloudflare/cloudflared</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Linux</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x cloudflared-linux-amd64</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mv cloudflared-linux-amd64 /usr/local/bin/cloudflared</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 下载：https://github.com/cloudflare/cloudflared/releases</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>配置</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 登录</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cloudflared</span> tunnel login</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 创建隧道</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="ex">cloudflared</span> tunnel create my-app</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 配置隧道</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> ~/.cloudflared/config.yml <span class="op">&lt;&lt; EOF</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="st">tunnel: &lt;tunnel-id&gt;</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="st">credentials-file: /home/user/.cloudflared/&lt;tunnel-id&gt;.json</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="st">ingress:</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="st">  - hostname: myapp.example.com</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="st">    service: http://localhost:3000</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="st">  - service: http_status:404</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 启动隧道</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="ex">cloudflared</span> tunnel run</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>快速使用（临时隧道）</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 创建临时隧道（无需配置文件）</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cloudflared</span> tunnel <span class="at">--url</span> http://localhost:3000</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>配置自定义域名</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. 创建隧道</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cloudflared</span> tunnel create my-app</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. 配置 DNS</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="ex">cloudflared</span> tunnel route dns my-app myapp.example.com</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. 创建配置文件</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> ~/.cloudflared/config.yml <span class="op">&lt;&lt; EOF</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="st">tunnel: &lt;tunnel-id&gt;</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="st">credentials-file: /home/user/.cloudflared/&lt;tunnel-id&gt;.json</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="st">ingress:</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="st">  - hostname: myapp.example.com</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="st">    service: http://localhost:3000</span></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="st">  - service: http_status:404</span></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. 启动隧道</span></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="ex">cloudflared</span> tunnel run</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="cpolar" class="level3" data-number="15.5.4">
+<h3 data-number="15.5.4" class="anchored" data-anchor-id="cpolar"><span class="header-section-number">15.5.4</span> cpolar</h3>
+<p><strong>安装</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-L</span> https://www.cpolar.com/static/downloads/install-release-cpolar.sh <span class="kw">|</span> <span class="fu">sudo</span> bash</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Linux</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-L</span> https://www.cpolar.com/static/downloads/install-release-cpolar.sh <span class="kw">|</span> <span class="fu">sudo</span> bash</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 下载：https://www.cpolar.com/download</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>配置</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 登录（首次使用）</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cpolar</span> authtoken YOUR_AUTH_TOKEN</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>使用</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 基本使用</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cpolar</span> http 3000</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 自定义子域名（付费）</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="ex">cpolar</span> http 3000 <span class="at">--subdomain</span><span class="op">=</span>myapp</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 添加密码保护</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="ex">cpolar</span> http 3000 <span class="at">--auth</span><span class="op">=</span><span class="st">"username:password"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>输出示例</strong>：</p>
+<pre><code>cpolar by @bestioer (Ctrl+C to quit)
+
+Tunnel Status       online
+Version             3.x.x
+Visit URL           https://random-name.cpolar.cn
+Visit URL           https://random-name.cpolar.io
+Forwarding          http://localhost:3000 -&gt; https://random-name.cpolar.cn
+
+Web Interface       http://localhost:9200
+Connections         ttl     opn     rt1     rt5     p50     p90
+                    0       0       0.00    0.00    0.00    0.00</code></pre>
+</section>
+<section id="frp自建服务器" class="level3" data-number="15.5.5">
+<h3 data-number="15.5.5" class="anchored" data-anchor-id="frp自建服务器"><span class="header-section-number">15.5.5</span> frp（自建服务器）</h3>
+<p>frp 是一个开源的反向代理工具，需要自己有服务器。</p>
+<p><strong>服务器端配置</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># frps.ini</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="kw">[common]</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="dt">bind_port </span><span class="ot">=</span><span class="st"> </span><span class="dv">7000</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="dt">vhost_http_port </span><span class="ot">=</span><span class="st"> </span><span class="dv">80</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="dt">vhost_https_port </span><span class="ot">=</span><span class="st"> </span><span class="dv">443</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="dt">token </span><span class="ot">=</span><span class="st"> your-secret-token</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>客户端配置</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode ini code-with-copy"><code class="sourceCode ini"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># frpc.ini</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="kw">[common]</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="dt">server_addr </span><span class="ot">=</span><span class="st"> your-server-ip</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="dt">server_port </span><span class="ot">=</span><span class="st"> </span><span class="dv">7000</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="dt">token </span><span class="ot">=</span><span class="st"> your-secret-token</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[web]</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="dt">type </span><span class="ot">=</span><span class="st"> http</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="dt">local_ip </span><span class="ot">=</span><span class="st"> 127.0.0.1</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="dt">local_port </span><span class="ot">=</span><span class="st"> </span><span class="dv">3000</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="dt">custom_domains </span><span class="ot">=</span><span class="st"> myapp.example.com</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>使用</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 服务器端</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./frps</span> <span class="at">-c</span> frps.ini</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 客户端</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./frpc</span> <span class="at">-c</span> frpc.ini</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="一键启动脚本" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="一键启动脚本"><span class="header-section-number">15.6</span> 一键启动脚本</h2>
+<section id="ngrok-一键启动脚本" class="level3" data-number="15.6.1">
+<h3 data-number="15.6.1" class="anchored" data-anchor-id="ngrok-一键启动脚本"><span class="header-section-number">15.6.1</span> ngrok 一键启动脚本</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co"># scripts/tunnel-ngrok.sh</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"启动 ngrok 隧道..."</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 检查端口是否在使用</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="ex">lsof</span> <span class="at">-Pi</span> :3000 <span class="at">-sTCP:LISTEN</span> <span class="at">-t</span> <span class="op">&gt;</span>/dev/null <span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"✓ 端口 3000 已在使用"</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"✗ 端口 3000 未在使用，请先启动开发服务器"</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">exit</span> 1</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 启动 ngrok</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"正在启动 ngrok..."</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> http 3000 <span class="at">--region</span><span class="op">=</span>us</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 或添加密码保护</span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="co"># ngrok http 3000 --auth="demo:password123"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>使用</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x scripts/tunnel-ngrok.sh</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/tunnel-ngrok.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="cloudflare-tunnel-一键启动脚本" class="level3" data-number="15.6.2">
+<h3 data-number="15.6.2" class="anchored" data-anchor-id="cloudflare-tunnel-一键启动脚本"><span class="header-section-number">15.6.2</span> Cloudflare Tunnel 一键启动脚本</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co"># scripts/tunnel-cloudflare.sh</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"启动 Cloudflare Tunnel..."</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 检查端口是否在使用</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="ex">lsof</span> <span class="at">-Pi</span> :3000 <span class="at">-sTCP:LISTEN</span> <span class="at">-t</span> <span class="op">&gt;</span>/dev/null <span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"✓ 端口 3000 已在使用"</span></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"✗ 端口 3000 未在使用，请先启动开发服务器"</span></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">exit</span> 1</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 启动临时隧道</span></span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"正在启动 Cloudflare Tunnel..."</span></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a><span class="ex">cloudflared</span> tunnel <span class="at">--url</span> http://localhost:3000</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>使用</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x scripts/tunnel-cloudflare.sh</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/tunnel-cloudflare.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="完整启动脚本开发服务器-隧道" class="level3" data-number="15.6.3">
+<h3 data-number="15.6.3" class="anchored" data-anchor-id="完整启动脚本开发服务器-隧道"><span class="header-section-number">15.6.3</span> 完整启动脚本（开发服务器 + 隧道）</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="co"># scripts/dev-with-tunnel.sh</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"启动开发服务器和隧道..."</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 启动开发服务器</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"启动 Next.js 开发服务器..."</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run dev <span class="at">--</span> <span class="at">--hostname</span> 0.0.0.0 <span class="kw">&amp;</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="va">DEV_PID</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 等待服务器启动</span></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 5</span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 检查服务器是否启动成功</span></span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="ot">! </span><span class="ex">lsof</span> <span class="at">-Pi</span> :3000 <span class="at">-sTCP:LISTEN</span> <span class="at">-t</span> <span class="op">&gt;</span>/dev/null <span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"✗ 开发服务器启动失败"</span></span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">exit</span> 1</span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"✓ 开发服务器已启动在 http://localhost:3000"</span></span>
+<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-22"><a href="#cb31-22" aria-hidden="true" tabindex="-1"></a><span class="co"># 获取本机 IP</span></span>
+<span id="cb31-23"><a href="#cb31-23" aria-hidden="true" tabindex="-1"></a><span class="va">LOCAL_IP</span><span class="op">=</span><span class="va">$(</span><span class="ex">ipconfig</span> getifaddr en0 <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="ex">ipconfig</span> getifaddr en1 <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"192.168.x.x"</span><span class="va">)</span></span>
+<span id="cb31-24"><a href="#cb31-24" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"✓ 局域网访问: http://</span><span class="va">$LOCAL_IP</span><span class="st">:3000"</span></span>
+<span id="cb31-25"><a href="#cb31-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-26"><a href="#cb31-26" aria-hidden="true" tabindex="-1"></a><span class="co"># 启动隧道</span></span>
+<span id="cb31-27"><a href="#cb31-27" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"正在启动 ngrok 隧道..."</span></span>
+<span id="cb31-28"><a href="#cb31-28" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> http 3000 <span class="at">--region</span><span class="op">=</span>us <span class="kw">&amp;</span></span>
+<span id="cb31-29"><a href="#cb31-29" aria-hidden="true" tabindex="-1"></a><span class="va">TUNNEL_PID</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb31-30"><a href="#cb31-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-31"><a href="#cb31-31" aria-hidden="true" tabindex="-1"></a><span class="co"># 等待 ngrok 启动</span></span>
+<span id="cb31-32"><a href="#cb31-32" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 3</span>
+<span id="cb31-33"><a href="#cb31-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-34"><a href="#cb31-34" aria-hidden="true" tabindex="-1"></a><span class="co"># 捕获 Ctrl+C 信号</span></span>
+<span id="cb31-35"><a href="#cb31-35" aria-hidden="true" tabindex="-1"></a><span class="bu">trap</span> <span class="st">"echo '停止所有服务...'; kill </span><span class="va">$DEV_PID</span><span class="st"> </span><span class="va">$TUNNEL_PID</span><span class="st">; exit"</span> INT</span>
+<span id="cb31-36"><a href="#cb31-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-37"><a href="#cb31-37" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"✓ 所有服务已启动"</span></span>
+<span id="cb31-38"><a href="#cb31-38" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"按 Ctrl+C 停止所有服务"</span></span>
+<span id="cb31-39"><a href="#cb31-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-40"><a href="#cb31-40" aria-hidden="true" tabindex="-1"></a><span class="co"># 保持脚本运行</span></span>
+<span id="cb31-41"><a href="#cb31-41" aria-hidden="true" tabindex="-1"></a><span class="bu">wait</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>使用</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x scripts/dev-with-tunnel.sh</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./scripts/dev-with-tunnel.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="域名与-dns-基础" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="域名与-dns-基础"><span class="header-section-number">15.7</span> 域名与 DNS 基础</h2>
+<p>老师傅给你解释了一个你一直没想通的问题：为什么输入 <code>facebook.com</code> 就能访问到网站，而不是一串数字 IP 地址？</p>
+<section id="dns域名系统" class="level3" data-number="15.7.1">
+<h3 data-number="15.7.1" class="anchored" data-anchor-id="dns域名系统"><span class="header-section-number">15.7.1</span> DNS（域名系统）</h3>
+<p><strong>DNS（域名系统）</strong> 就像是互联网的电话簿：</p>
+<pre><code>你输入: facebook.com
+    ↓
+DNS 查询: 这个域名对应的 IP 是多少？
+    ↓
+返回: 31.13.65.36
+    ↓
+浏览器连接到这个 IP</code></pre>
+<p>没有 DNS，你得记住每个网站的 IP 地址（比如 <code>104.16.86.122</code>）。DNS 让你只需要记住人类友好的域名。</p>
+</section>
+<section id="dns-记录类型" class="level3" data-number="15.7.2">
+<h3 data-number="15.7.2" class="anchored" data-anchor-id="dns-记录类型"><span class="header-section-number">15.7.2</span> DNS 记录类型</h3>
+<p><strong>A 记录</strong>： - 用途：将域名指向 IPv4 地址 - 示例：<code>myapp.com</code> → <code>192.0.2.1</code></p>
+<p><strong>CNAME 记录</strong>： - 用途：将域名指向另一个域名 - 示例：<code>www.myapp.com</code> → <code>myapp.com</code></p>
+<p><strong>MX 记录</strong>： - 用途：邮件服务器 - 示例：<code>myapp.com</code> → <code>mail.myapp.com</code></p>
+<p><strong>TXT 记录</strong>： - 用途：文本信息（验证、SPF、DKIM） - 示例：<code>myapp.com</code> → <code>"v=spf1 include:_spf.google.com ~all"</code></p>
+<p><strong>后续详解</strong></p>
+<p>域名购买、DNS 解析配置（A 记录/CNAME 记录）、HTTPS 证书申请等详细操作，将在第十三章《生产环境部署与域名配置》中讲解。</p>
+</section>
+</section>
+<section id="https-加密基础" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="https-加密基础"><span class="header-section-number">15.8</span> HTTPS 加密基础</h2>
+<p>老师傅强调了另一个重要概念：<strong>HTTP vs HTTPS</strong>。</p>
+<section id="对比" class="level3" data-number="15.8.1">
+<h3 data-number="15.8.1" class="anchored" data-anchor-id="对比"><span class="header-section-number">15.8.1</span> 对比</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>协议</th>
+<th>传输方式</th>
+<th>安全性</th>
+<th>浏览器显示</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HTTP</td>
+<td>明文传输</td>
+<td>易被窃听</td>
+<td>⚠️ “不安全”</td>
+</tr>
+<tr class="even">
+<td>HTTPS</td>
+<td>加密传输</td>
+<td>安全可靠</td>
+<td>🔒 锁图标</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="为什么需要-https" class="level3" data-number="15.8.2">
+<h3 data-number="15.8.2" class="anchored" data-anchor-id="为什么需要-https"><span class="header-section-number">15.8.2</span> 为什么需要 HTTPS？</h3>
+<p><strong>防止窃听</strong>：HTTP 传输的数据是明文，公共 WiFi 下容易被截获密码</p>
+<p><strong>防止篡改</strong>：确保用户收到的内容没有被中间人修改</p>
+<p><strong>信任标识</strong>：浏览器对 HTTP 网站显示”不安全”警告</p>
+<p>现代托管平台（Vercel、Netlify、Cloudflare Pages）默认提供 HTTPS。使用自己的服务器时，需要申请 SSL 证书（Let’s Encrypt 提供免费证书）。</p>
+</section>
+</section>
+<section id="安全就像洋葱" class="level2" data-number="15.9">
+<h2 data-number="15.9" class="anchored" data-anchor-id="安全就像洋葱"><span class="header-section-number">15.9</span> 安全就像洋葱</h2>
+<p>老师傅用了一个你可能听过的比喻：<strong>安全就像洋葱，是一层一层的</strong>。</p>
+<section id="最里面那层是-localhost" class="level3" data-number="15.9.1">
+<h3 data-number="15.9.1" class="anchored" data-anchor-id="最里面那层是-localhost"><span class="header-section-number">15.9.1</span> 最里面那层是 Localhost</h3>
+<p>只有你自己能碰到的代码。这就像你在自己家里写日记，门锁着，窗户关着，就算写得再烂、再有漏洞，外人也看不到。这是最安全的开发环境。</p>
+<p><strong>安全措施</strong>： - 无需网络 - 无需认证 - 无需加密</p>
+</section>
+<section id="中间那层是-局域网" class="level3" data-number="15.9.2">
+<h3 data-number="15.9.2" class="anchored" data-anchor-id="中间那层是-局域网"><span class="header-section-number">15.9.2</span> 中间那层是 局域网</h3>
+<p>你打开了家门，让同一栋楼里的朋友进来坐坐。这时候要注意了：你信任这些朋友，但还是要知道谁在你家。演示完后记得”关门”（恢复防火墙设置）。</p>
+<p><strong>安全措施</strong>： - 基础认证（可选） - 防火墙配置 - 网络隔离 - 访问日志（可选）</p>
+</section>
+<section id="最外面那层是-公网" class="level3" data-number="15.9.3">
+<h3 data-number="15.9.3" class="anchored" data-anchor-id="最外面那层是-公网"><span class="header-section-number">15.9.3</span> 最外面那层是 公网</h3>
+<p>你把东西放到了广场上，任何人都能走过来看。这时候你必须加密（HTTPS），必须验明正身（身份验证），绝对不能把保险箱钥匙也放在广场上。</p>
+<p><strong>安全措施</strong>： - HTTPS 加密 - 身份验证 - 权限控制 - 防止常见攻击 - 定期审计 - 备份策略</p>
+</section>
+<section id="内网穿透" class="level3" data-number="15.9.4">
+<h3 data-number="15.9.4" class="anchored" data-anchor-id="内网穿透"><span class="header-section-number">15.9.4</span> 内网穿透</h3>
+<p>就像是在你家墙上临时凿了个洞，让外面的朋友能看一眼。洞凿完了记得补上，别把洞开着过夜。</p>
+<p><strong>安全措施</strong>： - 密码保护 - IP 白名单 - 临时使用 - 演示完成后立即关闭 - 不传输敏感数据</p>
+<p>弄懂了这些，你不再执着于发 <code>localhost</code> 的链接。当你准备好把应用正式发布给全世界时，第十三章将带你完成域名购买、DNS 配置、HTTPS 证书申请等上线必备步骤。而现在，你转身投入到了 <strong>Git</strong> 深入的学习中——因为在发布之前，首先要解决的是代码的安全管理与版本同步。</p>
+</section>
+</section>
+<section id="分享场景决策速查表" class="level2" data-number="15.10">
+<h2 data-number="15.10" class="anchored" data-anchor-id="分享场景决策速查表"><span class="header-section-number">15.10</span> 分享场景决策速查表</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>目标受众</th>
+<th>推荐方案</th>
+<th>工具</th>
+<th>成本</th>
+<th>时长</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>自己（多设备）</td>
+<td>局域网访问</td>
+<td>-</td>
+<td>免费</td>
+<td>临时</td>
+</tr>
+<tr class="even">
+<td>朋友演示</td>
+<td>内网穿透</td>
+<td>ngrok/cpolar</td>
+<td>免费</td>
+<td>几小时</td>
+</tr>
+<tr class="odd">
+<td>用户使用</td>
+<td>应用部署</td>
+<td>Vercel/云服务器</td>
+<td>付费</td>
+<td>长期</td>
+</tr>
+<tr class="even">
+<td>开发者协作</td>
+<td>代码托管</td>
+<td>GitHub</td>
+<td>免费</td>
+<td>长期</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="内网穿透安全警告" class="level2" data-number="15.11">
+<h2 data-number="15.11" class="anchored" data-anchor-id="内网穿透安全警告"><span class="header-section-number">15.11</span> 内网穿透安全警告</h2>
+<p><strong>使用内网穿透时</strong>：</p>
+<ul>
+<li>⚠️ 告诉 AI 添加密码保护，限制访问 IP</li>
+<li>⚠️ 演示完成后立即关闭隧道</li>
+<li>⚠️ 不要传输敏感数据（密码、Token）</li>
+<li>⚠️ 不要暴露管理后台</li>
+<li>⚠️ 不要在公网环境下使用开发数据库</li>
+<li>⚠️ 定期更换临时地址</li>
+<li>⚠️ 监控访问日志</li>
+</ul>
+<p><strong>安全配置示例</strong>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ngrok - 添加密码保护</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> http 3000 <span class="at">--auth</span><span class="op">=</span><span class="st">"demo:password123"</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ngrok - 限制访问 IP</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ngrok</span> http 3000 <span class="at">--cidr</span><span class="op">=</span>1.2.3.4/32</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Cloudflare - 配置访问规则</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 在 Cloudflare Dashboard 中配置 Access Policy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="让-ai-帮你配置" class="level2" data-number="15.12">
+<h2 data-number="15.12" class="anchored" data-anchor-id="让-ai-帮你配置"><span class="header-section-number">15.12</span> 让 AI 帮你配置</h2>
+<p><strong>提示词模板</strong>：</p>
+<pre><code>请帮我配置内网穿透，让本地开发服务器可被公网访问。
+
+本地信息：
+- 开发服务器运行在 http://localhost:3000
+- 操作系统：macOS
+- 想要使用的工具：ngrok
+
+要求：
+1. 提供 ngrok 安装步骤
+2. 提供启动命令
+3. 添加密码保护
+4. 限制访问 IP（只允许特定 IP）
+5. 提供停止隧道的命令
+6. 提供安全注意事项</code></pre>
+<p><strong>多工具对比提示词</strong>：</p>
+<pre><code>请帮我比较以下内网穿透工具：
+
+工具列表：
+1. ngrok
+2. Cloudflare Tunnel
+3. cpolar
+4. frp
+
+对比维度：
+1. 安装难度
+2. 配置复杂度
+3. 免费方案限制
+4. 速度和稳定性
+5. 安全功能
+6. 国内访问速度
+
+根据我的需求推荐最适合的工具：
+- 需要快速演示给朋友
+- 主要在国内使用
+- 需要密码保护
+- 不需要自定义域名</code></pre>
+<hr>
+<p><strong>核心提示</strong></p>
+<p>内网穿透是开发阶段的临时方案，适合快速演示和测试。如果需要长期稳定的服务，请选择正式的部署方案。记住：<strong>安全永远是第一位的，即使是临时演示也要注意保护敏感信息。</strong></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter13.html" class="pagination-link" aria-label="测试框架">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">测试框架</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter15.html" class="pagination-link" aria-label="Git 版本控制与跨平台协作![](images/clipboard-3653818563.png){width=&quot;350&quot;}">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作<img src="images/clipboard-3653818563.png" class="img-fluid" width="350"></span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

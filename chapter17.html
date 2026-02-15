@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>18&nbsp; 域名、DNS和HTTPS – VibeCoding</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter18.html" rel="next">
+<link href="./chapter16.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter17.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">VibeCoding</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">前言</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">从搬一块砖到造一栋房</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">从需求到 Prompt：让 AI 听懂你的话</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">从代码到产品：迭代与优化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">实战：从 0 到 1 开发个人工具</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">环境搭建和代码运行基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">开发工具和 AI 调教指南</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">产品思维与文档驱动</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">项目开发基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">界面(UI)和交互(UX)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">数据持久化和数据库</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">后端API开发</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">安全与用户认证</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">测试框架</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Localhost 和公网访问</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作<img src="images/clipboard-3653818563.png" class="img-fluid" width="350"></span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">云服务器运维和项目部署</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Seo, 分享 和数据统计</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">用户反馈和产品迭代</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">实践</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#序言" id="toc-序言" class="nav-link active" data-scroll-target="#序言"><span class="header-section-number">18.1</span> 序言</a></li>
+  <li><a href="#域名购买和dns配置" id="toc-域名购买和dns配置" class="nav-link" data-scroll-target="#域名购买和dns配置"><span class="header-section-number">18.2</span> 域名购买和DNS配置</a>
+  <ul class="collapse">
+  <li><a href="#什么是域名" id="toc-什么是域名" class="nav-link" data-scroll-target="#什么是域名"><span class="header-section-number">18.2.1</span> 什么是域名？</a></li>
+  <li><a href="#域名购买指南" id="toc-域名购买指南" class="nav-link" data-scroll-target="#域名购买指南"><span class="header-section-number">18.2.2</span> 域名购买指南</a></li>
+  <li><a href="#域名结构" id="toc-域名结构" class="nav-link" data-scroll-target="#域名结构"><span class="header-section-number">18.2.3</span> 域名结构</a></li>
+  <li><a href="#dns-解析实战" id="toc-dns-解析实战" class="nav-link" data-scroll-target="#dns-解析实战"><span class="header-section-number">18.2.4</span> DNS 解析实战</a></li>
+  <li><a href="#绑定域名到部署平台" id="toc-绑定域名到部署平台" class="nav-link" data-scroll-target="#绑定域名到部署平台"><span class="header-section-number">18.2.5</span> 绑定域名到部署平台</a></li>
+  <li><a href="#验证-https-是否生效" id="toc-验证-https-是否生效" class="nav-link" data-scroll-target="#验证-https-是否生效"><span class="header-section-number">18.2.6</span> 验证 HTTPS 是否生效</a></li>
+  <li><a href="#让-ai-帮你配置" id="toc-让-ai-帮你配置" class="nav-link" data-scroll-target="#让-ai-帮你配置"><span class="header-section-number">18.2.7</span> 让 AI 帮你配置</a></li>
+  </ul></li>
+  <li><a href="#备案和访问问题解决" id="toc-备案和访问问题解决" class="nav-link" data-scroll-target="#备案和访问问题解决"><span class="header-section-number">18.3</span> 备案和访问问题解决</a>
+  <ul class="collapse">
+  <li><a href="#备案-vs-免备案选择策略" id="toc-备案-vs-免备案选择策略" class="nav-link" data-scroll-target="#备案-vs-免备案选择策略"><span class="header-section-number">18.3.1</span> 备案 vs 免备案选择策略</a></li>
+  <li><a href="#国内平台访问限制" id="toc-国内平台访问限制" class="nav-link" data-scroll-target="#国内平台访问限制"><span class="header-section-number">18.3.2</span> 国内平台访问限制</a></li>
+  <li><a href="#http-状态码诊断" id="toc-http-状态码诊断" class="nav-link" data-scroll-target="#http-状态码诊断"><span class="header-section-number">18.3.3</span> HTTP 状态码诊断</a></li>
+  <li><a href="#解决方案" id="toc-解决方案" class="nav-link" data-scroll-target="#解决方案"><span class="header-section-number">18.3.4</span> 解决方案</a></li>
+  <li><a href="#让-ai-帮你诊断" id="toc-让-ai-帮你诊断" class="nav-link" data-scroll-target="#让-ai-帮你诊断"><span class="header-section-number">18.3.5</span> 让 AI 帮你诊断</a></li>
+  <li><a href="#常见问题排查" id="toc-常见问题排查" class="nav-link" data-scroll-target="#常见问题排查"><span class="header-section-number">18.3.6</span> 常见问题排查</a></li>
+  <li><a href="#总结" id="toc-总结" class="nav-link" data-scroll-target="#总结"><span class="header-section-number">18.3.7</span> 总结</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="images/clipboard-1253318747.png" class="img-fluid" width="350"></p>
+<section id="序言" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="序言"><span class="header-section-number">18.1</span> 序言</h2>
+<p>你准备把自己的项目部署到公网上。如果你用海外平台（如 Vercel），得到的链接可以直接访问，但国内朋友打开会很慢。如果你用国内平台（如腾讯云 EdgeOne Pages 或阿里云 ESA 函数和 Pages），情况会稍微复杂一点。</p>
+<p>老师傅告诉你，国内平台出于内容合规的要求，对默认域名的访问有限制。以 EdgeOne Pages 为例，它提供了三种加速区域可选：</p>
+<ul>
+<li><p><strong>中国大陆可用区</strong>：速度最快，但添加自定义域名<strong>必须完成 ICP 备案</strong>，否则只能用 3 小时有效期的预览链接</p></li>
+<li><p><strong>全球可用区（含中国大陆）</strong>：同样需要备案，预览链接也只有 3 小时有效期</p></li>
+<li><p><strong>全球可用区（不含中国大陆）</strong>：<strong>无需备案</strong>，非中国大陆网络可直接访问，但国内访问会受限</p></li>
+</ul>
+<p>你选择了<strong>全球可用区（不含中国大陆）</strong>，这样不用等备案就能立刻上线。老师傅提醒你：虽然这个区域的默认域名有访问限制，但<strong>绑定自定义域名后就可以正常访问了</strong>，而且不需要备案。</p>
+<p>当你把部署平台分配的默认域名发给朋友时，他们却截图告诉你：<strong>403</strong> 或打不开。你慌了，以为自己部署失败了。老师傅借机给你快速科普了 <strong>HTTP 状态码</strong> 的常识——遇到报错别慌，<strong>只看第一位数字</strong>，就能判断是谁的锅：</p>
+<ul>
+<li><p><strong>2xx (如 200 OK)</strong>：<strong>成功</strong>。一切正常，双方都很愉快。</p></li>
+<li><p><strong>3xx (如 301 Moved)</strong>：<strong>重定向</strong>。搬家了，去新地址找。</p></li>
+<li><p><strong>4xx (如 404/403)</strong>：<strong>客户端错误（你的错）</strong>。</p>
+<ul>
+<li><p><code>404</code>：你拨打的电话是空号（地址输错了）。</p></li>
+<li><p><code>403</code>：你打通了但被挂断了（没权限访问）。</p></li>
+</ul></li>
+<li><p><strong>5xx (如 500/502)</strong>：<strong>服务器错误（它的错）</strong>。代码炸了，或者服务器宕机了。</p></li>
+</ul>
+<p>原来，这次的 403 是因为国内平台的默认域名为了<strong>内容合规</strong>，默认开启了鉴权保护。 你明白了：<strong>想给别人稳定地看，必须绑定一个属于你自己的自定义域名。</strong></p>
+<hr>
+</section>
+<section id="域名购买和dns配置" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="域名购买和dns配置"><span class="header-section-number">18.2</span> 域名购买和DNS配置</h2>
+<p>老师傅说：“既然默认域名用不了，那咱们就买个自己的域名。”</p>
+<section id="什么是域名" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="什么是域名"><span class="header-section-number">18.2.1</span> 什么是域名？</h3>
+<p><strong>域名</strong>就是你在互联网上的”门牌号”。就像你的家庭地址一样，有了域名，别人就能通过一个好记的名字访问你的网站。</p>
+<p>老师傅给你打了个比方：</p>
+<pre><code>IP 地址（如 192.168.1.1）= 身份证号码
+域名（如 example.com）= 你的名字</code></pre>
+<p>你不可能每次都让别人记身份证号码，所以需要一个好记的名字——这就是域名。</p>
+</section>
+<section id="域名购买指南" class="level3" data-number="18.2.2">
+<h3 data-number="18.2.2" class="anchored" data-anchor-id="域名购买指南"><span class="header-section-number">18.2.2</span> 域名购买指南</h3>
+<section id="去哪里买域名" class="level4" data-number="18.2.2.1">
+<h4 data-number="18.2.2.1" class="anchored" data-anchor-id="去哪里买域名"><span class="header-section-number">18.2.2.1</span> 去哪里买域名？</h4>
+<p>老师傅给你推荐了几个主流的域名注册商：</p>
+<p><strong>国内注册商：</strong></p>
+<ul>
+<li><strong>阿里云（万网）</strong>：国内最大，域名管理方便，备案一站式服务</li>
+<li><strong>腾讯云（DNSPod）</strong>：与腾讯云生态集成好，DNS 解析快</li>
+<li><strong>易名中国</strong>：老牌域名服务商，域名资源丰富</li>
+</ul>
+<p><strong>海外注册商：</strong></p>
+<ul>
+<li><strong>Cloudflare</strong>：提供免费 DNS 服务，价格透明，无隐形收费</li>
+<li><strong>Namecheap</strong>：价格便宜，界面友好，续费价格稳定</li>
+<li><strong>GoDaddy</strong>：全球最大，但价格相对较高，经常有促销</li>
+</ul>
+<p>老师傅说：“如果你主要面向国内用户，选阿里云或腾讯云；如果面向海外，选 Cloudflare 或 Namecheap。”</p>
+</section>
+<section id="如何选择域名" class="level4" data-number="18.2.2.2">
+<h4 data-number="18.2.2.2" class="anchored" data-anchor-id="如何选择域名"><span class="header-section-number">18.2.2.2</span> 如何选择域名？</h4>
+<p>老师傅告诉你，选择域名时要考虑几个因素：</p>
+<p><strong>1. 品牌策略</strong></p>
+<ul>
+<li><strong>短</strong>：越短越好，容易记忆（如 <code>google.com</code>）</li>
+<li><strong>易记</strong>：朗朗上口，一听就记住（如 <code>taobao.com</code>）</li>
+<li><strong>易拼写</strong>：避免复杂的拼写和生僻字（如 <code>qq.com</code>）</li>
+<li><strong>易输入</strong>：避免容易打错的字符（如避免 <code>-</code>、数字）</li>
+</ul>
+<p><strong>2. 顶级域名选择</strong></p>
+<p>老师傅给你列了几个常见的顶级域名：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>顶级域名</th>
+<th>特点</th>
+<th>适合场景</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.com</code></td>
+<td>全球最流行，信任度高</td>
+<td>商业项目、国际化</td>
+</tr>
+<tr class="even">
+<td><code>.cn</code></td>
+<td>国内备案必须，国内访问快</td>
+<td>面向国内用户</td>
+</tr>
+<tr class="odd">
+<td><code>.io</code></td>
+<td>科技感强，适合开发者项目</td>
+<td>技术产品、工具</td>
+</tr>
+<tr class="even">
+<td><code>.net</code></td>
+<td>早期网络相关域名</td>
+<td>网络服务</td>
+</tr>
+<tr class="odd">
+<td><code>.org</code></td>
+<td>非营利组织常用</td>
+<td>开源项目、社区</td>
+</tr>
+<tr class="even">
+<td><code>.me</code></td>
+<td>个人化，适合个人项目</td>
+<td>个人博客、作品集</td>
+</tr>
+</tbody>
+</table>
+<p>老师傅说：“如果你不确定，<code>.com</code> 永远是最安全的选择。”</p>
+<p><strong>3. 续费成本</strong></p>
+<p>很多注册商首年很便宜，但续费价格很高。老师傅提醒你：</p>
+<ul>
+<li>查看续费价格，不要只看首年价格</li>
+<li>一些特殊域名（如 <code>.io</code>、<code>.ai</code>）续费较贵</li>
+<li>避免使用”免费域名”，后面可能有各种限制</li>
+</ul>
+<p><strong>4. 域名可用性检查</strong></p>
+<p>你想好的域名可能已经被别人注册了。老师傅建议你：</p>
+<ul>
+<li>在注册商网站搜索域名可用性</li>
+<li>如果被注册，看看是否有类似的可选</li>
+<li>可以尝试加前缀或后缀（如 <code>myapp.com</code> → <code>getmyapp.com</code>）</li>
+</ul>
+</section>
+<section id="购买步骤" class="level4" data-number="18.2.2.3">
+<h4 data-number="18.2.2.3" class="anchored" data-anchor-id="购买步骤"><span class="header-section-number">18.2.2.3</span> 购买步骤</h4>
+<p>以阿里云为例，老师傅给你演示了购买步骤：</p>
+<ol type="1">
+<li><strong>搜索域名</strong>：在阿里云首页搜索你想买的域名</li>
+<li><strong>选择注册时长</strong>：通常 1-10 年，越久越便宜</li>
+<li><strong>添加购物车</strong>：确认价格，添加到购物车</li>
+<li><strong>填写信息</strong>：填写域名注册信息（真实信息，后续可能用于备案）</li>
+<li><strong>支付</strong>：完成支付，域名就属于你了</li>
+</ol>
+<p>老师傅提醒你：“注册信息一定要真实，后续如果需要备案，会核对这些信息。”</p>
+</section>
+</section>
+<section id="域名结构" class="level3" data-number="18.2.3">
+<h3 data-number="18.2.3" class="anchored" data-anchor-id="域名结构"><span class="header-section-number">18.2.3</span> 域名结构</h3>
+<p>老师傅给你画了个图，解释域名的结构：</p>
+<pre><code>    www    .    myapp    .    com
+    ↓       ↓      ↓       ↓      ↓
+  子域名   .  二级域名  .  顶级域名</code></pre>
+<p><strong>组成部分：</strong></p>
+<ul>
+<li><strong>顶级域名（TLD）</strong>：<code>.com</code>、<code>.cn</code>、<code>.io</code> 等</li>
+<li><strong>二级域名</strong>：<code>myapp</code>（你购买的部分）</li>
+<li><strong>子域名</strong>：<code>www</code>、<code>api</code>、<code>blog</code> 等（可以自由创建）</li>
+</ul>
+<p><strong>常见的子域名：</strong></p>
+<ul>
+<li><code>www</code>：主网站（如 <code>www.example.com</code>）</li>
+<li><code>api</code>：API 服务（如 <code>api.example.com</code>）</li>
+<li><code>blog</code>：博客（如 <code>blog.example.com</code>）</li>
+<li><code>admin</code>：管理后台（如 <code>admin.example.com</code>）</li>
+<li><code>app</code>：应用（如 <code>app.example.com</code>）</li>
+</ul>
+<p>老师傅说：“你可以创建无限个子域名，全部指向不同的服务。”</p>
+</section>
+<section id="dns-解析实战" class="level3" data-number="18.2.4">
+<h3 data-number="18.2.4" class="anchored" data-anchor-id="dns-解析实战"><span class="header-section-number">18.2.4</span> DNS 解析实战</h3>
+<section id="什么是-dns" class="level4" data-number="18.2.4.1">
+<h4 data-number="18.2.4.1" class="anchored" data-anchor-id="什么是-dns"><span class="header-section-number">18.2.4.1</span> 什么是 DNS？</h4>
+<p><strong>DNS（Domain Name System，域名系统）</strong>就是互联网的”电话本”。当你访问 <code>www.example.com</code> 时，DNS 会把它转换成 IP 地址（如 <code>192.168.1.1</code>），然后浏览器才能找到服务器。</p>
+<p>老师傅说：“DNS 解析就是把域名翻译成 IP 地址的过程。”</p>
+</section>
+<section id="dns-记录类型" class="level4" data-number="18.2.4.2">
+<h4 data-number="18.2.4.2" class="anchored" data-anchor-id="dns-记录类型"><span class="header-section-number">18.2.4.2</span> DNS 记录类型</h4>
+<p>DNS 有多种记录类型，老师傅给你讲了两种最常用的：</p>
+<p><strong>1. A 记录</strong></p>
+<p><strong>A 记录</strong>直接指向一个 IP 地址。</p>
+<pre><code>www.example.com → 192.168.1.1</code></pre>
+<p><strong>使用场景</strong>： - 你有自己的云服务器（如阿里云 ECS、腾讯云 CVM） - 你知道服务器的公网 IP 地址</p>
+<p><strong>示例</strong>：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>主机记录</th>
+<th>记录类型</th>
+<th>记录值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>@</code></td>
+<td>A</td>
+<td>192.168.1.1</td>
+</tr>
+<tr class="even">
+<td><code>www</code></td>
+<td>A</td>
+<td>192.168.1.1</td>
+</tr>
+</tbody>
+</table>
+<p><code>@</code> 表示根域名，<code>www</code> 表示 <code>www.example.com</code>。</p>
+<p><strong>2. CNAME 记录</strong></p>
+<p><strong>CNAME 记录</strong>指向另一个域名（别名）。</p>
+<pre><code>www.example.com → vercel.app</code></pre>
+<p><strong>使用场景</strong>： - 使用部署平台（如 Vercel、EdgeOne Pages） - 指向其他域名服务（如 CDN）</p>
+<p><strong>示例</strong>：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>主机记录</th>
+<th>记录类型</th>
+<th>记录值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>www</code></td>
+<td>CNAME</td>
+<td>my-app.vercel.app</td>
+</tr>
+</tbody>
+</table>
+<p>老师傅说：“如果你用部署平台，通常需要配置 CNAME 记录。”</p>
+</section>
+<section id="配置-dns-解析" class="level4" data-number="18.2.4.3">
+<h4 data-number="18.2.4.3" class="anchored" data-anchor-id="配置-dns-解析"><span class="header-section-number">18.2.4.3</span> 配置 DNS 解析</h4>
+<p>老师傅以阿里云为例，给你演示了如何配置 DNS 解析：</p>
+<p><strong>步骤 1：登录 DNS 管理控制台</strong></p>
+<p>登录阿里云，进入”云解析 DNS”控制台。</p>
+<p><strong>步骤 2：选择域名</strong></p>
+<p>找到你刚购买的域名，点击”解析设置”。</p>
+<p><strong>步骤 3：添加解析记录</strong></p>
+<p>点击”添加记录”，填写以下信息：</p>
+<ul>
+<li><strong>记录类型</strong>：选择 <code>A</code> 或 <code>CNAME</code></li>
+<li><strong>主机记录</strong>：填写 <code>@</code>（根域名）或 <code>www</code>（子域名）</li>
+<li><strong>记录值</strong>：填写 IP 地址或目标域名</li>
+</ul>
+<p><strong>示例：指向 EdgeOne Pages</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>记录类型</th>
+<th>主机记录</th>
+<th>记录值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CNAME</td>
+<td>@</td>
+<td>xxx.pages.edgeone.cloud</td>
+</tr>
+</tbody>
+</table>
+<p><strong>步骤 4：保存生效</strong></p>
+<p>点击”确定”，DNS 解析通常在 10 分钟内生效（最长 48 小时）。</p>
+</section>
+<section id="验证-dns-解析" class="level4" data-number="18.2.4.4">
+<h4 data-number="18.2.4.4" class="anchored" data-anchor-id="验证-dns-解析"><span class="header-section-number">18.2.4.4</span> 验证 DNS 解析</h4>
+<p>配置完成后，老师傅教你如何验证 DNS 是否生效：</p>
+<p><strong>方法 1：使用命令行</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nslookup</span> www.example.com</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS/Linux</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">dig</span> www.example.com</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>方法 2：使用在线工具</strong></p>
+<p>访问 <code>https://tool.chinaz.com/dns</code>，输入域名查询。</p>
+<p><strong>方法 3：直接访问</strong></p>
+<p>在浏览器中访问你的域名，看看是否能正常打开。</p>
+<p>老师傅说：“如果访问不了，可能是 DNS 还没生效，等 10 分钟再试。”</p>
+</section>
+</section>
+<section id="绑定域名到部署平台" class="level3" data-number="18.2.5">
+<h3 data-number="18.2.5" class="anchored" data-anchor-id="绑定域名到部署平台"><span class="header-section-number">18.2.5</span> 绑定域名到部署平台</h3>
+<p>配置完 DNS 后，还需要在部署平台绑定域名。</p>
+<section id="在-edgeone-pages-绑定域名" class="level4" data-number="18.2.5.1">
+<h4 data-number="18.2.5.1" class="anchored" data-anchor-id="在-edgeone-pages-绑定域名"><span class="header-section-number">18.2.5.1</span> 在 EdgeOne Pages 绑定域名</h4>
+<p>老师傅给你演示了步骤：</p>
+<p><strong>步骤 1：进入站点设置</strong></p>
+<p>登录 EdgeOne 控制台，进入你的站点，点击”域名管理”。</p>
+<p><strong>步骤 2：添加自定义域名</strong></p>
+<p>点击”添加域名”，输入你的域名（如 <code>www.example.com</code>）。</p>
+<p><strong>步骤 3：配置 DNS 记录</strong></p>
+<p>平台会提示你配置 DNS 记录（通常是 CNAME 记录）。</p>
+<p><strong>步骤 4：验证域名所有权</strong></p>
+<p>平台会要求你验证域名所有权，通常有两种方式：</p>
+<ol type="1">
+<li><strong>DNS 验证</strong>：添加一条 TXT 记录</li>
+<li><strong>文件验证</strong>：上传一个验证文件到网站根目录</li>
+</ol>
+<p>老师傅说：“DNS 验证最简单，按照提示添加 TXT 记录就行。”</p>
+<p><strong>步骤 5：等待 DNS 生效</strong></p>
+<p>配置完成后，等待 DNS 生效（通常 10 分钟）。</p>
+<p><strong>步骤 6：启用 HTTPS</strong></p>
+<p>平台会自动为你的域名申请 SSL 证书，启用 HTTPS。</p>
+<p>老师傅说：“EdgeOne 会自动配置 HTTPS 证书，你不需要手动操作。”</p>
+</section>
+<section id="在-vercel-绑定域名" class="level4" data-number="18.2.5.2">
+<h4 data-number="18.2.5.2" class="anchored" data-anchor-id="在-vercel-绑定域名"><span class="header-section-number">18.2.5.2</span> 在 Vercel 绑定域名</h4>
+<p>如果你用的是 Vercel，步骤类似：</p>
+<ol type="1">
+<li>进入项目设置，点击”Domains”</li>
+<li>添加你的域名</li>
+<li>配置 DNS 记录（CNAME）</li>
+<li>验证域名所有权</li>
+<li>等待证书生效</li>
+</ol>
+</section>
+</section>
+<section id="验证-https-是否生效" class="level3" data-number="18.2.6">
+<h3 data-number="18.2.6" class="anchored" data-anchor-id="验证-https-是否生效"><span class="header-section-number">18.2.6</span> 验证 HTTPS 是否生效</h3>
+<p>配置完成后，老师傅教你如何验证 HTTPS：</p>
+<p><strong>方法 1：浏览器检查</strong></p>
+<ol type="1">
+<li>在浏览器中访问你的网站（使用 <code>https://</code>）</li>
+<li>查看地址栏，应该有一个锁形图标</li>
+<li>点击锁形图标，查看证书信息</li>
+</ol>
+<p><strong>方法 2：使用在线工具</strong></p>
+<p>访问 <code>https://www.ssllabs.com/ssltest</code>，输入域名检测。</p>
+<p><strong>方法 3：使用命令行</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-I</span> https://www.example.com</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>如果看到 <code>HTTP/2 200</code> 和 SSL 相关信息，说明 HTTPS 已生效。</p>
+<p>老师傅说：“如果 HTTPS 没生效，检查 DNS 记录是否正确，或者等待证书申请完成。”</p>
+</section>
+<section id="让-ai-帮你配置" class="level3" data-number="18.2.7">
+<h3 data-number="18.2.7" class="anchored" data-anchor-id="让-ai-帮你配置"><span class="header-section-number">18.2.7</span> 让 AI 帮你配置</h3>
+<p>如果你不想手动操作这些步骤，本教程提供了一个 <strong>DNS 配置 Skill</strong>。你只需要告诉 AI：</p>
+<blockquote class="blockquote">
+<p>“配置 DNS 解析，将我的域名指向 EdgeOne Pages”</p>
+</blockquote>
+<p>或者：</p>
+<blockquote class="blockquote">
+<p>“验证我的域名 HTTPS 是否配置正确”</p>
+</blockquote>
+<p>AI 会自动帮你： 1. 检查域名配置 2. 生成 DNS 记录 3. 指导你完成配置 4. 验证 HTTPS 是否生效</p>
+<hr>
+</section>
+</section>
+<section id="备案和访问问题解决" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="备案和访问问题解决"><span class="header-section-number">18.3</span> 备案和访问问题解决</h2>
+<p>老师说：“配置完域名后，你可能还会遇到一些访问问题，特别是国内平台。”</p>
+<section id="备案-vs-免备案选择策略" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="备案-vs-免备案选择策略"><span class="header-section-number">18.3.1</span> 备案 vs 免备案选择策略</h3>
+<p>老师傅给你分析了两种选择：</p>
+<section id="方案一备案" class="level4" data-number="18.3.1.1">
+<h4 data-number="18.3.1.1" class="anchored" data-anchor-id="方案一备案"><span class="header-section-number">18.3.1.1</span> 方案一：备案</h4>
+<p><strong>什么是备案？</strong></p>
+<p><strong>ICP 备案</strong>（Internet Content Provider）是中国大陆对网站内容的管理制度。所有在中国大陆提供服务的网站都必须完成备案。</p>
+<p><strong>备案流程：</strong></p>
+<ol type="1">
+<li><strong>准备材料</strong>
+<ul>
+<li>主体证件（身份证或营业执照）</li>
+<li>域名证书（域名注册商提供）</li>
+<li>服务器凭证（阿里云或腾讯云提供）</li>
+</ul></li>
+<li><strong>提交申请</strong>
+<ul>
+<li>登录备案系统（如阿里云备案）</li>
+<li>填写备案信息（主体信息、网站信息）</li>
+<li>上传所需材料</li>
+</ul></li>
+<li><strong>等待审核</strong>
+<ul>
+<li>阿里云初审（1-3 个工作日）</li>
+<li>管局审核（20 个工作日左右）</li>
+</ul></li>
+<li><strong>备案完成</strong>
+<ul>
+<li>收到备案号（如 京ICP备XXXXXXXX号）</li>
+<li>可以使用国内服务器和加速服务</li>
+</ul></li>
+</ol>
+<p><strong>优点：</strong> - 国内访问速度快 - 可以使用所有国内服务 - 合法合规</p>
+<p><strong>缺点：</strong> - 流程复杂，需要 20 天左右 - 需要提供真实身份信息 - 备案号需要展示在网站底部</p>
+<p><strong>适用场景：</strong> - 面向国内用户 - 需要国内访问速度 - 长期运营的项目</p>
+</section>
+<section id="方案二免备案" class="level4" data-number="18.3.1.2">
+<h4 data-number="18.3.1.2" class="anchored" data-anchor-id="方案二免备案"><span class="header-section-number">18.3.1.2</span> 方案二：免备案</h4>
+<p><strong>免备案方案：</strong></p>
+<ul>
+<li>使用海外服务器（如 AWS、DigitalOcean）</li>
+<li>使用国内平台的全球加速区（不含中国大陆）</li>
+<li>使用海外部署平台（如 Vercel、Netlify）</li>
+</ul>
+<p><strong>优点：</strong> - 无需备案，立即可用 - 部署简单 - 可以面向全球用户</p>
+<p><strong>缺点：</strong> - 国内访问速度慢 - 某些功能受限（如微信分享可能被拦截）</p>
+<p><strong>适用场景：</strong> - 面向海外用户 - 临时项目或原型 - 不想备案的个人项目</p>
+<p>老师傅说：“个人项目阶段，我推荐免备案方案。等项目做大了，有真实用户了，再考虑备案。”</p>
+</section>
+</section>
+<section id="国内平台访问限制" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="国内平台访问限制"><span class="header-section-number">18.3.2</span> 国内平台访问限制</h3>
+<section id="错误" class="level4" data-number="18.3.2.1">
+<h4 data-number="18.3.2.1" class="anchored" data-anchor-id="错误"><span class="header-section-number">18.3.2.1</span> 403 错误</h4>
+<p>你遇到过 403 错误，老师傅告诉你这是为什么：</p>
+<p><strong>原因：</strong> - 国内平台默认域名开启了鉴权保护 - 为了内容合规，限制未备案的访问 - 预览链接只有 3 小时有效期</p>
+<p><strong>解决方案：</strong> - 绑定自定义域名 - 使用全球加速区（不含中国大陆）</p>
+</section>
+<section id="预览链接有效期" class="level4" data-number="18.3.2.2">
+<h4 data-number="18.3.2.2" class="anchored" data-anchor-id="预览链接有效期"><span class="header-section-number">18.3.2.2</span> 预览链接有效期</h4>
+<p>国内平台的预览链接通常只有 3 小时有效期。</p>
+<p><strong>为什么？</strong> - 为了防止滥用 - 出于安全考虑</p>
+<p><strong>解决方案：</strong> - 使用稳定的环境（生产环境） - 绑定自定义域名 - 记录生产环境的访问地址</p>
+</section>
+</section>
+<section id="http-状态码诊断" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="http-状态码诊断"><span class="header-section-number">18.3.3</span> HTTP 状态码诊断</h3>
+<p>老师傅说：“遇到访问问题时，先看 HTTP 状态码。”</p>
+<section id="xx-状态码客户端错误" class="level4" data-number="18.3.3.1">
+<h4 data-number="18.3.3.1" class="anchored" data-anchor-id="xx-状态码客户端错误"><span class="header-section-number">18.3.3.1</span> 4xx 状态码（客户端错误）</h4>
+<p><strong>400 Bad Request</strong>：请求格式错误 - 原因：URL 格式错误，缺少参数 - 解决：检查 URL 是否正确</p>
+<p><strong>401 Unauthorized</strong>：未授权 - 原因：需要登录或提供认证信息 - 解决：检查是否需要登录</p>
+<p><strong>403 Forbidden</strong>：禁止访问 - 原因：没有权限访问 - 解决：检查域名配置，确认是否有访问限制</p>
+<p><strong>404 Not Found</strong>：未找到 - 原因：地址错误，资源不存在 - 解决：检查 URL 是否正确，确认资源是否存在</p>
+</section>
+<section id="xx-状态码服务器错误" class="level4" data-number="18.3.3.2">
+<h4 data-number="18.3.3.2" class="anchored" data-anchor-id="xx-状态码服务器错误"><span class="header-section-number">18.3.3.2</span> 5xx 状态码（服务器错误）</h4>
+<p><strong>500 Internal Server Error</strong>：服务器内部错误 - 原因：代码错误，服务器配置问题 - 解决：查看服务器日志，修复代码问题</p>
+<p><strong>502 Bad Gateway</strong>：网关错误 - 原因：后端服务不可用 - 解决：检查后端服务是否正常运行</p>
+<p><strong>503 Service Unavailable</strong>：服务不可用 - 原因：服务器过载或维护中 - 解决：等待服务恢复，或联系服务提供商</p>
+<p><strong>504 Gateway Timeout</strong>：网关超时 - 原因：请求超时 - 解决：检查网络连接，优化代码性能</p>
+</section>
+</section>
+<section id="解决方案" class="level3" data-number="18.3.4">
+<h3 data-number="18.3.4" class="anchored" data-anchor-id="解决方案"><span class="header-section-number">18.3.4</span> 解决方案</h3>
+<section id="备案流程简介" class="level4" data-number="18.3.4.1">
+<h4 data-number="18.3.4.1" class="anchored" data-anchor-id="备案流程简介"><span class="header-section-number">18.3.4.1</span> 备案流程简介</h4>
+<p>如果你决定备案，老师傅给你整理了详细流程：</p>
+<p><strong>步骤 1：准备材料</strong></p>
+<ul>
+<li>主体证件（身份证正反面）</li>
+<li>域名证书（从域名注册商下载）</li>
+<li>服务器凭证（从云服务商获取）</li>
+<li>手持身份证照片（按照要求拍摄）</li>
+</ul>
+<p><strong>步骤 2：提交备案</strong></p>
+<ol type="1">
+<li>登录阿里云备案系统</li>
+<li>点击”开始备案”</li>
+<li>填写主体信息（个人或企业）</li>
+<li>填写网站信息（网站名称、网站内容）</li>
+<li>上传所需材料</li>
+</ol>
+<p><strong>步骤 3：等待初审</strong></p>
+<ul>
+<li>阿里云工作人员审核（1-3 个工作日）</li>
+<li>可能需要补充材料</li>
+<li>审核通过后，提交管局</li>
+</ul>
+<p><strong>步骤 4：等待管局审核</strong></p>
+<ul>
+<li>通信管理局审核（20 个工作日）</li>
+<li>可能会电话核实</li>
+<li>审核通过后，获得备案号</li>
+</ul>
+<p><strong>步骤 5：备案完成</strong></p>
+<ul>
+<li>收到备案号短信</li>
+<li>在网站底部添加备案号</li>
+<li>可以使用国内服务器和服务</li>
+</ul>
+<p>老师傅提醒你：“备案信息一定要真实，虚假信息会被驳回。”</p>
+</section>
+<section id="免备案方案全球可用区-自定义域名" class="level4" data-number="18.3.4.2">
+<h4 data-number="18.3.4.2" class="anchored" data-anchor-id="免备案方案全球可用区-自定义域名"><span class="header-section-number">18.3.4.2</span> 免备案方案：全球可用区 + 自定义域名</h4>
+<p>如果你不想备案，老师傅推荐这个方案：</p>
+<p><strong>步骤 1：选择全球可用区</strong></p>
+<p>在部署平台选择”全球可用区（不含中国大陆）“。</p>
+<p><strong>步骤 2：购买域名</strong></p>
+<p>购买一个域名（推荐 <code>.com</code> 或 <code>.io</code>）。</p>
+<p><strong>步骤 3：配置 DNS 解析</strong></p>
+<p>将域名指向部署平台（使用 CNAME 记录）。</p>
+<p><strong>步骤 4：绑定域名</strong></p>
+<p>在部署平台绑定自定义域名。</p>
+<p><strong>步骤 5：启用 HTTPS</strong></p>
+<p>平台会自动配置 HTTPS 证书。</p>
+<p><strong>优点：</strong> - 无需备案 - 配置简单 - 可以正常访问</p>
+<p><strong>缺点：</strong> - 国内访问速度稍慢 - 某些功能受限</p>
+<p>老师傅说：“这个方案适合个人项目和原型阶段。”</p>
+</section>
+</section>
+<section id="让-ai-帮你诊断" class="level3" data-number="18.3.5">
+<h3 data-number="18.3.5" class="anchored" data-anchor-id="让-ai-帮你诊断"><span class="header-section-number">18.3.5</span> 让 AI 帮你诊断</h3>
+<p>如果你遇到访问问题，本教程提供了一个 <strong>问题诊断 Skill</strong>。你只需要告诉 AI：</p>
+<blockquote class="blockquote">
+<p>“我的网站访问不了，帮我诊断问题”</p>
+</blockquote>
+<p>AI 会自动帮你： 1. 检查 DNS 配置 2. 检查 HTTP 状态码 3. 分析错误原因 4. 提供解决方案</p>
+</section>
+<section id="常见问题排查" class="level3" data-number="18.3.6">
+<h3 data-number="18.3.6" class="anchored" data-anchor-id="常见问题排查"><span class="header-section-number">18.3.6</span> 常见问题排查</h3>
+<section id="问题-1域名访问不了" class="level4" data-number="18.3.6.1">
+<h4 data-number="18.3.6.1" class="anchored" data-anchor-id="问题-1域名访问不了"><span class="header-section-number">18.3.6.1</span> 问题 1：域名访问不了</h4>
+<p><strong>排查步骤：</strong></p>
+<ol type="1">
+<li><p><strong>检查 DNS 解析</strong> <code>bash     nslookup www.example.com</code> 确认 DNS 记录是否正确。</p></li>
+<li><p><strong>检查域名绑定</strong> 确认部署平台是否绑定了域名。</p></li>
+<li><p><strong>检查 HTTPS 证书</strong> 确认证书是否生效。</p></li>
+<li><p><strong>等待 DNS 生效</strong> DNS 生效需要时间，最多 48 小时。</p></li>
+</ol>
+</section>
+<section id="问题-2https-不生效" class="level4" data-number="18.3.6.2">
+<h4 data-number="18.3.6.2" class="anchored" data-anchor-id="问题-2https-不生效"><span class="header-section-number">18.3.6.2</span> 问题 2：HTTPS 不生效</h4>
+<p><strong>排查步骤：</strong></p>
+<ol type="1">
+<li><p><strong>检查 DNS 记录</strong> 确认 CNAME 记录是否正确。</p></li>
+<li><p><strong>等待证书申请</strong> 证书申请需要时间，通常 10 分钟。</p></li>
+<li><p><strong>检查证书状态</strong> 在部署平台查看证书状态。</p></li>
+<li><p><strong>强制刷新浏览器</strong> 清除浏览器缓存，强制刷新（Ctrl+Shift+R）。</p></li>
+</ol>
+</section>
+<section id="问题-3国内访问慢" class="level4" data-number="18.3.6.3">
+<h4 data-number="18.3.6.3" class="anchored" data-anchor-id="问题-3国内访问慢"><span class="header-section-number">18.3.6.3</span> 问题 3：国内访问慢</h4>
+<p><strong>排查步骤：</strong></p>
+<ol type="1">
+<li><p><strong>检查加速区域</strong> 确认选择的加速区域是否合适。</p></li>
+<li><p><strong>使用 CDN</strong> 配置 CDN 加速。</p></li>
+<li><p><strong>备案</strong> 如果需要国内速度，考虑备案。</p></li>
+<li><p><strong>使用国内服务</strong> 使用国内部署平台。</p></li>
+</ol>
+</section>
+</section>
+<section id="总结" class="level3" data-number="18.3.7">
+<h3 data-number="18.3.7" class="anchored" data-anchor-id="总结"><span class="header-section-number">18.3.7</span> 总结</h3>
+<p>老师傅最后说：“域名和 DNS 配置是部署的重要环节，配置好了，你的网站才能稳定访问。”</p>
+<p><strong>关键要点：</strong></p>
+<ol type="1">
+<li><strong>选择合适的域名</strong>：短、易记、易拼写</li>
+<li><strong>选择合适的注册商</strong>：国内用户选阿里云/腾讯云，海外选 Cloudflare/Namecheap</li>
+<li><strong>配置 DNS 解析</strong>：A 记录指向 IP，CNAME 记录指向域名</li>
+<li><strong>绑定域名到部署平台</strong>：按照平台提示配置</li>
+<li><strong>启用 HTTPS</strong>：平台会自动配置 SSL 证书</li>
+<li><strong>备案 vs 免备案</strong>：根据需求选择</li>
+<li><strong>遇到问题先看状态码</strong>：4xx 是你的错，5xx 是服务器的错</li>
+</ol>
+<p>““好了，域名和 DNS 的知识就讲到这里。现在你应该能独立配置域名，解决访问问题了。祝你的网站访问顺利！”</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter16.html" class="pagination-link" aria-label="无服务器部署和CI/CD自动化">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter18.html" class="pagination-link" aria-label="云服务器运维和项目部署">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">云服务器运维和项目部署</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

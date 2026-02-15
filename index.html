@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Norah Jones">
+<meta name="dcterms.date" content="2026-02-10">
+
+<title>VibeCoding</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter1.html" rel="next">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">前言</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">VibeCoding</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">前言</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">从搬一块砖到造一栋房</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">从需求到 Prompt：让 AI 听懂你的话</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">从代码到产品：迭代与优化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">实战：从 0 到 1 开发个人工具</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">环境搭建和代码运行基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">开发工具和 AI 调教指南</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">产品思维与文档驱动</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">项目开发基础</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">界面(UI)和交互(UX)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">数据持久化和数据库</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">后端API开发</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">安全与用户认证</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">测试框架</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Localhost 和公网访问</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Git 版本控制与跨平台协作</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">无服务器部署和CI/CD自动化</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">域名、DNS和HTTPS</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">云服务器运维和项目部署</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Seo, 分享 和数据统计</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">用户反馈和产品迭代</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">实践</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#前言" id="toc-前言" class="nav-link active" data-scroll-target="#前言"><span class="header-section-number">1</span> 前言</a>
+  <ul class="collapse">
+  <li><a href="#开发范式的改变" id="toc-开发范式的改变" class="nav-link" data-scroll-target="#开发范式的改变"><span class="header-section-number">1.1</span> 开发范式的改变</a>
+  <ul class="collapse">
+  <li><a href="#工作流变化" id="toc-工作流变化" class="nav-link" data-scroll-target="#工作流变化"><span class="header-section-number">1.1.1</span> 工作流变化</a></li>
+  <li><a href="#能力的变化" id="toc-能力的变化" class="nav-link" data-scroll-target="#能力的变化"><span class="header-section-number">1.1.2</span> 能力的变化</a></li>
+  <li><a href="#什么没有变化" id="toc-什么没有变化" class="nav-link" data-scroll-target="#什么没有变化"><span class="header-section-number">1.1.3</span> 什么没有变化</a></li>
+  </ul></li>
+  <li><a href="#ai-工具总览" id="toc-ai-工具总览" class="nav-link" data-scroll-target="#ai-工具总览"><span class="header-section-number">1.2</span> AI 工具总览</a>
+  <ul class="collapse">
+  <li><a href="#对话式ai" id="toc-对话式ai" class="nav-link" data-scroll-target="#对话式ai"><span class="header-section-number">1.2.1</span> 对话式AI</a></li>
+  <li><a href="#ai-代码编辑器" id="toc-ai-代码编辑器" class="nav-link" data-scroll-target="#ai-代码编辑器"><span class="header-section-number">1.2.2</span> AI 代码编辑器</a></li>
+  <li><a href="#ide-插件拓展" id="toc-ide-插件拓展" class="nav-link" data-scroll-target="#ide-插件拓展"><span class="header-section-number">1.2.3</span> IDE 插件/拓展</a></li>
+  <li><a href="#网页ai编程" id="toc-网页ai编程" class="nav-link" data-scroll-target="#网页ai编程"><span class="header-section-number">1.2.4</span> 网页AI编程</a></li>
+  <li><a href="#命令行工具" id="toc-命令行工具" class="nav-link" data-scroll-target="#命令行工具"><span class="header-section-number">1.2.5</span> 命令行工具</a></li>
+  </ul></li>
+  <li><a href="#ai-核心能力" id="toc-ai-核心能力" class="nav-link" data-scroll-target="#ai-核心能力"><span class="header-section-number">1.3</span> AI 核心能力</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><span class="header-section-number">1.4</span> </a></li>
+  </ul></li>
+  <li><a href="#vibe-coding-和-spec-coding" id="toc-vibe-coding-和-spec-coding" class="nav-link" data-scroll-target="#vibe-coding-和-spec-coding"><span class="header-section-number">2</span> Vibe coding 和 Spec coding</a>
+  <ul class="collapse">
+  <li><a href="#vibe-coding" id="toc-vibe-coding" class="nav-link" data-scroll-target="#vibe-coding"><span class="header-section-number">2.0.1</span> Vibe coding</a></li>
+  <li><a href="#spec-coding" id="toc-spec-coding" class="nav-link" data-scroll-target="#spec-coding"><span class="header-section-number">2.0.2</span> Spec Coding</a></li>
+  <li><a href="#coding-方式选择" id="toc-coding-方式选择" class="nav-link" data-scroll-target="#coding-方式选择"><span class="header-section-number">2.1</span> coding 方式选择</a>
+  <ul class="collapse">
+  <li><a href="#决策流程图" id="toc-决策流程图" class="nav-link" data-scroll-target="#决策流程图"><span class="header-section-number">2.1.1</span> 决策流程图</a></li>
+  <li><a href="#需求明确度评估" id="toc-需求明确度评估" class="nav-link" data-scroll-target="#需求明确度评估"><span class="header-section-number">2.1.2</span> 需求明确度评估</a></li>
+  <li><a href="#实战案例" id="toc-实战案例" class="nav-link" data-scroll-target="#实战案例"><span class="header-section-number">2.1.3</span> 实战案例</a></li>
+  <li><a href="#混合模式实践" id="toc-混合模式实践" class="nav-link" data-scroll-target="#混合模式实践"><span class="header-section-number">2.1.4</span> 混合模式实践</a></li>
+  <li><a href="#切换信号识别" id="toc-切换信号识别" class="nav-link" data-scroll-target="#切换信号识别"><span class="header-section-number">2.1.5</span> 切换信号识别</a></li>
+  <li><a href="#文档模板" id="toc-文档模板" class="nav-link" data-scroll-target="#文档模板"><span class="header-section-number">2.1.6</span> 文档模板</a></li>
+  </ul></li>
+  <li><a href="#常见陷阱与应对" id="toc-常见陷阱与应对" class="nav-link" data-scroll-target="#常见陷阱与应对"><span class="header-section-number">2.2</span> 常见陷阱与应对</a>
+  <ul class="collapse">
+  <li><a href="#陷阱-1过早进入-spec-coding" id="toc-陷阱-1过早进入-spec-coding" class="nav-link" data-scroll-target="#陷阱-1过早进入-spec-coding"><span class="header-section-number">2.2.1</span> 陷阱 1：过早进入 Spec Coding</a></li>
+  <li><a href="#陷阱-2一直在-vibe-coding-中徘徊" id="toc-陷阱-2一直在-vibe-coding-中徘徊" class="nav-link" data-scroll-target="#陷阱-2一直在-vibe-coding-中徘徊"><span class="header-section-number">2.2.2</span> 陷阱 2：一直在 Vibe Coding 中徘徊</a></li>
+  <li><a href="#陷阱-3规范文档与实际代码脱节" id="toc-陷阱-3规范文档与实际代码脱节" class="nav-link" data-scroll-target="#陷阱-3规范文档与实际代码脱节"><span class="header-section-number">2.2.3</span> 陷阱 3：规范文档与实际代码脱节</a></li>
+  <li><a href="#陷阱-4完全依赖-ai-的判断" id="toc-陷阱-4完全依赖-ai-的判断" class="nav-link" data-scroll-target="#陷阱-4完全依赖-ai-的判断"><span class="header-section-number">2.2.4</span> 陷阱 4：完全依赖 AI 的判断</a></li>
+  </ul></li>
+  <li><a href="#context-管理技巧" id="toc-context-管理技巧" class="nav-link" data-scroll-target="#context-管理技巧"><span class="header-section-number">2.3</span> Context 管理技巧</a>
+  <ul class="collapse">
+  <li><a href="#context-的构成层次" id="toc-context-的构成层次" class="nav-link" data-scroll-target="#context-的构成层次"><span class="header-section-number">2.3.1</span> Context 的构成层次</a></li>
+  <li><a href="#核心管理原则" id="toc-核心管理原则" class="nav-link" data-scroll-target="#核心管理原则"><span class="header-section-number">2.3.2</span> 核心管理原则</a></li>
+  <li><a href="#实用管理策略" id="toc-实用管理策略" class="nav-link" data-scroll-target="#实用管理策略"><span class="header-section-number">2.3.3</span> 实用管理策略</a></li>
+  <li><a href="#常见-context-问题" id="toc-常见-context-问题" class="nav-link" data-scroll-target="#常见-context-问题"><span class="header-section-number">2.3.4</span> 常见 Context 问题</a></li>
+  <li><a href="#context-管理清单" id="toc-context-管理清单" class="nav-link" data-scroll-target="#context-管理清单"><span class="header-section-number">2.3.5</span> Context 管理清单</a></li>
+  <li><a href="#工具支持" id="toc-工具支持" class="nav-link" data-scroll-target="#工具支持"><span class="header-section-number">2.3.6</span> 工具支持</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">VibeCoding</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Norah Jones </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">February 10, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="前言" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> 前言</h1>
+<p><img src="images/clipboard-4054600194.png" class="img-fluid" width="250"></p>
+<p>什么是vibe coding , 2025年11月，柯林斯词典宣布：<strong>“Vibe Coding”</strong> 当选年度词汇。</p>
+<blockquote class="blockquote">
+<p>一种使用人工智能、通过自然语言描述来生成计算机代码的方式。</p>
+</blockquote>
+<section id="开发范式的改变" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="开发范式的改变"><span class="header-section-number">1.1</span> 开发范式的改变</h2>
+<section id="工作流变化" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="工作流变化"><span class="header-section-number">1.1.1</span> 工作流变化</h3>
+<p><strong>传统编程：</strong></p>
+<ol type="1">
+<li><p>学习编程语言：花几个月学 JavaScript、Python 或其他语言</p></li>
+<li><p>理解语法规则：记住各种括号、分号、缩进规则</p></li>
+<li><p>一行一行写代码：把每个功能都”翻译”成计算机能懂的指令</p></li>
+<li><p>不停地调试：程序报错了？自己一行行找问题</p></li>
+<li><p>查文档、问社区：遇到不会的，花几小时搜索解决方案</p></li>
+</ol>
+<p>整个过程像在学一门外语——你得先学会语法，才能表达自己想说的话。</p>
+<p><strong>AI 时代：</strong></p>
+<ol type="1">
+<li><p>告诉 AI 你想要什么：“帮我做一个待办清单，可以添加任务、标记完成、删除任务”</p></li>
+<li><p>看 AI 生成代码：几秒钟后，代码就出现了</p></li>
+<li><p>试试看效果：运行一下，看看是不是你想要的</p></li>
+<li><p>告诉 AI 怎么改：“把完成的任务变成灰色，加一个删除线”</p></li>
+<li><p>继续迭代：直到满意为止</p></li>
+</ol>
+<p>整个过程更像在和一个懂技术的助手对话——你说想法，它来实现。</p>
+</section>
+<section id="能力的变化" class="level3" data-number="1.1.2">
+<h3 data-number="1.1.2" class="anchored" data-anchor-id="能力的变化"><span class="header-section-number">1.1.2</span> 能力的变化</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>维度</th>
+<th>传统代码编写（Classic Coding）</th>
+<th>Vibe Coding（AI 协同 / 氛围式编码）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>核心目标</td>
+<td>把代码<strong>写对</strong></td>
+<td>让系统<strong>持续产出对的代码</strong></td>
+</tr>
+<tr class="even">
+<td>人的角色</td>
+<td>实现者（Executor）</td>
+<td><strong>控制者 / 编排者（Orchestrator）</strong></td>
+</tr>
+<tr class="odd">
+<td>最小工作单元</td>
+<td>函数 / 类 / 模块</td>
+<td><strong>Prompt / Context / Constraint / Loop</strong></td>
+</tr>
+<tr class="even">
+<td>主要能力</td>
+<td>语法、算法、API 熟练度</td>
+<td><strong>问题建模、约束表达、反馈调控</strong></td>
+</tr>
+<tr class="odd">
+<td>思考重心</td>
+<td>“这行代码怎么写”</td>
+<td><strong>“这个行为如何被诱导和限制”</strong></td>
+</tr>
+<tr class="even">
+<td>错误来源</td>
+<td>语法、边界条件、逻辑漏洞</td>
+<td><strong>语义歧义、上下文污染、隐含假设</strong></td>
+</tr>
+<tr class="odd">
+<td>Debug 方式</td>
+<td>单步调试、日志、测试</td>
+<td><strong>改 Prompt、拆任务、收紧约束</strong></td>
+</tr>
+<tr class="even">
+<td>代码产出</td>
+<td>人直接写</td>
+<td><strong>模型生成，人审核与引导</strong></td>
+</tr>
+<tr class="odd">
+<td>质量保证</td>
+<td>人的细致程度</td>
+<td><strong>语境稳定性 + 评估回路</strong></td>
+</tr>
+<tr class="even">
+<td>复用资产</td>
+<td>代码库</td>
+<td><strong>Prompt 模板 / Agent / Workflow</strong></td>
+</tr>
+<tr class="odd">
+<td>迁移成本</td>
+<td>高（语言 / 框架依赖）</td>
+<td><strong>低（跨语言、跨技术栈）</strong></td>
+</tr>
+<tr class="even">
+<td>能力放大点</td>
+<td>手速 × 经验</td>
+<td><strong>结构感 × 系统感 × 反馈设计</strong></td>
+</tr>
+<tr class="odd">
+<td>能力衰减点</td>
+<td>复杂系统下精力瓶颈</td>
+<td><strong>控制不当导致系统失控</strong></td>
+</tr>
+<tr class="even">
+<td>个人产出上限</td>
+<td>线性增长</td>
+<td><strong>非线性增长（系统化放大）</strong></td>
+</tr>
+<tr class="odd">
+<td>可替代性</td>
+<td>较高</td>
+<td><strong>较低（语境资产高度个人化）</strong></td>
+</tr>
+<tr class="even">
+<td>成熟标志</td>
+<td>写得快、Bug 少</td>
+<td><strong>模型少跑偏、返工极少</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="什么没有变化" class="level3" data-number="1.1.3">
+<h3 data-number="1.1.3" class="anchored" data-anchor-id="什么没有变化"><span class="header-section-number">1.1.3</span> 什么没有变化</h3>
+<p><img src="images/clipboard-3731071149.png" class="img-fluid" width="250"></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 32%">
+<col style="width: 19%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>不变量维度</th>
+<th>具体内容</th>
+<th>传统编码时代</th>
+<th>Vibe Coding 时代</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>问题责任</strong></td>
+<td>问题是否被正确定义</td>
+<td>人负责</td>
+<td><strong>仍然人负责</strong></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>是否真正解决了问题</td>
+<td>人判断</td>
+<td><strong>仍然人判断</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>失败后果归属</td>
+<td>人承担</td>
+<td><strong>仍然人承担</strong></td>
+</tr>
+<tr class="even">
+<td><strong>系统结构</strong></td>
+<td>模块边界是否合理</td>
+<td>人设计</td>
+<td><strong>仍然人设计</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>状态是否可控</td>
+<td>人保证</td>
+<td><strong>仍然人保证</strong></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>复杂度是否受控</td>
+<td>人权衡</td>
+<td><strong>仍然人权衡</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>边界条件</strong></td>
+<td>极端输入 / 空值</td>
+<td>人补齐</td>
+<td><strong>仍然人补齐</strong></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>灰色业务规则</td>
+<td>人裁决</td>
+<td><strong>仍然人裁决</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>非 Happy Path</td>
+<td>人覆盖</td>
+<td><strong>仍然人覆盖</strong></td>
+</tr>
+<tr class="even">
+<td><strong>正确性标准</strong></td>
+<td>“看起来能跑” ≠ 正确</td>
+<td>成立</td>
+<td><strong>依然成立</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>可验证性（测试/验收）</td>
+<td>必需</td>
+<td><strong>依然必需</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Debug 本质</strong></td>
+<td>行为 vs 预期差异定位</td>
+<td>人分析</td>
+<td><strong>仍然人分析</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>错误假设的修正</td>
+<td>人修正</td>
+<td><strong>仍然人修正</strong></td>
+</tr>
+<tr class="even">
+<td><strong>判断力</strong></td>
+<td>做什么 / 不做什么</td>
+<td>人判断</td>
+<td><strong>判断更重要</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>是否过度设计</td>
+<td>人权衡</td>
+<td><strong>更容易失误</strong></td>
+</tr>
+<tr class="even">
+<td><strong>现实约束</strong></td>
+<td>时间 / 成本 / 风险</td>
+<td>存在</td>
+<td><strong>依然存在</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>合规 / 安全 / 维护</td>
+<td>必须满足</td>
+<td><strong>不能绕过</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="ai-工具总览" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="ai-工具总览"><span class="header-section-number">1.2</span> AI 工具总览</h2>
+<p><img src="images/clipboard-895279190.png" class="img-fluid" width="250"></p>
+<ol type="1">
+<li>对话式AI</li>
+<li>AI 代码编辑器</li>
+<li>IDE 插件/拓展</li>
+<li>网页版AI</li>
+<li>命令行工具</li>
+</ol>
+<section id="对话式ai" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="对话式ai"><span class="header-section-number">1.2.1</span> 对话式AI</h3>
+<p>Chagpt,,Claude, 通过网页打开交互</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>工具</strong></th>
+<th style="text-align: left;"><strong>特点</strong></th>
+<th style="text-align: left;"><strong>免费额度</strong></th>
+<th style="text-align: left;"><strong>官网</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>ChatGPT</strong></td>
+<td style="text-align: left;">最知名，支持多种任务</td>
+<td style="text-align: left;">有免费版</td>
+<td style="text-align: left;"><a href="https://chat.openai.com/"><strong>chat.openai.com</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Claude</strong></td>
+<td style="text-align: left;">代码质量高，擅长长文本</td>
+<td style="text-align: left;">有免费版</td>
+<td style="text-align: left;"><a href="https://claude.ai/"><strong>claude.ai</strong></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Gemini</strong></td>
+<td style="text-align: left;">Google 出品，集成搜索</td>
+<td style="text-align: left;">有免费版</td>
+<td style="text-align: left;"><a href="https://gemini.google.com/"><strong>gemini.google.com</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Kimi</strong></td>
+<td style="text-align: left;">中文友好，支持长文档</td>
+<td style="text-align: left;">有免费版</td>
+<td style="text-align: left;"><a href="https://kimi.moonshot.cn/"><strong>kimi.moonshot.cn</strong></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>DeepSeek</strong></td>
+<td style="text-align: left;">国产之光，性价比高</td>
+<td style="text-align: left;">有免费版</td>
+<td style="text-align: left;"><a href="https://chat.deepseek.com/"><strong>chat.deepseek.com</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>豆包</strong></td>
+<td style="text-align: left;">字节出品，中文体验好</td>
+<td style="text-align: left;">有免费版</td>
+<td style="text-align: left;"><a href="https://www.doubao.com/"><strong>doubao.com</strong></a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ai-代码编辑器" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="ai-代码编辑器"><span class="header-section-number">1.2.2</span> AI 代码编辑器</h3>
+<p>需要下载安装的完整开发环境, 内置AI能力.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>工具</strong></th>
+<th style="text-align: left;"><strong>特点</strong></th>
+<th style="text-align: left;"><strong>价格</strong></th>
+<th style="text-align: left;"><strong>官网</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Cursor</strong></td>
+<td style="text-align: left;">功能最强，社区活跃，教程资源多</td>
+<td style="text-align: left;">$20/月，有免费额度</td>
+<td style="text-align: left;"><a href="https://cursor.com/"><strong>cursor.com</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Windsurf</strong></td>
+<td style="text-align: left;">自动化程度高，性价比好</td>
+<td style="text-align: left;">$15/月，免费版够用</td>
+<td style="text-align: left;"><a href="https://codeium.com/windsurf"><strong>codeium.com/windsurf</strong></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Trae 国际版</strong></td>
+<td style="text-align: left;">字节出品，支持 Gemini-3-Pro-Preview 等顶级模型</td>
+<td style="text-align: left;">首月$3，之后$10/月</td>
+<td style="text-align: left;"><a href="https://trae.ai/"><strong>trae.ai</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Trae 国内版</strong></td>
+<td style="text-align: left;">字节出品，中文友好，使用国产模型</td>
+<td style="text-align: left;">个人免费，企业69元/席位/月</td>
+<td style="text-align: left;"><a href="https://trae.com.cn/"><strong>trae.com.cn</strong></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Qoder</strong></td>
+<td style="text-align: left;">国产新秀，功能全面</td>
+<td style="text-align: left;">免费版可用</td>
+<td style="text-align: left;"><a href="https://qoder.ai/"><strong>qoder.ai</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Kiro</strong></td>
+<td style="text-align: left;">Amazon 出品，规范驱动，先写文档再写代码</td>
+<td style="text-align: left;">免费</td>
+<td style="text-align: left;"><a href="https://kiro.dev/"><strong>kiro.dev</strong></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Zed</strong></td>
+<td style="text-align: left;">高性能，协作功能强</td>
+<td style="text-align: left;">有免费版</td>
+<td style="text-align: left;"><a href="https://zed.dev/"><strong>zed.dev</strong></a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ide-插件拓展" class="level3" data-number="1.2.3">
+<h3 data-number="1.2.3" class="anchored" data-anchor-id="ide-插件拓展"><span class="header-section-number">1.2.3</span> IDE 插件/拓展</h3>
+<p>在已有的代码编辑器里面安装一个AI插件, 不需要更换编辑器.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>工具</strong></th>
+<th style="text-align: left;"><strong>特点</strong></th>
+<th style="text-align: left;"><strong>价格</strong></th>
+<th style="text-align: left;"><strong>官网</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>GitHub Copilot</strong></td>
+<td style="text-align: left;">老牌稳定，生态最全</td>
+<td style="text-align: left;">$10/月起</td>
+<td style="text-align: left;"><a href="https://github.com/features/copilot"><strong>github.com/copilot</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Augment</strong></td>
+<td style="text-align: left;">企业级，擅长大型代码库（200K 上下文）</td>
+<td style="text-align: left;">$20/月起，有免费版</td>
+<td style="text-align: left;"><a href="https://www.augmentcode.com/"><strong>augmentcode.com</strong></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Cline</strong></td>
+<td style="text-align: left;">开源免费，灵活度高</td>
+<td style="text-align: left;">免费（需自备 API）</td>
+<td style="text-align: left;"><a href="https://cline.bot/"><strong>cline.bot</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Continue.dev</strong></td>
+<td style="text-align: left;">开源，高度可定制</td>
+<td style="text-align: left;">免费（需自备 API）</td>
+<td style="text-align: left;"><a href="https://continue.dev/"><strong>continue.dev</strong></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Tabnine</strong></td>
+<td style="text-align: left;">老牌，支持本地模型</td>
+<td style="text-align: left;">有免费版</td>
+<td style="text-align: left;"><a href="https://www.tabnine.com/"><strong>tabnine.com</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Amazon Q Developer</strong></td>
+<td style="text-align: left;">AWS 集成好</td>
+<td style="text-align: left;">有免费版</td>
+<td style="text-align: left;"><a href="https://aws.amazon.com/q/developer"><strong>aws.amazon.com/q</strong></a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="网页ai编程" class="level3" data-number="1.2.4">
+<h3 data-number="1.2.4" class="anchored" data-anchor-id="网页ai编程"><span class="header-section-number">1.2.4</span> 网页AI编程</h3>
+<p>在浏览器中, 描述想要什么, AI 直接生成一个完整的项目</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>工具</strong></th>
+<th style="text-align: left;"><strong>特点</strong></th>
+<th style="text-align: left;"><strong>价格</strong></th>
+<th style="text-align: left;"><strong>官网</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>豆包 AI 编程</strong></td>
+<td style="text-align: left;">国内访问流畅，支持代码预览</td>
+<td style="text-align: left;">免费</td>
+<td style="text-align: left;"><a href="https://www.doubao.com/chat/coding"><strong>doubao.com/chat/coding</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Bolt.new</strong></td>
+<td style="text-align: left;">全栈应用生成，一键部署</td>
+<td style="text-align: left;">$20/月起，有免费额度</td>
+<td style="text-align: left;"><a href="https://bolt.new/"><strong>bolt.new</strong></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>v0.dev</strong></td>
+<td style="text-align: left;">Vercel 出品，UI 组件质量极高</td>
+<td style="text-align: left;">$20/月起，有免费额度</td>
+<td style="text-align: left;"><a href="https://v0.dev/"><strong>v0.dev</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Lovable</strong></td>
+<td style="text-align: left;">速度最快，12 分钟出 MVP</td>
+<td style="text-align: left;">$25/月起</td>
+<td style="text-align: left;"><a href="https://lovable.dev/"><strong>lovable.dev</strong></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Replit</strong></td>
+<td style="text-align: left;">支持 50+ 语言，教育友好</td>
+<td style="text-align: left;">有慷慨免费版</td>
+<td style="text-align: left;"><a href="https://replit.com/"><strong>replit.com</strong></a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="命令行工具" class="level3" data-number="1.2.5">
+<h3 data-number="1.2.5" class="anchored" data-anchor-id="命令行工具"><span class="header-section-number">1.2.5</span> 命令行工具</h3>
+<p>在终端与AI交互, 输入命令,AI 可以分析Bug, 项目结构等等.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>工具</strong></th>
+<th style="text-align: left;"><strong>特点</strong></th>
+<th style="text-align: left;"><strong>价格</strong></th>
+<th style="text-align: left;"><strong>官网</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Claude Code</strong></td>
+<td style="text-align: left;">Anthropic 官方出品，能力强</td>
+<td style="text-align: left;">按使用量计费</td>
+<td style="text-align: left;"><a href="https://claude.ai/code"><strong>claude.ai/code</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Droid (Factory)</strong></td>
+<td style="text-align: left;">支持多模型，可自带 API，专业化 Droid 分工</td>
+<td style="text-align: left;">有免费版</td>
+<td style="text-align: left;"><a href="https://www.factory.ai/"><strong>factory.ai</strong></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Aider</strong></td>
+<td style="text-align: left;">开源免费，社区活跃</td>
+<td style="text-align: left;">免费（需自备 API）</td>
+<td style="text-align: left;"><a href="https://aider.chat/"><strong>aider.chat</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Codex CLI</strong></td>
+<td style="text-align: left;">OpenAI 出品</td>
+<td style="text-align: left;">按使用量计费</td>
+<td style="text-align: left;"><a href="https://github.com/openai/codex-cli"><strong>github.com/openai/codex</strong></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Gemini CLI</strong></td>
+<td style="text-align: left;">Google 出品</td>
+<td style="text-align: left;">有免费额度</td>
+<td style="text-align: left;"><a href="https://github.com/google-gemini/gemini-cli"><strong>github.com/google-gemini/gemini-cli</strong></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">iflow</td>
+<td style="text-align: left;">antgroup</td>
+<td style="text-align: left;">免费</td>
+<td style="text-align: left;"><a href="https://cli.iflow.cn/" class="uri">https://cli.iflow.cn/</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="ai-核心能力" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="ai-核心能力"><span class="header-section-number">1.3</span> AI 核心能力</h2>
+<ol type="1">
+<li>代码生成能力: 也就是通过自然语言进行交互, 然后生成对应的代码.</li>
+<li>上下文理解能力, 例如iflow ,他可以直接读取你的文件</li>
+<li>解释/修改代码: 例如, 直接让iflow 讲解这个项目架构是怎样的, 如何设计的</li>
+<li>多轮对话能力, 一轮对话都是在上一轮的基础上改进。</li>
+<li>错误诊断能力, 可以把错误直接丢给AI, 让AI来分析哪里有问题</li>
+</ol>
+<p>没有必要依赖特定工具, 跟重要的是理解和方法论</p>
+<p>在这里的选择是:xxx</p>
+</section>
+<section id="section" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="section"><span class="header-section-number">1.4</span> </h2>
+</section>
+</section>
+<section id="vibe-coding-和-spec-coding" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Vibe coding 和 Spec coding</h1>
+<ul>
+<li><p>Vibe Coding：需求模糊，通过对话逐步澄清</p></li>
+<li><p>Spec Coding：需求明确，按规范执行</p></li>
+</ul>
+<section id="vibe-coding" class="level3" data-number="2.0.1">
+<h3 data-number="2.0.1" class="anchored" data-anchor-id="vibe-coding"><span class="header-section-number">2.0.1</span> Vibe coding</h3>
+<p><strong>Vibe Coding = 通过对话迭代，将模糊需求逐步变成实际产品。</strong></p>
+<p>关键不是提示词长短，而是<strong>需求的明确程度</strong>。Vibe Coding 适合需求模糊、需要探索的项目。</p>
+<p>关键点是:</p>
+<p><strong>1. 需求探索</strong></p>
+<p>当想法还不清晰时，Vibe Coding 帮你快速试错。花几分钟做出基础版本，然后根据实际体验调整方向。</p>
+<p><strong>2. 对话累积</strong></p>
+<p>每次对话都建立在前面的基础上，AI 会记住之前的实现细节。对话记录本身就是项目文档。</p>
+<p><strong>3. 迭代优化</strong></p>
+<p>看到实际效果后，才能明确真正的需求。Vibe Coding 支持快速的”生成-反馈-调整”循环。</p>
+<p><strong>4. Context 管理</strong></p>
+<p>随着对话深入，AI 会累积项目的上下文信息。关键决策和重要需求会在对话中自然沉淀。</p>
+<section id="适用场景" class="level4" data-number="2.0.1.1">
+<h4 data-number="2.0.1.1" class="anchored" data-anchor-id="适用场景"><span class="header-section-number">2.0.1.1</span> <strong>适用场景</strong></h4>
+<ul>
+<li><p><strong>产品想法验证</strong>：快速做出原型测试用户反应</p></li>
+<li><p><strong>个人工具开发</strong>：满足自己特定需求的小工具</p></li>
+<li><p><strong>学习实验</strong>：通过实际项目学习编程概念</p></li>
+<li><p><strong>创意项目</strong>：需求不明确、需要探索创新</p></li>
+</ul>
+</section>
+<section id="使用技巧" class="level4" data-number="2.0.1.2">
+<h4 data-number="2.0.1.2" class="anchored" data-anchor-id="使用技巧"><span class="header-section-number">2.0.1.2</span> <strong>使用技巧</strong></h4>
+<ol type="1">
+<li><strong>开始对话</strong>
+<ul>
+<li><p>描述核心功能，不要纠结细节</p></li>
+<li><p>接受第一个版本的不完美</p></li>
+<li><p>重点关注核心逻辑是否正确</p></li>
+</ul></li>
+</ol>
+<!-- -->
+<ol start="2" type="1">
+<li><strong>迭代过程</strong>
+<ul>
+<li><p>每次只调整1-2个功能点</p></li>
+<li><p>用具体的例子说明问题</p></li>
+<li><p>保留重要的决策记录</p></li>
+</ul></li>
+</ol>
+<!-- -->
+<ol start="3" type="1">
+<li><strong>Context 维护</strong>
+<ul>
+<li><p>定期总结已完成的功能</p></li>
+<li><p>明确当前调整的重点</p></li>
+<li><p>必要时重新开始对话避免混淆</p></li>
+</ul></li>
+</ol>
+<p>Vibe Coding 的核心价值在于<strong>将思考过程外化</strong>，通过与 AI 的对话逐步理清需求，最终得到真正想要的产品。</p>
+</section>
+</section>
+<section id="spec-coding" class="level3" data-number="2.0.2">
+<h3 data-number="2.0.2" class="anchored" data-anchor-id="spec-coding"><span class="header-section-number">2.0.2</span> Spec Coding</h3>
+<p><strong>Spec Coding = 需求明确时，先写规范再让 AI 按规范执行。</strong></p>
+<section id="适用场景-1" class="level4" data-number="2.0.2.1">
+<h4 data-number="2.0.2.1" class="anchored" data-anchor-id="适用场景-1"><span class="header-section-number">2.0.2.1</span> 适用场景</h4>
+<p>Vibe Coding进行中遇到以下情况时，应该转向Spec Coding：</p>
+<ul>
+<li><p><strong>记忆边界</strong>：AI开始忘记早期需求，出现功能冲突</p></li>
+<li><p><strong>协作需求</strong>：需要多人参与或向他人说明项目状态</p></li>
+<li><p><strong>复杂度增加</strong>：项目规模超出对话承载能力</p></li>
+<li><p><strong>质量要求</strong>：需要确保功能的一致性和可维护性</p></li>
+</ul>
+<p>这些都是需求复杂度超过对话承载能力的明确信号。</p>
+<p>从vive coding 到 spec coding</p>
+<ol type="1">
+<li><p><strong>Vibe探索阶段</strong>：通过对话快速验证想法，制作基础原型</p></li>
+<li><p><strong>需求整理阶段</strong>：回顾对话记录，提炼真实核心需求</p></li>
+<li><p><strong>规范形成阶段</strong>：将总结的需求转化为结构化文档</p></li>
+<li><p><strong>规范执行阶段</strong>：按照文档进行更规范的迭代开发</p></li>
+</ol>
+</section>
+<section id="核心文档体系" class="level4" data-number="2.0.2.2">
+<h4 data-number="2.0.2.2" class="anchored" data-anchor-id="核心文档体系"><span class="header-section-number">2.0.2.2</span> <strong>核心文档体系</strong></h4>
+<section id="需求文档requirements.md" class="level5" data-number="2.0.2.2.1">
+<h5 data-number="2.0.2.2.1" class="anchored" data-anchor-id="需求文档requirements.md"><span class="header-section-number">2.0.2.2.1</span> <strong>需求文档（requirements.md）</strong></h5>
+<p><strong>核心功能</strong>：</p>
+<pre><code>## 核心功能
+- 用户注册登录
+- 收支记录管理
+- 月度统计报告
+- 数据导入导出
+
+## 不做
+- 社交功能
+- 云同步
+- 多币种支持</code></pre>
+</section>
+<section id="设计文档design.md" class="level5" data-number="2.0.2.2.2">
+<h5 data-number="2.0.2.2.2" class="anchored" data-anchor-id="设计文档design.md"><span class="header-section-number">2.0.2.2.2</span> <strong>设计文档（design.md）</strong></h5>
+<p><strong>技术架构</strong>：</p>
+<pre><code>## 技术选择
+- 前端：React + TypeScript
+- 后端：Node.js + Express
+- 数据库：SQLite
+
+## 页面结构
+- 登录页
+- 主界面（记账列表）
+- 统计页面
+- 设置页面</code></pre>
+</section>
+<section id="任务清单tasks.md" class="level5" data-number="2.0.2.2.3">
+<h5 data-number="2.0.2.2.3" class="anchored" data-anchor-id="任务清单tasks.md"><span class="header-section-number">2.0.2.2.3</span> <strong>任务清单（tasks.md）</strong></h5>
+<p><strong>开发计划</strong>：</p>
+<pre><code>## 第一批功能
+- 基础记账功能
+- 简单统计图表
+- 数据持久化
+
+## 第二批功能
+- 数据导入导出
+- 高级统计功能
+- UI优化</code></pre>
+</section>
+</section>
+<section id="spec-coding-的核心优势" class="level4" data-number="2.0.2.3">
+<h4 data-number="2.0.2.3" class="anchored" data-anchor-id="spec-coding-的核心优势"><span class="header-section-number">2.0.2.3</span> <strong>Spec Coding 的核心优势</strong></h4>
+<p><strong>1. 可追溯性</strong></p>
+<p>所有功能和设计决策都有文档记录，便于回溯和调整。</p>
+<p><strong>2. 协作友好</strong></p>
+<p>规范化的文档让团队成员能够快速理解项目，实现有效协作。</p>
+<p><strong>3. 质量控制</strong></p>
+<p>明确的规范确保功能开发的一致性和可维护性。</p>
+<p><strong>4. 上下文保持</strong></p>
+<p>文档化的需求避免了AI在长对话中遗忘关键信息。</p>
+</section>
+<section id="实用实施策略" class="level4" data-number="2.0.2.4">
+<h4 data-number="2.0.2.4" class="anchored" data-anchor-id="实用实施策略"><span class="header-section-number">2.0.2.4</span> <strong>实用实施策略</strong></h4>
+<ol type="1">
+<li><strong>文档详细程度控制</strong></li>
+</ol>
+<ul>
+<li><p><strong>起步阶段</strong>：保持文档简洁，记录核心需求即可</p></li>
+<li><p><strong>复杂项目</strong>：逐步完善细节，但避免过度文档化</p></li>
+<li><p><strong>团队项目</strong>：需要更详细的规范，确保协作一致性</p></li>
+</ul>
+<ol start="2" type="1">
+<li><strong>与Vibe Coding的配合模式</strong></li>
+</ol>
+<p><strong>混合开发策略</strong>：</p>
+<ul>
+<li><p>新功能探索：使用Vibe Coding快速验证</p></li>
+<li><p>功能稳定后：整理为规范文档</p></li>
+<li><p>重大调整：回到Vibe Coding探索，完成后更新规范</p></li>
+</ul>
+<p><strong>文档维护技巧</strong></p>
+<ul>
+<li><p><strong>定期同步</strong>：每完成一个功能模块后更新对应文档</p></li>
+<li><p><strong>版本管理</strong>：重要决策变更时记录版本历史</p></li>
+<li><p><strong>重点标记</strong>：突出关键约束和技术决策</p></li>
+</ul>
+<p>通过这种系统化的文档管理，Spec Coding能够有效支持中大型项目的开发需求，同时保持AI编程的高效率优势。</p>
+</section>
+</section>
+<section id="coding-方式选择" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="coding-方式选择"><span class="header-section-number">2.1</span> coding 方式选择</h2>
+<p><strong>关键不是项目大小，而是需求明确度。</strong></p>
+<ul>
+<li><p><strong>需求模糊</strong> → Vibe Coding（通过对话澄清）</p></li>
+<li><p><strong>需求明确</strong> → Spec Coding（按规范执行）</p></li>
+</ul>
+<section id="决策流程图" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="决策流程图"><span class="header-section-number">2.1.1</span> 决策流程图</h3>
+<pre><code>开始
+  ↓
+需求是否清晰？
+  ├─ 否 → Vibe Coding（探索阶段）
+  │       ↓
+  │       快速原型 + 对话迭代
+  │       ↓
+  │       需求是否明确？
+  │         ├─ 否 → 继续迭代
+  │         └─ 是 → 进入 Spec Coding
+  │
+  └─ 是 → Spec Coding（执行阶段）
+          ↓
+          编写规范文档
+          ↓
+          AI 按规范实现
+          ↓
+          需求变更？
+            ├─ 是 → 更新规范
+            └─ 否 → 继续开发</code></pre>
+</section>
+<section id="需求明确度评估" class="level3" data-number="2.1.2">
+<h3 data-number="2.1.2" class="anchored" data-anchor-id="需求明确度评估"><span class="header-section-number">2.1.2</span> 需求明确度评估</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>维度</th>
+<th>低（Vibe Coding）</th>
+<th>中（混合模式）</th>
+<th>高（Spec Coding）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>功能边界</strong></td>
+<td>不确定，可能随时变化</td>
+<td>大部分确定，细节待定</td>
+<td>完全确定</td>
+</tr>
+<tr class="even">
+<td><strong>技术选型</strong></td>
+<td>探索中</td>
+<td>基本确定</td>
+<td>已确定</td>
+</tr>
+<tr class="odd">
+<td><strong>用户场景</strong></td>
+<td>假设中</td>
+<td>已验证部分场景</td>
+<td>完全定义</td>
+</tr>
+<tr class="even">
+<td><strong>优先级</strong></td>
+<td>不明确</td>
+<td>有初步排序</td>
+<td>明确排序</td>
+</tr>
+<tr class="odd">
+<td><strong>约束条件</strong></td>
+<td>未知</td>
+<td>部分已知</td>
+<td>完全已知</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="实战案例" class="level3" data-number="2.1.3">
+<h3 data-number="2.1.3" class="anchored" data-anchor-id="实战案例"><span class="header-section-number">2.1.3</span> 实战案例</h3>
+<section id="案例-1个人记账应用从-vibe-到-spec" class="level4" data-number="2.1.3.1">
+<h4 data-number="2.1.3.1" class="anchored" data-anchor-id="案例-1个人记账应用从-vibe-到-spec"><span class="header-section-number">2.1.3.1</span> 案例 1：个人记账应用（从 Vibe 到 Spec）</h4>
+<p><strong>阶段 1：Vibe Coding 探索</strong></p>
+<pre><code>用户：我想做一个记账应用
+AI：好的，请问你主要想记录什么？
+用户：日常收支，每月能看到统计
+AI：明白了，我给你做一个基础版本...</code></pre>
+<p>经过几轮对话，做出了一个能记账、看简单统计的原型。</p>
+<p><strong>阶段 2：需求整理</strong></p>
+<p>用户使用后发现： - 需要分类功能 - 需要导出数据 - 需要预算提醒</p>
+<p><strong>阶段 3：Spec Coding 规范</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 需求文档</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">### 核心功能</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>收支记录（含分类）</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>月度统计</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>预算设置和提醒</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据导出（CSV）</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="fu">### 技术规范</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>前端：React + TypeScript</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>数据存储：LocalStorage</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>图表库：Chart.js</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="fu">### 不做的功能</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>云同步</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>多币种</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>阶段 4：按规范开发</strong></p>
+<pre><code>用户：按照 requirements.md 实现预算提醒功能
+AI：收到，正在实现...</code></pre>
+</section>
+<section id="案例-2企业级-api直接-spec-coding" class="level4" data-number="2.1.3.2">
+<h4 data-number="2.1.3.2" class="anchored" data-anchor-id="案例-2企业级-api直接-spec-coding"><span class="header-section-number">2.1.3.2</span> 案例 2：企业级 API（直接 Spec Coding）</h4>
+<pre><code>用户：我要开发一个用户认证 API
+      要求：JWT 认证、邮箱验证、密码重置
+      技术栈：Node.js + Express + PostgreSQL
+      需要符合 OWASP 安全标准
+
+AI：明白了，我会按照以下规范实现：
+      1. API 接口设计
+      2. 数据库 schema
+      3. 安全验证流程</code></pre>
+<p><strong>为什么直接用 Spec Coding？</strong></p>
+<ul>
+<li>需求清晰明确（JWT、邮箱验证、密码重置）</li>
+<li>技术栈已确定</li>
+<li>有明确的安全标准约束</li>
+<li>这是标准化的解决方案</li>
+</ul>
+</section>
+</section>
+<section id="混合模式实践" class="level3" data-number="2.1.4">
+<h3 data-number="2.1.4" class="anchored" data-anchor-id="混合模式实践"><span class="header-section-number">2.1.4</span> 混合模式实践</h3>
+<p>大多数项目会在 Vibe Coding 和 Spec Coding 之间切换：</p>
+<section id="新功能开发" class="level4" data-number="2.1.4.1">
+<h4 data-number="2.1.4.1" class="anchored" data-anchor-id="新功能开发"><span class="header-section-number">2.1.4.1</span> 新功能开发</h4>
+<pre><code>Vibe Coding（探索）
+  ↓ 验证可行
+Spec Coding（规范）
+  ↓ 实现细节
+Vibe Coding（微调）</code></pre>
+</section>
+<section id="功能重构" class="level4" data-number="2.1.4.2">
+<h4 data-number="2.1.4.2" class="anchored" data-anchor-id="功能重构"><span class="header-section-number">2.1.4.2</span> 功能重构</h4>
+<pre><code>Spec Coding（分析现状）
+  ↓ 制定重构计划
+Vibe Coding（尝试方案）
+  ↓ 确定方案
+Spec Coding（执行重构）</code></pre>
+</section>
+<section id="bug-修复" class="level4" data-number="2.1.4.3">
+<h4 data-number="2.1.4.3" class="anchored" data-anchor-id="bug-修复"><span class="header-section-number">2.1.4.3</span> Bug 修复</h4>
+<pre><code>Spec Coding（定位问题）
+  ↓ 描述问题
+Vibe Coding（探索解决方案）
+  ↓ 确定方案
+Spec Coding（应用修复）</code></pre>
+</section>
+</section>
+<section id="切换信号识别" class="level3" data-number="2.1.5">
+<h3 data-number="2.1.5" class="anchored" data-anchor-id="切换信号识别"><span class="header-section-number">2.1.5</span> 切换信号识别</h3>
+<section id="从-vibe-coding-切换到-spec-coding-的信号" class="level4" data-number="2.1.5.1">
+<h4 data-number="2.1.5.1" class="anchored" data-anchor-id="从-vibe-coding-切换到-spec-coding-的信号"><span class="header-section-number">2.1.5.1</span> 从 Vibe Coding 切换到 Spec Coding 的信号</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>信号</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>重复提问</strong></td>
+<td>AI 开始忘记之前的需求</td>
+</tr>
+<tr class="even">
+<td><strong>功能冲突</strong></td>
+<td>新实现与旧逻辑不兼容</td>
+</tr>
+<tr class="odd">
+<td><strong>需要解释</strong></td>
+<td>无法用对话向他人说明项目</td>
+</tr>
+<tr class="even">
+<td><strong>复杂度激增</strong></td>
+<td>对话记录过长，难以追踪</td>
+</tr>
+<tr class="odd">
+<td><strong>团队加入</strong></td>
+<td>第二人参与开发</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="从-spec-coding-切换到-vibe-coding-的信号" class="level4" data-number="2.1.5.2">
+<h4 data-number="2.1.5.2" class="anchored" data-anchor-id="从-spec-coding-切换到-vibe-coding-的信号"><span class="header-section-number">2.1.5.2</span> 从 Spec Coding 切换到 Vibe Coding 的信号</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>信号</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>需求变动</strong></td>
+<td>规范需要频繁修改</td>
+</tr>
+<tr class="even">
+<td><strong>创新尝试</strong></td>
+<td>探索新的技术方案</td>
+</tr>
+<tr class="odd">
+<td><strong>用户反馈</strong></td>
+<td>发现之前没考虑到的场景</td>
+</tr>
+<tr class="even">
+<td><strong>技术验证</strong></td>
+<td>需要快速验证技术可行性</td>
+</tr>
+<tr class="odd">
+<td><strong>概念验证</strong></td>
+<td>PoC 阶段，不确定方向</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="文档模板" class="level3" data-number="2.1.6">
+<h3 data-number="2.1.6" class="anchored" data-anchor-id="文档模板"><span class="header-section-number">2.1.6</span> 文档模板</h3>
+<section id="需求规范模板" class="level4" data-number="2.1.6.1">
+<h4 data-number="2.1.6.1" class="anchored" data-anchor-id="需求规范模板"><span class="header-section-number">2.1.6.1</span> 需求规范模板</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># [项目名称] 需求文档</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 项目概述</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>目标：</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>用户群体：</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>核心价值：</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 功能需求</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="fu">### 必须做（MVP）</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 1</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 2</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="fu">### 应该做</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 3</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 4</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="fu">### 可以做</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 5</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 功能 6</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a><span class="fu">### 不做</span></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>功能 X：原因</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>功能 Y：原因</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a><span class="fu">## 技术约束</span></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>语言/框架：</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>性能要求：</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>安全要求：</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## 验收标准</span></span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>功能 1：如何验证</span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>功能 2：如何验证</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="设计规范模板" class="level4" data-number="2.1.6.2">
+<h4 data-number="2.1.6.2" class="anchored" data-anchor-id="设计规范模板"><span class="header-section-number">2.1.6.2</span> 设计规范模板</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># [项目名称] 设计文档</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 架构设计</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Vibe Coding 和 Spec Coding 不是对立的，而是互补的开发模式：</p>
+<ul>
+<li><strong>Vibe Coding</strong> 适合探索、创新、快速验证</li>
+<li><strong>Spec Coding</strong> 适合明确需求、团队协作、规模化开发</li>
+</ul>
+<p>明智的开发者会根据项目阶段和需求清晰度，灵活切换两种模式，最大化 AI 编程的效率。</p>
+</section>
+</section>
+</section>
+<section id="常见陷阱与应对" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="常见陷阱与应对"><span class="header-section-number">2.2</span> 常见陷阱与应对</h2>
+<section id="陷阱-1过早进入-spec-coding" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="陷阱-1过早进入-spec-coding"><span class="header-section-number">2.2.1</span> 陷阱 1：过早进入 Spec Coding</h3>
+<p><strong>表现：</strong> 想法还没验证就开始写详细规范</p>
+<p><strong>后果：</strong> 浪费时间在可能改变的需求上</p>
+<p><strong>应对：</strong> - 先用 Vibe Coding 快速做出原型 - 用户实际使用后再整理规范 - 规范只记录已验证的需求</p>
+</section>
+<section id="陷阱-2一直在-vibe-coding-中徘徊" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="陷阱-2一直在-vibe-coding-中徘徊"><span class="header-section-number">2.2.2</span> 陷阱 2：一直在 Vibe Coding 中徘徊</h3>
+<p><strong>表现：</strong> 项目已经很大了，还在用对话方式添加功能</p>
+<p><strong>后果：</strong> 上下文混乱，难以维护</p>
+<p><strong>应对：</strong> - 设置明确的”规范化检查点” - 当对话超过一定长度时，整理成文档 - 定期回顾和总结需求</p>
+</section>
+<section id="陷阱-3规范文档与实际代码脱节" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="陷阱-3规范文档与实际代码脱节"><span class="header-section-number">2.2.3</span> 陷阱 3：规范文档与实际代码脱节</h3>
+<p><strong>表现：</strong> 文档写得很好，但代码实现不一致</p>
+<p><strong>后果：</strong> 文档失去价值，团队混乱</p>
+<p><strong>应对：</strong> - 文档更新与代码提交同步 - 用代码生成文档（如 OpenAPI 从代码生成） - 定期文档审查</p>
+</section>
+<section id="陷阱-4完全依赖-ai-的判断" class="level3" data-number="2.2.4">
+<h3 data-number="2.2.4" class="anchored" data-anchor-id="陷阱-4完全依赖-ai-的判断"><span class="header-section-number">2.2.4</span> 陷阱 4：完全依赖 AI 的判断</h3>
+<p><strong>表现：</strong> 认为生成的代码和规范都是对的</p>
+<p><strong>后果：</strong> 质量问题，安全隐患</p>
+<p><strong>应对：</strong> - 每次生成都要人工审查 - 关键决策必须人工确认 - 建立测试和验证流程</p>
+</section>
+</section>
+<section id="context-管理技巧" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="context-管理技巧"><span class="header-section-number">2.3</span> Context 管理技巧</h2>
+<p><strong>Context = AI 能看到的所有背景信息</strong></p>
+<p>包括：对话历史、代码文件、需求文档、设计规范、技术约束、之前的决策记录等。</p>
+<p>Context 管理的好坏直接决定了 AI 生成代码的质量和一致性。</p>
+<section id="context-的构成层次" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="context-的构成层次"><span class="header-section-number">2.3.1</span> Context 的构成层次</h3>
+<pre><code>┌─────────────────────────────────────┐
+│      全局 Context（项目级）         │
+│  - 项目目标和技术栈                 │
+│  - 核心需求文档                     │
+│  - 架构设计决策                     │
+├─────────────────────────────────────┤
+│      会话 Context（对话级）         │
+│  - 当前对话历史                     │
+│  - 本次迭代的目标                   │
+│  - 相关代码片段                     │
+├─────────────────────────────────────┤
+│      任务 Context（任务级）         │
+│  - 具体任务描述                     │
+│  - 输入输出示例                     │
+│  - 约束条件                         │
+└─────────────────────────────────────┘</code></pre>
+</section>
+<section id="核心管理原则" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="核心管理原则"><span class="header-section-number">2.3.2</span> 核心管理原则</h3>
+<section id="精确性原则" class="level4" data-number="2.3.2.1">
+<h4 data-number="2.3.2.1" class="anchored" data-anchor-id="精确性原则"><span class="header-section-number">2.3.2.1</span> 1. 精确性原则</h4>
+<p>只提供必要的信息，避免噪音。</p>
+<p><strong>差的 Context：</strong></p>
+<pre><code>这是我的项目，我做了好多功能，现在想加一个删除功能，
+之前的代码是这样的（粘贴了 500 行代码）...</code></pre>
+<p><strong>好的 Context：</strong></p>
+<pre><code>项目：待办事项应用（React + TypeScript）
+当前任务：实现删除任务功能
+相关代码：TaskList.tsx 的删除按钮处理逻辑
+约束：删除前需要确认，删除后显示动画</code></pre>
+</section>
+<section id="结构化原则" class="level4" data-number="2.3.2.2">
+<h4 data-number="2.3.2.2" class="anchored" data-anchor-id="结构化原则"><span class="header-section-number">2.3.2.2</span> 2. 结构化原则</h4>
+<p>用清晰的结构组织信息，让 AI 容易理解。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Context 模板</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 项目信息</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>名称：<span class="co">[</span><span class="ot">项目名</span><span class="co">]</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>技术栈：<span class="co">[</span><span class="ot">技术栈</span><span class="co">]</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>状态：<span class="co">[</span><span class="ot">开发中/维护中</span><span class="co">]</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 当前任务</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>目标：<span class="co">[</span><span class="ot">要做什么</span><span class="co">]</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>优先级：<span class="co">[</span><span class="ot">高/中/低</span><span class="co">]</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## 相关代码</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">贴出关键代码片段</span><span class="co">]</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## 约束条件</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">约束 1</span><span class="co">]</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">约束 2</span><span class="co">]</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## 相关决策</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">决策 1</span><span class="co">]</span></span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">决策 2</span><span class="co">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="一致性原则" class="level4" data-number="2.3.2.3">
+<h4 data-number="2.3.2.3" class="anchored" data-anchor-id="一致性原则"><span class="header-section-number">2.3.2.3</span> 3. 一致性原则</h4>
+<p>确保不同会话中的 Context 信息一致，避免冲突。</p>
+<p><strong>做法：</strong> - 维护单一真理来源（如 requirements.md） - 重要决策记录在文档中，而不是只存在于对话里 - 定期同步和更新 Context 文档</p>
+</section>
+<section id="渐进性原则" class="level4" data-number="2.3.2.4">
+<h4 data-number="2.3.2.4" class="anchored" data-anchor-id="渐进性原则"><span class="header-section-number">2.3.2.4</span> 4. 渐进性原则</h4>
+<p>随着项目发展，逐步丰富 Context，而不是一开始就提供所有信息。</p>
+<pre><code>第一阶段：最小可行 Context
+  - 项目目标
+  - 核心需求
+
+第二阶段：补充技术 Context
+  - 技术选型
+  - 架构设计
+
+第三阶段：完善细节 Context
+  - 边缘情况
+  - 特殊约束</code></pre>
+</section>
+</section>
+<section id="实用管理策略" class="level3" data-number="2.3.3">
+<h3 data-number="2.3.3" class="anchored" data-anchor-id="实用管理策略"><span class="header-section-number">2.3.3</span> 实用管理策略</h3>
+<section id="策略-1文档化-context" class="level4" data-number="2.3.3.1">
+<h4 data-number="2.3.3.1" class="anchored" data-anchor-id="策略-1文档化-context"><span class="header-section-number">2.3.3.1</span> 策略 1：文档化 Context</h4>
+<p>将重要的 Context 信息文档化，形成项目知识库。</p>
+<p><strong>必需文档：</strong></p>
+<ol type="1">
+<li><strong>PROJECT_OVERVIEW.md</strong> - 项目概述</li>
+<li><strong>TECHNICAL_DECISIONS.md</strong> - 技术决策记录</li>
+<li><strong>CONVENTIONS.md</strong> - 编码规范和约定</li>
+<li><strong>CONTEXT_SUMMARY.md</strong> - 对话上下文摘要</li>
+</ol>
+<p><strong>示例：TECHNICAL_DECISIONS.md</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 技术决策记录</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 数据存储方案</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>决策：使用 LocalStorage 而非 IndexedDB</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>原因：数据量小，简单够用，兼容性更好</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>日期：2026-02-10</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 状态管理方案</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>决策：使用 React Context API 而非 Redux</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>原因：应用规模小，Context 足够，减少复杂度</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>日期：2026-02-10</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## UI 组件库</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>决策：使用 Material-UI 而非自研</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>原因：快速开发，组件丰富，社区活跃</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>日期：2026-02-11</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="策略-2会话边界管理" class="level4" data-number="2.3.3.2">
+<h4 data-number="2.3.3.2" class="anchored" data-anchor-id="策略-2会话边界管理"><span class="header-section-number">2.3.3.2</span> 策略 2：会话边界管理</h4>
+<p>当对话变得太长时，创建新的会话并携带关键 Context。</p>
+<p><strong>会话切换流程：</strong></p>
+<pre><code>旧会话 → 提取关键信息 → 创建新会话
+  ↓           ↓              ↓
+对话摘要   文档同步      重新初始化</code></pre>
+<p><strong>切换前的准备工作：</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 会话摘要 - 2026-02-12</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 已完成功能</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[x]</span> 基础记账功能</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[x]</span> 分类管理</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[x]</span> 月度统计</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 当前状态</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>正在开发：预算提醒功能</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>遇到问题：预算计算逻辑有 bug</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## 重要决策</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>预算按月统计</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>超预算时显示红色警告</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## 下一步计划</span></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>修复预算计算 bug</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>实现提醒通知</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="策略-3选择性-context" class="level4" data-number="2.3.3.3">
+<h4 data-number="2.3.3.3" class="anchored" data-anchor-id="策略-3选择性-context"><span class="header-section-number">2.3.3.3</span> 策略 3：选择性 Context</h4>
+<p>根据任务类型，提供不同的 Context。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>任务类型</th>
+<th>Context 重点</th>
+<th>不需要的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>新增功能</strong></td>
+<td>需求、架构、相关模块</td>
+<td>无关模块细节</td>
+</tr>
+<tr class="even">
+<td><strong>Bug 修复</strong></td>
+<td>问题代码、错误信息、相关依赖</td>
+<td>整个项目历史</td>
+</tr>
+<tr class="odd">
+<td><strong>重构</strong></td>
+<td>重构范围、目标架构、现有代码</td>
+<td>无关功能代码</td>
+</tr>
+<tr class="even">
+<td><strong>性能优化</strong></td>
+<td>性能瓶颈代码、性能指标</td>
+<td>功能逻辑细节</td>
+</tr>
+</tbody>
+</table>
+<p><strong>示例：Bug 修复的 Context</strong></p>
+<pre><code>项目：待办事项应用
+问题：删除任务后，任务计数不更新
+
+相关代码：
+```typescript
+// TaskList.tsx:45
+const handleDelete = (taskId: string) =&gt; {
+  setTasks(tasks.filter(t =&gt; t.id !== taskId));
+};</code></pre>
+<p>错误表现： - 删除前：显示”3 个任务” - 删除后：仍然显示”3 个任务”</p>
+<p>期望行为： - 删除后：应该显示”2 个任务”</p>
+<p>约束： - 不能改变数据结构 - 保持删除动画效果</p>
+<pre><code>
+#### 策略 4：Context 压缩
+
+当 Context 太大时，进行压缩和总结。
+
+**压缩技巧：**
+
+1. **摘要化长对话**
+```markdown
+## 对话摘要（压缩前 50 轮对话）
+
+### 讨论的核心问题
+如何处理用户快速点击导致的重复提交
+
+### 尝试的方案
+1. 按钮禁用 - 效果不佳，用户体验差
+2. 防抖 - 可以，但延迟感明显
+3. 节流 - 效果最好，平衡了性能和体验
+
+### 最终决策
+使用节流方案，500ms 内只处理一次点击</code></pre>
+<ol start="2" type="1">
+<li><strong>只提供关键代码</strong></li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 完整代码：200 行</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co">// 关键部分：只给 AI 这 10 行</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> handleSubmit <span class="op">=</span> <span class="fu">throttle</span>(<span class="kw">async</span> (data) <span class="kw">=&gt;</span> {</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">await</span> api<span class="op">.</span><span class="fu">submit</span>(data)<span class="op">;</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>}<span class="op">,</span> <span class="dv">500</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="3" type="1">
+<li><strong>用抽象代替细节</strong></li>
+</ol>
+<pre><code>不用：详细说明每个函数的实现细节
+只用：说明函数的输入输出和行为</code></pre>
+</section>
+<section id="策略-5context-版本控制" class="level4" data-number="2.3.3.4">
+<h4 data-number="2.3.3.4" class="anchored" data-anchor-id="策略-5context-版本控制"><span class="header-section-number">2.3.3.4</span> 策略 5：Context 版本控制</h4>
+<p>对重要的 Context 文档进行版本管理。</p>
+<pre><code>context/
+├── v1-initial/
+│   ├── requirements.md
+│   └── design.md
+├── v2-phase1/
+│   ├── requirements.md
+│   ├── design.md
+│   └── technical-decisions.md
+└── current/
+    ├── requirements.md
+    ├── design.md
+    ├── technical-decisions.md
+    └── context-summary.md</code></pre>
+<p><strong>好处：</strong> - 可以回溯到历史状态 - 了解 Context 的演变 - 方便团队成员了解项目进展</p>
+</section>
+</section>
+<section id="常见-context-问题" class="level3" data-number="2.3.4">
+<h3 data-number="2.3.4" class="anchored" data-anchor-id="常见-context-问题"><span class="header-section-number">2.3.4</span> 常见 Context 问题</h3>
+<section id="问题-1context-冲突" class="level4" data-number="2.3.4.1">
+<h4 data-number="2.3.4.1" class="anchored" data-anchor-id="问题-1context-冲突"><span class="header-section-number">2.3.4.1</span> 问题 1：Context 冲突</h4>
+<p><strong>表现：</strong> AI 收到的信息互相矛盾</p>
+<p><strong>原因：</strong> - 不同文档描述不一致 - 对话中的决策与文档冲突 - 多人协作时的理解差异</p>
+<p><strong>解决：</strong> - 建立单一真理来源 - 决策变更时更新所有相关文档 - 定期进行 Context 一致性检查</p>
+</section>
+<section id="问题-2context-污染" class="level4" data-number="2.3.4.2">
+<h4 data-number="2.3.4.2" class="anchored" data-anchor-id="问题-2context-污染"><span class="header-section-number">2.3.4.2</span> 问题 2：Context 污染</h4>
+<p><strong>表现：</strong> 无关信息干扰 AI 的判断</p>
+<p><strong>原因：</strong> - 提供了过多的历史对话 - 包含了已废弃的代码 - 混杂了多个未决任务的讨论</p>
+<p><strong>解决：</strong> - 定期清理无关信息 - 标记已废弃的内容 - 每次会话聚焦单一任务</p>
+</section>
+<section id="问题-3context-遗失" class="level4" data-number="2.3.4.3">
+<h4 data-number="2.3.4.3" class="anchored" data-anchor-id="问题-3context-遗失"><span class="header-section-number">2.3.4.3</span> 问题 3：Context 遗失</h4>
+<p><strong>表现：</strong> 重要的信息没有被 AI 看到</p>
+<p><strong>原因：</strong> - 对话太长，早期信息被遗忘 - 关键决策只在对话中提及，未文档化 - 多个会话间缺乏信息传递</p>
+<p><strong>解决：</strong> - 重要决策立即记录到文档 - 会话切换时主动携带关键 Context - 定期回顾和总结对话内容</p>
+</section>
+<section id="问题-4context-过载" class="level4" data-number="2.3.4.4">
+<h4 data-number="2.3.4.4" class="anchored" data-anchor-id="问题-4context-过载"><span class="header-section-number">2.3.4.4</span> 问题 4：Context 过载</h4>
+<p><strong>表现：</strong> 提供的信息太多，AI 难以抓住重点</p>
+<p><strong>原因：</strong> - 想一次性给 AI 完整项目上下文 - 不分主次地包含所有细节</p>
+<p><strong>解决：</strong> - 按”需要知道”原则提供信息 - 分层次组织 Context - 使用结构化的摘要</p>
+</section>
+</section>
+<section id="context-管理清单" class="level3" data-number="2.3.5">
+<h3 data-number="2.3.5" class="anchored" data-anchor-id="context-管理清单"><span class="header-section-number">2.3.5</span> Context 管理清单</h3>
+<section id="新项目启动时" class="level4" data-number="2.3.5.1">
+<h4 data-number="2.3.5.1" class="anchored" data-anchor-id="新项目启动时"><span class="header-section-number">2.3.5.1</span> 新项目启动时</h4>
+<ul class="task-list">
+<li><label><input type="checkbox">创建项目概述文档</label></li>
+<li><label><input type="checkbox">确定技术栈并记录</label></li>
+<li><label><input type="checkbox">建立编码规范文档</label></li>
+<li><label><input type="checkbox">设计文档目录结构</label></li>
+</ul>
+</section>
+<section id="功能开发前" class="level4" data-number="2.3.5.2">
+<h4 data-number="2.3.5.2" class="anchored" data-anchor-id="功能开发前"><span class="header-section-number">2.3.5.2</span> 功能开发前</h4>
+<ul class="task-list">
+<li><label><input type="checkbox">明确功能需求和约束</label></li>
+<li><label><input type="checkbox">提取相关代码片段</label></li>
+<li><label><input type="checkbox">查看相关技术决策</label></li>
+<li><label><input type="checkbox">准备测试数据示例</label></li>
+</ul>
+</section>
+<section id="会话开始时" class="level4" data-number="2.3.5.3">
+<h4 data-number="2.3.5.3" class="anchored" data-anchor-id="会话开始时"><span class="header-section-number">2.3.5.3</span> 会话开始时</h4>
+<ul class="task-list">
+<li><label><input type="checkbox">说明项目背景</label></li>
+<li><label><input type="checkbox">描述当前任务</label></li>
+<li><label><input type="checkbox">提供必要的代码</label></li>
+<li><label><input type="checkbox">明确约束条件</label></li>
+</ul>
+</section>
+<section id="会话进行中" class="level4" data-number="2.3.5.4">
+<h4 data-number="2.3.5.4" class="anchored" data-anchor-id="会话进行中"><span class="header-section-number">2.3.5.4</span> 会话进行中</h4>
+<ul class="task-list">
+<li><label><input type="checkbox">记录重要的决策</label></li>
+<li><label><input type="checkbox">标记待确认的事项</label></li>
+<li><label><input type="checkbox">及时补充新发现的信息</label></li>
+<li><label><input type="checkbox">控制会话长度</label></li>
+</ul>
+</section>
+<section id="会话结束时" class="level4" data-number="2.3.5.5">
+<h4 data-number="2.3.5.5" class="anchored" data-anchor-id="会话结束时"><span class="header-section-number">2.3.5.5</span> 会话结束时</h4>
+<ul class="task-list">
+<li><label><input type="checkbox">总结本次会话成果</label></li>
+<li><label><input type="checkbox">更新相关文档</label></li>
+<li><label><input type="checkbox">记录未解决的问题</label></li>
+<li><label><input type="checkbox">准备下次会话的 Context</label></li>
+</ul>
+</section>
+</section>
+<section id="工具支持" class="level3" data-number="2.3.6">
+<h3 data-number="2.3.6" class="anchored" data-anchor-id="工具支持"><span class="header-section-number">2.3.6</span> 工具支持</h3>
+<section id="context-文档模板" class="level4" data-number="2.3.6.1">
+<h4 data-number="2.3.6.1" class="anchored" data-anchor-id="context-文档模板"><span class="header-section-number">2.3.6.1</span> Context 文档模板</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Context 模板</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 元信息</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>项目名称：</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>最后更新：</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>相关文件：</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>负责人：</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## 全局 Context</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="fu">### 项目目标</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="fu">### 技术栈</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="fu">### 架构设计</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="fu">### 编码规范</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## 会话 Context</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a><span class="fu">### 对话摘要</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a><span class="fu">### 已讨论的方案</span></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="fu">### 选择的方案及原因</span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="fu">### 待决事项</span></span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## 代码 Context</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a><span class="fu">### 核心模块</span></span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a><span class="fu">### 数据模型</span></span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a><span class="fu">### API 接口</span></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a><span class="fu">### 已知限制</span></span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## 参考</span></span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a><span class="fu">### 相关文档</span></span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a><span class="fu">### 外部资源</span></span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a><span class="fu">### 类似项目</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Context 管理是 Vibe Coding 的核心技能之一。好的 Context 管理能够：</p>
+<ol type="1">
+<li><strong>提高代码质量</strong>：AI 有足够的背景信息做出正确决策</li>
+<li><strong>保持一致性</strong>：确保不同会话的输出风格统一</li>
+<li><strong>提升效率</strong>：减少反复解释和返工</li>
+<li><strong>降低风险</strong>：避免遗忘重要的约束和决策</li>
+</ol>
+<p>Context 管理不是一次性的工作，而是贯穿整个项目开发过程的持续实践。</p>
+
+
+</section>
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter1.html" class="pagination-link" aria-label="从搬一块砖到造一栋房">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">从搬一块砖到造一栋房</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
